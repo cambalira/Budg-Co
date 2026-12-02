@@ -1,0 +1,11 @@
+node_modules/
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+*.jks
+*.keystore
+ios/App/Pods/
+ios/App/build/
+ACCESS-CODE.txt
+budgco-web.zip
