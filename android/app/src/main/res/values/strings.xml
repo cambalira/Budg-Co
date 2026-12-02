@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Budg&amp;Co</string>
+    <string name="title_activity_main">Budg&amp;Co</string>
+    <string name="package_name">fr.budgco.app</string>
+    <string name="custom_url_scheme">fr.budgco.app</string>
+</resources>
