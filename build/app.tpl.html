@@ -482,15 +482,15 @@ function viewBudget(c){
   let body;
   if(mode==='prevu'){
     const segs=[...CATS.map(k=>({id:k.id,v:m.plan[k.id]?.amount||0})),{id:'epargne',v:Math.max(0,c.epargne)}];
-    body=donut(segs,Math.max(m.income,c.planned),`<b class="neon" data-count="${c.pct}" data-fmt="pct">${Math.round(c.pct)}%</b><small>d’épargne</small>`)+
-    `<div class="two"><div class="tile glass"><small>Dépenses (${Math.round(100-c.pct)} %)</small><b class="red" data-count="${c.planned}">${eur(c.planned)}</b></div>
-      <div class="tile glass"><small>Épargne (${Math.round(c.pct)} %)</small><b class="green" data-count="${Math.max(0,c.epargne)}">${eur(Math.max(0,c.epargne))}</b></div></div>
+    body=donut(segs,Math.max(m.income,c.planned),`<b class="neon" data-count="${Math.max(0,c.epargne)}">${eur(Math.max(0,c.epargne))}</b><small>de marge</small>`)+
+    `<div class="two"><div class="tile glass"><small>Réparti en budgets</small><b class="red" data-count="${c.planned}">${eur(c.planned)}</b></div>
+      <div class="tile glass"><small>Reste à mettre de côté</small><b class="green" data-count="${Math.max(0,c.epargne)}">${eur(Math.max(0,c.epargne))}</b></div></div>
      <div class="split"><i style="width:${100-c.pct}%;background:linear-gradient(90deg,#ff8a7a,var(--red))"></i><i style="width:${c.pct}%;background:linear-gradient(90deg,#7be3a8,#2f9b62)"></i></div>`;
   }else{
     const segs=[...CATS.map(k=>({id:k.id,v:c.real[k.id]})),{id:'epargne',v:Math.max(0,c.left)}];
-    body=donut(segs,Math.max(m.income,c.spent),`<b class="neon" data-count="${c.left}">${eur(c.left)}</b><small>${c.left<0?'dépassement':'restant'}</small>`)+
-    `<div class="two"><div class="tile glass"><small>Dépensé</small><b class="red" data-count="${c.spent}">${eur(c.spent)}</b></div>
-      <div class="tile glass"><small>Reste</small><b class="${c.left<0?'red':'green'}" data-count="${c.left}">${eur(c.left)}</b></div></div>
+    body=donut(segs,Math.max(m.income,c.spent),`<b class="neon" data-count="${c.left}">${eur(c.left)}</b><small>${c.left<0?'de dépassement':'il me reste'}</small>`)+
+    `<div class="two"><div class="tile glass"><small>Déjà dépensé</small><b class="red" data-count="${c.spent}">${eur(c.spent)}</b></div>
+      <div class="tile glass"><small>Il me reste</small><b class="${c.left<0?'red':'green'}" data-count="${c.left}">${eur(c.left)}</b></div></div>
      <div class="split"><i style="width:${Math.min(100,c.spent/m.income*100)}%;background:linear-gradient(90deg,#ff8a7a,var(--red))"></i></div>`;
   }
   const rows=CATS.map(k=>{const pl=m.plan[k.id]?.amount||0,re=c.real[k.id],p=pl>0?Math.min(100,re/pl*100):(re>0?100:0);
@@ -498,7 +498,7 @@ function viewBudget(c){
      <span class="t"><b>${k.name}</b><small class="num">${eur(re)} sur ${eur(pl)}</small><div class="mini" style="--c:${re>pl?'var(--red)':k.c}"><i style="width:${p}%"></i></div></span>
      <span class="a">${eur(pl-re)}<small>${re>pl?'dépassé':'restant'}</small></span></button>`}).join('');
   return `<div class="rise">${demoBar()}${installBanner()}${planBanner(c)}${overBanner(c)}
-   <div class="glass seg" role="group" aria-label="Affichage"><button data-act="mode" data-id="prevu" aria-pressed="${mode==='prevu'}">${ico('pie')} Prévu</button><button data-act="mode" data-id="reel" aria-pressed="${mode==='reel'}">${ico('swap')} Réel</button></div>
+   <div class="glass seg" role="group" aria-label="Affichage"><button data-act="mode" data-id="prevu" aria-pressed="${mode==='prevu'}">${ico('pie')} Mon plan</button><button data-act="mode" data-id="reel" aria-pressed="${mode==='reel'}">${ico('swap')} Déjà dépensé</button></div>
    ${body}
    <div class="line"><span>Revenus</span><b data-count="${m.income}">${eur(m.income)}</b></div>
    <h2>Mes catégories</h2><div class="glass rows">${rows}</div>
@@ -862,7 +862,7 @@ function installSheet(){
 }
 function installBanner(){
   if(!canInstall()||S.installHide)return '';
-  return `<div class="glass instb"><span class="bub" style="--c:#ff9f0a;--c2:#ffd479;--s:40px">${ico('plus')}</span><span class="t"><b>Installer Budg&amp;Co</b><small>Comme une vraie application, sur votre écran d’accueil</small></span><button class="go" data-act="install">Installer</button><button class="x" data-act="install-hide" aria-label="Masquer">×</button></div>`;
+  return `<div class="glass instb"><span class="bub" style="--c:#ff9f0a;--c2:#ffd479;--s:40px">${ico('plus')}</span><span class="t"><b>Installer Budg&amp;Co</b><small>Sur votre écran d’accueil</small></span><button class="go" data-act="install">Installer</button><button class="x" data-act="install-hide" aria-label="Masquer">×</button></div>`;
 }
 
 /* ---------- compte, connexion bancaire et opérations ---------- */
