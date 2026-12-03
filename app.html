@@ -235,6 +235,11 @@ html .brand{display:inline-block}
 .alertcard{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:20px;margin-top:16px;border:1px solid color-mix(in srgb,var(--red) 55%,transparent);background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--fg)}
 .alertcard svg{width:24px;height:24px;color:var(--red);flex:none;margin-top:1px}
 .alertcard b{display:block;color:var(--red)}
+.alertcard.warn{border-color:color-mix(in srgb,var(--neon-1) 55%,transparent);background:color-mix(in srgb,var(--neon-1) 9%,transparent)}
+.alertcard.warn svg,.alertcard.warn b{color:var(--neon-1)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .alertcard.warn svg,:root:not([data-theme="dark"]) .alertcard.warn b{color:#b45f00}}
+:root[data-theme="light"] .alertcard.warn svg,:root[data-theme="light"] .alertcard.warn b{color:#b45f00}
+.line{padding-right:76px}
 .alertcard span{font-size:14px;color:var(--muted)}
 .scanrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
 .scanbtn{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 8px;border-radius:18px;background:var(--glass-strong);border:1px solid var(--line);font-weight:650;font-size:14px}
@@ -831,6 +836,7 @@ function checkBudget(ym,cat){
   });
 }
 function planBanner(c){
+  if(c.m.income>0&&Math.abs(c.planned-c.m.income)<.5)return `<div class="alertcard warn" role="status">${ico('coin')}<div><b>Aucune épargne prévue</b><span>Tout votre salaire (${eur(c.m.income)}) est réparti en budgets. Baissez un budget pour mettre de côté.</span></div></div>`;
   if(!(c.m.income>0&&c.planned>c.m.income))return '';
   return `<div class="alertcard" role="alert">${ico('alert')}<div><b>Budgets supérieurs au salaire</b><span>Vos budgets dépassent votre salaire de ${eur(c.planned-c.m.income)}. Baissez un budget pour dégager de l’épargne.</span></div></div>`;
 }
