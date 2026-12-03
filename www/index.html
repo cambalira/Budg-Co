@@ -250,6 +250,12 @@ html .brand{display:inline-block}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .alertcard.warn svg,:root:not([data-theme="dark"]) .alertcard.warn b{color:#b45f00}}
 :root[data-theme="light"] .alertcard.warn svg,:root[data-theme="light"] .alertcard.warn b{color:#b45f00}
 .line{padding-right:76px}
+.tile{position:relative}
+.tbtn{text-align:left;width:100%;color:inherit}
+.tbtn:active{transform:scale(.98)}
+.tinfo{position:absolute;right:12px;top:12px;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--muted);color:var(--muted);font:700 12px/17px var(--f-display);text-align:center;font-style:normal}
+.why p{margin:0 0 12px;font-size:16px;line-height:1.5}
+.why .calc{font-family:var(--f-display);font-weight:650;text-align:center;font-size:17px;letter-spacing:-.02em;padding:14px;border-radius:18px;background:var(--glass);border:1px solid var(--line);margin:4px 0 14px}
 .alertcard span{font-size:14px;color:var(--muted)}
 .scanrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
 .scanbtn{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 8px;border-radius:18px;background:var(--glass-strong);border:1px solid var(--line);font-weight:650;font-size:14px}
@@ -493,14 +499,14 @@ function viewBudget(c){
   if(mode==='prevu'){
     const segs=[...CATS.map(k=>({id:k.id,v:m.plan[k.id]?.amount||0})),{id:'epargne',v:Math.max(0,c.epargne)}];
     body=donut(segs,Math.max(m.income,c.planned),`<b class="neon" data-count="${Math.max(0,c.epargne)}">${eur(Math.max(0,c.epargne))}</b><small>de marge</small>`)+
-    `<div class="two"><div class="tile glass"><small>Réparti en budgets</small><b class="red" data-count="${c.planned}">${eur(c.planned)}</b></div>
-      <div class="tile glass"><small>Reste à mettre de côté</small><b class="green" data-count="${Math.max(0,c.epargne)}">${eur(Math.max(0,c.epargne))}</b></div></div>
+    `<div class="two"><button class="tile glass tbtn" data-act="explain" data-id="budgets"><i class="tinfo" aria-hidden="true">i</i><small>Réparti en budgets</small><b class="red" data-count="${c.planned}">${eur(c.planned)}</b></button>
+      <button class="tile glass tbtn" data-act="explain" data-id="marge"><i class="tinfo" aria-hidden="true">i</i><small>Reste à mettre de côté</small><b class="green" data-count="${Math.max(0,c.epargne)}">${eur(Math.max(0,c.epargne))}</b></button></div>
      <div class="split"><i style="width:${100-c.pct}%;background:linear-gradient(90deg,#ff8a7a,var(--red))"></i><i style="width:${c.pct}%;background:linear-gradient(90deg,#7be3a8,#2f9b62)"></i></div>`;
   }else{
     const segs=[...CATS.map(k=>({id:k.id,v:c.real[k.id]})),{id:'epargne',v:Math.max(0,c.left)}];
     body=donut(segs,Math.max(m.income,c.spent),`<b class="neon" data-count="${c.left}">${eur(c.left)}</b><small>${c.left<0?'de dépassement':'il me reste'}</small>`)+
-    `<div class="two"><div class="tile glass"><small>Déjà dépensé</small><b class="red" data-count="${c.spent}">${eur(c.spent)}</b></div>
-      <div class="tile glass"><small>Il me reste</small><b class="${c.left<0?'red':'green'}" data-count="${c.left}">${eur(c.left)}</b></div></div>
+    `<div class="two"><button class="tile glass tbtn" data-act="explain" data-id="depense"><i class="tinfo" aria-hidden="true">i</i><small>Déjà dépensé</small><b class="red" data-count="${c.spent}">${eur(c.spent)}</b></button>
+      <button class="tile glass tbtn" data-act="explain" data-id="reste"><i class="tinfo" aria-hidden="true">i</i><small>Il me reste</small><b class="${c.left<0?'red':'green'}" data-count="${c.left}">${eur(c.left)}</b></button></div>
      <div class="split"><i style="width:${Math.min(100,c.spent/m.income*100)}%;background:linear-gradient(90deg,#ff8a7a,var(--red))"></i></div>`;
   }
   const rows=CATS.map(k=>{const pl=m.plan[k.id]?.amount||0,re=c.real[k.id],p=pl>0?Math.min(100,re/pl*100):(re>0?100:0);
@@ -845,6 +851,35 @@ function checkBudget(ym,cat){
     pushNow(title,body);
   });
 }
+function explainSheet(kind){
+  const c=calc(cur),m=c.m,inc=m.income;
+  const list=a=>`<div class="scanres">${a.map(x=>`<div><span>${esc(x[0])}</span><b class="num">${eur2(x[1])}</b></div>`).join('')}</div>`;
+  let title,big,html;
+  if(kind==='budgets'){
+    const ks=CATS.filter(k=>(m.plan[k.id]?.amount||0)>0);
+    title='Réparti en budgets';big=eur(c.planned);
+    html=`<div class="why"><p>Vous avez <b>découpé votre salaire</b> en petites enveloppes : une par catégorie.</p>
+      ${list(ks.map(k=>[k.name,m.plan[k.id].amount]))}
+      <div class="calc">${ks.length} budgets = ${eur2(c.planned)}</div>
+      <p>Ce n’est <b>pas de l’argent déjà dépensé</b> : c’est la somme que vous vous autorisez à dépenser ce mois-ci.</p></div>`;
+  }else if(kind==='marge'){
+    title='Reste à mettre de côté';big=eur(Math.max(0,c.epargne));
+    html=`<div class="why"><p>C’est ce qu’il <b>reste de votre salaire</b> quand toutes les enveloppes sont remplies.</p>
+      <div class="calc">${eur2(inc)} − ${eur2(c.planned)} = ${eur2(c.epargne)}</div>
+      <p>${c.epargne>0?'Cet argent n’est <b>pas encore mis de côté</b> : c’est une somme que vous pouvez épargner. Pour en avoir plus, baissez un budget.':c.epargne===0?'Il ne reste <b>rien</b> : tout votre salaire est réparti. Pour pouvoir épargner, baissez un budget.':'Vos budgets <b>dépassent votre salaire</b> de '+eur2(-c.epargne)+'. Baissez un budget pour retrouver de la marge.'}</p></div>`;
+  }else if(kind==='depense'){
+    title='Déjà dépensé';big=eur(c.spent);
+    html=`<div class="why"><p>C’est <b>l’argent que vous avez vraiment dépensé</b> depuis le début du mois : dépenses notées, tickets photographiés, débits de la banque.</p>
+      ${list(CATS.filter(k=>c.real[k.id]>0).map(k=>[k.name,c.real[k.id]]))}
+      <p>Comparez-le à « Mon plan » pour voir si vous restez dans vos budgets.</p></div>`;
+  }else{
+    title='Il me reste';big=eur(c.left);
+    html=`<div class="why"><p>C’est ce qu’il vous reste de votre salaire <b>après ce que vous avez déjà dépensé</b>.</p>
+      <div class="calc">${eur2(inc)} − ${eur2(c.spent)} = ${eur2(c.left)}</div>
+      <p>${c.left>=0?'Tant que ce chiffre reste positif, vous ne dépensez pas plus que votre salaire.':'Vous avez dépensé <b>plus que votre salaire</b> ce mois-ci.'}</p></div>`;
+  }
+  openSheet(title,`<div class="roamt num">${big}</div>${html}<div class="stack"><button class="btn soft" data-act="close">Compris</button></div>`);
+}
 function planBanner(c){
   if(c.m.income>0&&Math.abs(c.planned-c.m.income)<.5)return `<div class="alertcard warn" role="status">${ico('coin')}<div><b>Aucune épargne prévue</b><span>Tout votre salaire (${eur(c.m.income)}) est réparti en budgets. Baissez un budget pour mettre de côté.</span></div></div>`;
   if(!(c.m.income>0&&c.planned>c.m.income))return '';
@@ -1141,6 +1176,7 @@ document.addEventListener('click',e=>{
   else if(a==='scan-demo'){closeSheet();demoI=(demoI+1)%3;setTimeout(()=>finishScan(parseReceipt(sampleReceipt(demoI)),''),150)}
   else if(a==='manual'){closeSheet();expSheet()}
   else if(a==='scan-cancel'){if(scanCtl)scanCtl.abort();closeSheet()}
+  else if(a==='explain')explainSheet(id);
   else if(a==='install')installSheet();
   else if(a==='install-hide'){S.installHide=true;save();render()}
   else if(a==='bank-open')bankSheet();
