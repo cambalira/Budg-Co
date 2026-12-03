@@ -247,8 +247,9 @@ html .brand{display:inline-block}
 input[type=email],input[type=password]{width:100%;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--glass);font-size:16px;appearance:none;-webkit-appearance:none}
 input[readonly]{opacity:.75}
 .auth{padding-top:4px}
-.auth-top{display:flex;align-items:center;min-height:56px;margin-bottom:6px}
-.auth-top .lhead{height:46px}
+.auth-top{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:56px;margin-bottom:8px}
+.auth-top .lhead{height:68px}
+.auth-top .tag{margin:0 0 0 6px;color:var(--muted);font-size:15px;font-weight:600;letter-spacing:.01em}
 .auth h1{text-align:left;font-size:30px;margin:14px 0 6px}
 .auth .lead{margin-bottom:18px}
 .auth .err{color:var(--red);min-height:22px;font-size:14px;margin:0 4px 6px}
@@ -488,7 +489,7 @@ async function accessGate(){
   });
 }
 await accessGate();
-if(PREF){try{const r=await PREF.get({key:KEY});if(r&&r.value)localStorage.setItem(KEY,r.value)}catch(e){}try{const r2=await PREF.get({key:'budgco.accounts'});if(r2&&r2.value)localStorage.setItem('budgco.accounts',r2.value)}catch(e){}}
+if(PREF){try{const r=await PREF.get({key:KEY});if(r&&r.value)localStorage.setItem(KEY,r.value)}catch(e){}try{const r2=await PREF.get({key:'budgco.accounts'});if(r2&&r2.value)localStorage.setItem('budgco.accounts',r2.value)}catch(e){}try{const r3=await PREF.get({key:'budgco.session'});if(r3&&r3.value)localStorage.setItem('budgco.session',r3.value)}catch(e){}}
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.months){S=makeDemo()}
 function save(){const j=JSON.stringify(S);try{localStorage.setItem(KEY,j)}catch(e){}if(PREF){try{PREF.set({key:KEY,value:j})}catch(e){}}}
@@ -772,8 +773,8 @@ function goalSheet(id,edit){
 const BR=[
  ['logement','loyer|edf|engie|veolia|syndic|foncia|nexity|orpi|century 21|laforet|assurance habitation|taxe fonci[eè]re'],
  ['abos','netflix|spotify|disney\\s*\\+?|prime video|canal\\s*\\+|youtube premium|apple music|deezer|ocs|molotov|adobe|microsoft 365|free mobile|orange|sfr|bouygues|sosh|red by sfr'],
- ['transport','sncf|ratp|navigo|ouigo|trainline|totalenergies|total energies|total access|total relais|shell|esso|bp|avia|intermarch[ée] carburant|uber|bolt|blablacar|getaround|vinci autoroutes|sanef|aprr|indigo|q-?park|saemes|tisseo|tcl|keolis|air france|easyjet|ryanair|transavia'],
- ['resto','mc\\s?donald\'?s?|mcdo|burger king|kfc|quick|subway|five guys|domino\'?s|pizza hut|pizza|sushi shop|sushi|kebab|starbucks|paul|brioche dor[ée]e|columbus caf[ée]|pr[eè]t [àa] manger|flunch|buffalo grill|hippopotamus|courtepaille|l\'?occitane caf[eé]|restaurant|brasserie|bistro|caf[ée]|bar|uber eats|deliveroo|just eat'],
+ ['transport','gazole|diesel|sp\\s?9[58]|carburant|essence|station[\\s\\-]service|total\\s*acc[eè]s|sncf|ratp|navigo|ouigo|trainline|totalenergies|total energies|total relais|shell|esso|bp|avia|intermarch[ée] carburant|uber|bolt|blablacar|getaround|vinci autoroutes|sanef|aprr|indigo|q-?park|saemes|tisseo|tcl|keolis|air france|easyjet|ryanair|transavia'],
+ ['resto','menu du jour|maxi best|best of|frites|sandwich|addition|plat du jour|mc\\s?donald\'?s?|mcdo|burger king|kfc|quick|subway|five guys|domino\'?s|pizza hut|pizza|sushi shop|sushi|kebab|starbucks|paul|brioche dor[ée]e|columbus caf[ée]|pr[eè]t [àa] manger|flunch|buffalo grill|hippopotamus|courtepaille|l\'?occitane caf[eé]|restaurant|brasserie|bistro|caf[ée]|bar|uber eats|deliveroo|just eat'],
  ['loisirs','ugc|path[ée]|gaumont|mk2|kinepolis|cin[ée]ma|bowling|laser game|escape game|mus[ée]e|th[ée][aâ]tre|concert|ticketmaster|billetterie|parc asterix|disneyland|futuroscope|puy du fou|decathlon loisirs|steam|playstation|nintendo|xbox'],
  ['shopping','zara|h\\s?&\\s?m|kiabi|uniqlo|primark|c[ée]l[ée]o|jules|bershka|pull\\s?&\\s?bear|stradivarius|mango|promod|cam[aï]eu|etam|undiz|jennyfer|la halle|g[ée]mo|besson|andr[ée]|eram|minelli|sephora|marionnaud|nocib[ée]|yves rocher|fnac|darty|boulanger(?!ie)|decathlon|intersport|go sport|ikea|conforama|leroy merlin|castorama|brico d[ée]p[oô]t|bricorama|cultura|maisons du monde|gifi|action|la redoute|zalando|amazon|shein|vinted|cdiscount|nike|adidas|lego|toys r us|king jouet|jouu?et club'],
  ['courses','auchan|carrefour|e\\.?\\s?leclerc|leclerc|lidl|aldi|intermarch[ée]|monoprix|franprix|casino|super\\s?u|hyper\\s?u|u express|picard|biocoop|naturalia|grand frais|netto|cora|g20|[ée]picerie|boulangerie|boucherie|primeur|fromager|poissonnerie|bio c\'? bon|thiriet|leader price|match|spar|vival|carrefour city|carrefour market|pharmacie|parapharmacie|supermarch[ée]|hypermarch[ée]|drive']];
@@ -781,18 +782,48 @@ const RX=BR.map(([c,l])=>[c,new RegExp('(?:^|[^a-zà-ÿ])('+l+')(?![a-zà-ÿ])',
 const MOISN=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 function titleCase(s){return s.toLowerCase().replace(/(^|[\s'\-])([a-zà-ÿ])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\bH&m\b/,'H&M').replace(/\bUgc\b/,'UGC').replace(/\bSncf\b/,'SNCF').replace(/\bRatp\b/,'RATP').replace(/\bKfc\b/,'KFC').replace(/\bBp\b/,'BP').replace(/\bMcdo\b/,'McDo').replace(/\bIkea\b/,'IKEA')}
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+const OCRFIX={'0':'o','1':'l','4':'a','5':'s','8':'b','@':'a','$':'s'};
+const ktoks=l=>norm(l).replace(/[^a-z0-9@$ ]/g,' ').split(/\s+/).filter(Boolean).map(w=>w.replace(/[01458@$]/g,c=>OCRFIX[c]));
+const near=(w,k)=>w===k||(k.length>=5&&w.length>=4&&lev(w,k)<=1)||(k.length>=8&&lev(w,k)<=2);
+const hasKw=(l,ks)=>ktoks(l).some(w=>ks.some(k=>near(w,k)));
+const KW_TOT=['total','payer','montant','ttc','cb','carte','reglement','somme'],KW_BAD=['tva','ht','rendu','remise','especes','espece','dont','fidelite','cagnotte','avantage','articles','article','pieces','qte','economie','cumul','points','sous','subtotal'];
+const STOP=new Set(['total','access','relais','market','express','city','drive','super','hyper','carte','parking','station','vinci','energies','burger','pizza','sushi','restaurant','brasserie','bistro','livre','cinema','musee','concert','epicerie','boulangerie','boucherie','primeur','pharmacie']);
+const BR_TOK=(()=>{const m=new Map();BR.forEach(([c,l])=>l.split('|').forEach(alt=>alt.replace(/\\s\??\*?/g,' ').replace(/[^a-zà-ÿ ]/gi,' ').split(/\s+/).filter(w=>w.length>=5).forEach(w=>{const k=norm(w);if(!STOP.has(k)&&!m.has(k))m.set(k,c)})));return m})();
+function fixNums(line){
+  const conv=tok=>tok.replace(/[OoQD]/g,'0').replace(/[lI|]/g,'1').replace(/[Ss]/g,'5').replace(/[Bb]/g,'8');
+  return line.replace(/([0-9OoQDlI|SsBb]{1,5})([.,·\-])([0-9OoSsBblI|]{2})(?![0-9A-Za-z])/g,(m,a,s,b)=>/[0-9]/.test(m)?conv(a)+','+conv(b):m)
+             .replace(/([0-9OoQDlI|SsBb]{2,5})\s([0-9OoSsBblI|]{2})\s*(?:€|eur|euros?)?\s*$/i,(m,a,b)=>/[0-9]/.test(a)&&/^[0-9OoSsBblI|]{2}$/.test(b)&&/[0-9]/.test(a+b)?conv(a)+','+conv(b):m);
+}
+const CITIES=['Paris','Lyon','Marseille','Toulouse','Nice','Nantes','Bordeaux','Lille','Strasbourg','Rennes','Montpellier','Reims','Toulon','Grenoble','Dijon','Angers','Nîmes','Villeurbanne','Brest','Limoges','Tours','Amiens','Perpignan','Metz','Besançon','Orléans','Rouen','Mulhouse','Caen','Nancy','Bobigny','Créteil','Nanterre','Versailles','Argenteuil','Montreuil','Saint-Denis','Boulogne-Billancourt','Clermont-Ferrand','Aix-en-Provence','Le Mans','Le Havre','Avignon','Poitiers','Pau','La Rochelle','Cannes','Antibes','Colmar','Troyes','Lorient','Quimper','Valence','Annecy','Chambéry','Vannes','Évry','Massy','Ivry-sur-Seine','Vincennes','Rosny-sous-Bois'];
+function cityFix(c){const k=norm(c).replace(/[^a-z]/g,'');if(k.length<4)return '';let b=null;for(const v of CITIES){const kv=norm(v).replace(/[^a-z]/g,'');const d=lev(k,kv);if(d<=(kv.length>=6?2:1)&&(!b||d<b.d))b={v,d}}return b?b.v:(k.length>=5?c:'')}
+function fuzzyBrand(lines){
+  const words=[];lines.slice(0,12).forEach(l=>ktoks(l).forEach(w=>{if(w.length>=5)words.push(w)}));
+  let best=null;
+  for(const w of words)for(const [k,c] of BR_TOK){if(Math.abs(w.length-k.length)>2)continue;const d=lev(w,k),lim=k.length>=8?2:1;if(d<=lim&&(!best||d<best.d||(d===best.d&&k.length>best.k.length)))best={k,c,d}}
+  return best;
+}
+const GEN=/^(gazole|diesel|carburant|essence|sp ?9[58]|frites|sandwich|addition|menu du jour|plat du jour|maxi best|best of|pharmacie|restaurant|brasserie|bistro|caf[eé]|bar|pizza|sushi|kebab|boulangerie|boucherie|primeur|fromager|epicerie|[eé]picerie|supermarch[eé]|hypermarch[eé]|cin[eé]ma|mus[eé]e|th[eé][aâ]tre|concert|parking|station.*|drive|[eé]picerie|menu)$/i;
+function cleanPlace(s){const w=String(s||'').split(/\s+/).map(x=>x.replace(/[^A-Za-zÀ-ÿ'&.\-]/g,'')).filter(x=>(x.match(/[A-Za-zÀ-ÿ]/g)||[]).length>=3);return w.slice(0,4).join(' ')}
 function parseReceipt(text){
-  const lines=String(text||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean),full=lines.join('\n');
+  const lines=String(text||'').split(/\r?\n/).map(l=>fixNums(l.trim())).filter(Boolean),full=lines.join('\n');
   const re=/(\d{1,4}(?:[ .]\d{3})*[.,]\d{2})(?!\d)/g,num=s=>parseFloat(s.replace(/\s/g,'').replace(/\.(?=\d{3}(?:\D|$))/g,'').replace(',','.'));
-  const strong=/(net\s*[àa]\s*payer|total\s*(ttc|eur|euros?|[àa]\s*payer|g[ée]n[ée]ral|re[çc]u|pay[ée]|du|d[ûu])?\b|montant\s*(ttc|total|d[uû]|pay[ée]|re[çc]u)?|[àa]\s*payer|reste [àa] payer|carte\s*bancaire|\bcb\b|\bcarte\b|somme (pay[ée]e|re[çc]ue)|r[èe]glement)/i,bad=/(tva|\bht\b|rendu|remise|[ée]conom|dont|esp[èe]ces|fid[ée]lit|cagnotte|avantage|articles?\b|pi[èe]ces?\b|qt[ée]|%)/i;
-  const keyed=[],all=[];
-  lines.forEach(l=>{const m=[...l.matchAll(re)].map(x=>num(x[1])).filter(v=>v>0&&v<100000);m.forEach(v=>{if(!/(tva|\bht\b|rendu|%)/i.test(l))all.push(v)});if(strong.test(l)&&!bad.test(l))m.forEach(v=>keyed.push(v))});
-  const quittance=/(quittance|avis d.?[ée]ch[ée]ance|bailleur|locataire)/i.test(full);
+  const rows=lines.map((l,i)=>({i,l,v:[...l.matchAll(re)].map(x=>num(x[1])).filter(v=>v>0&&v<100000),tot:hasKw(l,KW_TOT)||/net\s*[àa]\s*payer|total/i.test(l),bad:hasKw(l,KW_BAD)||/%/.test(l)}));
+  const quittance=/(quittance|avis d.?[ée]ch[ée]ance|bailleur|locataire)/i.test(full)||lines.some(l=>hasKw(l,['quittance','bailleur','locataire']));
   let total=0,sure=false;
+  const keyed=[];rows.forEach(r=>{if(r.tot&&!r.bad)r.v.forEach(v=>keyed.push(v))});
   if(keyed.length){const f={};keyed.forEach(v=>f[v]=(f[v]||0)+1);total=+Object.keys(f).sort((a,b)=>f[b]-f[a]||b-a)[0];sure=true}
-  if(quittance&&!sure){const parts=[];lines.forEach(l=>{if(/(loyer|charges|provision)/i.test(l)&&!/total/i.test(l)){const m=[...l.matchAll(re)].map(x=>num(x[1]));if(m.length)parts.push(m[m.length-1])}});if(parts.length){total=Math.round(parts.reduce((a,b)=>a+b,0)*100)/100;sure=true}}
-  if(!total&&all.length)total=Math.max(...all);
-  let date=null;const dm=full.match(/(\d{2})[\/.\-](\d{2})[\/.\-](\d{4}|\d{2})(?!\d)/);
+  if(quittance&&!sure){const parts=[];rows.forEach(r=>{if(/(loyer|charges|provision)/i.test(r.l)&&!/total/i.test(r.l)&&r.v.length)parts.push(r.v[r.v.length-1])});if(parts.length){total=Math.round(parts.reduce((a,b)=>a+b,0)*100)/100;sure=true}}
+  if(!total){
+    const cand=new Map();rows.forEach(r=>{if(!r.bad)r.v.forEach(v=>{const c=cand.get(v)||{n:0,late:false};c.n++;if(r.i>=lines.length*.45)c.late=true;cand.set(v,c)})});
+    if(cand.size){
+      const vals=[...cand.keys()],mx=Math.max(...vals);let bestS=-1;
+      for(const [v,c] of cand){const rest=vals.filter(x=>x!==v).reduce((a,b)=>a+b,0);const sumOk=vals.length>2&&Math.abs(rest-v)<=Math.max(.05,v*.012);const s=(c.n>=2?3:0)+(v===mx?2:0)+(c.late?1:0)+(sumOk?3:0);if(s>bestS){bestS=s;total=v}}
+      sure=bestS>=5;
+    }
+  }
+  if(total>(sure?20000:1500))total=0,sure=false;
+  let date=null;const dm=full.replace(/[Oo]/g,'0').match(/(\d{2})[\/.\-](\d{2})[\/.\-](\d{4}|\d{2})(?!\d)/);
   if(dm){let d=+dm[1],mo=+dm[2],y=+dm[3];if(y<100)y+=2000;const dt=new Date(y,mo-1,d);if(mo>=1&&mo<=12&&d>=1&&d<=31&&dt.getMonth()===mo-1&&dt<=new Date(Date.now()+864e5)&&y>=2020)date=y+'-'+pad(mo)+'-'+pad(d)}
   let mois=null;const mm=norm(full).match(/(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)\s+(20\d{2})/);
   if(mm){const k=['janvier','fevrier','mars','avril','mai','juin','juillet','aout','septembre','octobre','novembre','decembre'].indexOf(mm[1]);mois={k,y:+mm[2]};if(!date&&quittance)date=mm[2]+'-'+pad(k+1)+'-01'}
@@ -800,33 +831,157 @@ function parseReceipt(text){
   let cat=null,brand=null,byBrand=false;
   if(quittance){cat='logement';byBrand=true}
   if(!cat){for(const [c,r] of RX){const x=head.match(r);if(x){cat=c;brand=x[1];byBrand=true;break}}}
+  if(!cat){const fb=fuzzyBrand(lines);if(fb){cat=fb.c;brand=fb.k;byBrand=true}}
   if(!cat){for(const [c,r] of RX){const x=full.match(r);if(x){cat=c;brand=x[1];break}}}
-  let label='';
-  if(quittance){const dd=mois||(date?{k:+date.slice(5,7)-1,y:+date.slice(0,4)}:null);label='Loyer'+(dd?' '+MOISN[dd.k]+' '+dd.y:'')}
-  else if(brand)label=titleCase(brand.replace(/\s+/g,' ').trim());
-  else{const mer=(lines.find(l=>/[A-Za-zÀ-ÿ]{3,}/.test(l)&&!/(ticket|tel|t[ée]l|www|http|siret|rue|avenue|bd |boulevard|\d{5})/i.test(l))||'').replace(/[^A-Za-zÀ-ÿ0-9&' .\-]/g,'').trim();label=titleCase(mer).slice(0,40)}
-  return{amount:total,date,label,cat:cat||'courses',doc:quittance?'quittance':'ticket',confident:!!(total&&sure&&cat&&byBrand)};
+  const cm=lines.slice(0,14).join('\n').match(/\b\d{5}\s+([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ' \-]{2,26})/);
+  const city=cm?cityFix(titleCase(cm[1].replace(/\s+$/,'').replace(/\s+(cedex|sarl|sas)\b.*/i,''))):'';
+  let label='',place=false;
+  if(quittance){const dd=mois||(date?{k:+date.slice(5,7)-1,y:+date.slice(0,4)}:null);label='Loyer'+(dd?' '+MOISN[dd.k]+' '+dd.y:'');place=true}
+  else if(brand&&!GEN.test(brand.trim())){label=titleCase(brand.replace(/\s+/g,' ').trim())+(city?' '+city:'');place=true}
+  else{const mer=(lines.find(l=>(l.match(/[A-Za-zÀ-ÿ]/g)||[]).length>=4&&!/(ticket|tel|t[ée]l|www|http|siret|rue|avenue|bd |boulevard|\d{5}|caisse|date)/i.test(l))||'').replace(/[^A-Za-zÀ-ÿ0-9&' .\-]/g,'').trim();label=(titleCase(cleanPlace(mer)).slice(0,32)+(city&&cleanPlace(mer)?' '+city:'')).trim();place=!!label}
+  return{amount:total,keyed:[...new Set(keyed)],date,label,cat:cat||'courses',doc:quittance?'quittance':'ticket',sure,place,confident:!!(total&&sure&&cat&&byBrand)};
 }
 let demoI=-1;
 function sampleReceipt(i){const d=new Date(),dt=`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`;
   return [`QUITTANCE DE LOYER\nPériode du 01/${pad(d.getMonth()+1)}/${d.getFullYear()} au 31/${pad(d.getMonth()+1)}/${d.getFullYear()}\nBailleur : M. Martin\nLocataire : Mme Dubois\nLoyer hors charges 700,00 €\nProvision pour charges 50,00 €\nTotal reçu 750,00 €`,
   `ZARA\nZARA FRANCE SARL\nCC Les Halles 75001 PARIS\n1 x ROBE LONGUE 39.95\n1 x T-SHIRT 12.95\nTOTAL ARTICLES 2\nTOTAL EUR 52.90\nCB 52.90\n${dt} 15:21`,
   `AUCHAN SUPERMARCHE\nTicket 4521\nLAIT 6X1L 7,14\nPAIN 1,20\nTOTAL A PAYER 63,47\nCB 63,47\nCumul fidélité 1,20\n${dt}`][i%3]}
-let ocrW=null,ocrLoad=null;
+let ocrLoad=null;
 function loadOcr(){
   if(window.Tesseract)return Promise.resolve(true);
   return ocrLoad||(ocrLoad=new Promise(res=>{const s=document.createElement('script');s.src='ocr/tesseract.min.js';s.onload=()=>res(!!window.Tesseract);s.onerror=()=>{ocrLoad=null;res(false)};document.head.appendChild(s)}));
 }
-async function prepImage(file){
-  const bmp=await createImageBitmap(file,{imageOrientation:'from-image'}),mx=Math.max(bmp.width,bmp.height),k=mx>1900?1900/mx:mx<1100?Math.min(2,1500/mx):1;
-  const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
-  const x=c.getContext('2d');x.filter='grayscale(1) contrast(1.4)';x.drawImage(bmp,0,0,c.width,c.height);return c;
+const odd=n=>{n=Math.round(n);return n%2?n:n+1};
+const withTimeout=(p,ms,onT)=>new Promise((res,rej)=>{const tm=setTimeout(()=>{try{onT&&onT()}catch(e){}rej(new Error('timeout'))},ms);p.then(v=>{clearTimeout(tm);res(v)},e=>{clearTimeout(tm);rej(e)})});
+const cvOf=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
+async function decodeBitmap(file){try{return await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){return await createImageBitmap(file)}}
+function grayOf(cv){const w=cv.width,h=cv.height,d=cv.getContext('2d').getImageData(0,0,w,h).data,g=new Uint8ClampedArray(w*h);for(let i=0,j=0;i<d.length;i+=4,j++)g[j]=(d[i]*77+d[i+1]*150+d[i+2]*29)>>8;return g}
+function adaptiveBin(g,w,h,win,off){
+  const W1=w+1,I=new Float64Array(W1*(h+1));
+  for(let y=0;y<h;y++){let s=0;for(let x=0;x<w;x++){s+=g[y*w+x];I[(y+1)*W1+x+1]=I[y*W1+x+1]+s}}
+  const out=new Uint8ClampedArray(w*h),r=win>>1;
+  for(let y=0;y<h;y++){const y0=Math.max(0,y-r),y1=Math.min(h,y+r+1);for(let x=0;x<w;x++){const x0=Math.max(0,x-r),x1=Math.min(w,x+r+1),sum=I[y1*W1+x1]-I[y0*W1+x1]-I[y1*W1+x0]+I[y0*W1+x0],m=sum/((x1-x0)*(y1-y0));out[y*w+x]=g[y*w+x]<m*(1-off)?0:255}}
+  return out;
 }
-async function ocrRun(cv,psm,prog){
+function binToCanvas(b,w,h){const c=cvOf(w,h),x=c.getContext('2d'),im=x.createImageData(w,h);for(let i=0,j=0;j<b.length;i+=4,j++){im.data[i]=im.data[i+1]=im.data[i+2]=b[j];im.data[i+3]=255}x.putImageData(im,0,0);return c}
+function blur3(g,w,h){
+  const o=new Uint8ClampedArray(w*h),tmp=new Uint16Array(w*h);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const a=g[y*w+Math.max(0,x-1)],b=g[y*w+x],c=g[y*w+Math.min(w-1,x+1)];tmp[y*w+x]=a+b+c}
+  for(let y=0;y<h;y++){const ym=Math.max(0,y-1),yp=Math.min(h-1,y+1);for(let x=0;x<w;x++)o[y*w+x]=(tmp[ym*w+x]+tmp[y*w+x]+tmp[yp*w+x])/9}
+  return o;
+}
+/* le papier du ticket est plus clair que la table : on le repère par seuil d'Otsu sur une vignette */
+function levelsCanvas(g,w,h){
+  const hist=new Uint32Array(256);for(let i=0;i<g.length;i++)hist[g[i]]++;
+  const lo=pct(hist,g.length*.02),hi=pct(hist,g.length*.985),sc=255/Math.max(40,hi-lo),o=new Uint8ClampedArray(g.length);
+  for(let i=0;i<g.length;i++)o[i]=Math.max(0,Math.min(255,(g[i]-lo)*sc));
+  return binToCanvas(o,w,h);
+}
+function pct(hist,n){let s=0;for(let i=0;i<256;i++){s+=hist[i];if(s>=n)return i}return 255}
+/* la taille des caractères compte pour la lecture : on prépare plusieurs largeurs */
+/* l'écart entre deux lignes de texte donne la bonne taille d'image pour la lecture */
+function bestWidth(fin){
+  try{
+    const k=Math.min(1,700/fin.width),c=cvOf(fin.width*k,fin.height*k);c.getContext('2d').drawImage(fin,0,0,c.width,c.height);
+    const w=c.width,h=c.height,b=adaptiveBin(blur3(grayOf(c),w,h),w,h,odd(w/14),.12),rs=new Float32Array(h);
+    let tot=0;for(let y=0;y<h;y++){let n=0;for(let x=0;x<w;x++)if(b[y*w+x]===0)n++;rs[y]=n;tot+=n}
+    const m=tot/h;for(let y=0;y<h;y++)rs[y]-=m;
+    const ac=[];let best=0,bl=0;const L=Math.min(140,h>>1);
+    for(let l=12;l<=L;l++){let s=0;for(let y=0;y+l<h;y++)s+=rs[y]*rs[y+l];ac[l]=s;if(s>best){best=s;bl=l}}
+    if(!bl)return 900;
+    let pitch=bl;for(let l=12;l<bl;l++){if(ac[l]>=best*.6&&ac[l]>=(ac[l-1]||0)&&ac[l]>=(ac[l+1]||0)){pitch=l;break}}
+    return Math.round(Math.min(2000,Math.max(600,c.width*58/pitch)));
+  }catch(e){return 900}
+}
+function variant(fin,W,kind){
+  const k=Math.min(1,W/fin.width),c=cvOf(fin.width*k,fin.height*k),x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(fin,0,0,c.width,c.height);
+  const w=c.width,h=c.height,g=blur3(grayOf(c),w,h);
+  return kind==='bin'?binToCanvas(despeckle(adaptiveBin(blur3(g,w,h),w,h,odd(w/18),.10),w,h),w,h):levelsCanvas(g,w,h);
+}
+function despeckle(b,w,h){
+  const o=new Uint8ClampedArray(b);
+  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;if(b[i]!==0)continue;let n=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if((dx||dy)&&b[i+dy*w+dx]===0)n++;if(n<2)o[i]=255}
+  return o;
+}
+function paperBox(g,w,h,mc){
+  if(mc===undefined)mc=2.5;
+  const tw=120,th=Math.max(40,Math.round(120*h/w)),t=new Float32Array(tw*th);
+  for(let y=0;y<th;y++){const y0=(y*h/th)|0,y1=Math.max(y0+1,((y+1)*h/th)|0);for(let x=0;x<tw;x++){const x0=(x*w/tw)|0,x1=Math.max(x0+1,((x+1)*w/tw)|0);let s=0,n=0;for(let yy=y0;yy<y1;yy++)for(let xx=x0;xx<x1;xx++){s+=g[yy*w+xx];n++}t[y*tw+x]=s/n}}
+  const hist=new Float32Array(256);for(const v of t)hist[Math.min(255,v|0)]++;
+  let sum=0;for(let i=0;i<256;i++)sum+=i*hist[i];let wB=0,sB=0,bv=0,thr=128;const N=t.length;
+  for(let i=0;i<256;i++){wB+=hist[i];if(!wB)continue;const wF=N-wB;if(!wF)break;sB+=i*hist[i];const mB=sB/wB,mF=(sum-sB)/wF,v=wB*wF*(mB-mF)*(mB-mF);if(v>bv){bv=v;thr=i}}
+  let sF=0,nF=0,sBk=0,nBk=0;for(const v of t){if(v>thr){sF+=v;nF++}else{sBk+=v;nBk++}}
+  if(!nF||!nBk||sF/nF-sBk/nBk<22)return null;
+  const seen=new Uint8Array(tw*th);let best=null;
+  for(let s=0;s<t.length;s++){if(t[s]<=thr||seen[s])continue;const st=[s];seen[s]=1;const cells=[];let x0=tw,x1=-1,y0=th,y1=-1;
+    while(st.length){const c=st.pop();cells.push(c);const cx=c%tw,cy=(c/tw)|0;x0=Math.min(x0,cx);x1=Math.max(x1,cx);y0=Math.min(y0,cy);y1=Math.max(y1,cy);
+      for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=cx+dx,ny=cy+dy;if(nx<0||ny<0||nx>=tw||ny>=th)continue;const n=ny*tw+nx;if(t[n]>thr&&!seen[n]){seen[n]=1;st.push(n)}}}
+    if(!best||cells.length>best.cells.length)best={cells,x0,x1,y0,y1}}
+  if(!best)return null;const a=best.cells.length/N;if(a<.05||a>.92)return null;
+  const mask=new Uint8Array(tw*th);for(const c of best.cells)mask[c]=1;
+  const sx=w/tw,sy=h/th,mx=sx*mc,my=sy*mc;
+  return{box:{x0:Math.max(0,best.x0*sx-mx),x1:Math.min(w,(best.x1+1)*sx+mx),y0:Math.max(0,best.y0*sy-my),y1:Math.min(h,(best.y1+1)*sy+my)},frac:a,inPaper:(x,y)=>mask[Math.min(th-1,(y/sy)|0)*tw+Math.min(tw-1,(x/sx)|0)]===1};
+}
+function findRegion(b,w,h){
+  const GX=24,GY=32,cw=w/GX,ch=h/GY,den=new Float32Array(GX*GY);
+  for(let y=0;y<h;y++){const gy=Math.min(GY-1,(y/ch)|0);for(let x=0;x<w;x++)if(b[y*w+x]===0)den[gy*GX+Math.min(GX-1,(x/cw)|0)]++}
+  const area=cw*ch;for(let i=0;i<den.length;i++)den[i]/=area;
+  const sorted=[...den].sort((a,c)=>a-c),med=sorted[sorted.length>>1],thr=Math.max(.05,med*3),act=den.map(v=>v>thr?1:0),seen=new Uint8Array(den.length);
+  let best=null,bestMass=0;
+  for(let s=0;s<den.length;s++){if(!act[s]||seen[s])continue;const st=[s];seen[s]=1;let mass=0,x0=GX,x1=-1,y0=GY,y1=-1;
+    while(st.length){const c=st.pop(),cx=c%GX,cy=(c/GX)|0;mass+=den[c];x0=Math.min(x0,cx);x1=Math.max(x1,cx);y0=Math.min(y0,cy);y1=Math.max(y1,cy);
+      for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const nx=cx+dx,ny=cy+dy;if(nx<0||ny<0||nx>=GX||ny>=GY)continue;const n=ny*GX+nx;if(act[n]&&!seen[n]){seen[n]=1;st.push(n)}}}
+    if(mass>bestMass){bestMass=mass;best={x0,x1,y0,y1}}}
+  if(!best||bestMass<1.2)return{x0:0,y0:0,x1:w,y1:h};
+  const mx=cw*1.2,my=ch*1.2;
+  return{x0:Math.max(0,best.x0*cw-mx),x1:Math.min(w,(best.x1+1)*cw+mx),y0:Math.max(0,best.y0*ch-my),y1:Math.min(h,(best.y1+1)*ch+my)};
+}
+function findSkew(b,w,h,r,inP){
+  const pts=[];for(let y=r.y0|0;y<r.y1;y++)for(let x=r.x0|0;x<r.x1;x++)if(b[y*w+x]===0&&(!inP||inP(x,y)))pts.push(x,y);
+  if(pts.length<600)return 0;
+  const cx=(r.x0+r.x1)/2,cy=(r.y0+r.y1)/2,R=Math.hypot(r.x1-r.x0,r.y1-r.y0);
+  const score=a=>{const s=Math.sin(a),c=Math.cos(a),bins=new Float32Array(Math.ceil(R)+3);for(let i=0;i<pts.length;i+=2){bins[((pts[i]-cx)*-s+(pts[i+1]-cy)*c+R/2)|0]++}let q=0;for(const v of bins)q+=v*v;return q};
+  let best=0,bs=score(0);const base=bs;
+  for(let d=-18;d<=18;d+=2){const a=d*Math.PI/180,sc=score(a);if(sc>bs){bs=sc;best=a}}
+  for(let d=-1.5;d<=1.5;d+=.5){const a=best+d*Math.PI/180,sc=score(a);if(sc>bs){bs=sc;best=a}}
+  return bs>base*1.03?best:0;
+}
+/* repère le ticket dans la photo, le redresse, puis prépare deux versions : noir et blanc local, et gris contrasté */
+async function prepPasses(file){
+  const bmp=await decodeBitmap(file),W0=bmp.width,H0=bmp.height,k=Math.min(1,640/Math.max(W0,H0)),sm=cvOf(W0*k,H0*k);
+  sm.getContext('2d').drawImage(bmp,0,0,sm.width,sm.height);
+  const w=sm.width,h=sm.height,g0=blur3(grayOf(sm),w,h),bn=adaptiveBin(g0,w,h,odd(Math.max(15,Math.min(w,h)/22)),.14),pp=paperBox(g0,w,h),reg=pp?pp.box:findRegion(bn,w,h),ang=findSkew(bn,w,h,reg,pp&&pp.inPaper);
+  const rw=(reg.x1-reg.x0)/k,rh=(reg.y1-reg.y0)/k,pad=.05;
+  let s=Math.min(2,Math.max(.25,1800/rw));const px=(rw*(1+2*pad)*s)*(rh*(1+2*pad)*s);if(px>4.2e6)s*=Math.sqrt(4.2e6/px);
+  const ow=rw*(1+2*pad)*s,oh=rh*(1+2*pad)*s,raw=cvOf(ow,oh),rx=raw.getContext('2d');
+  rx.fillStyle='#fff';rx.fillRect(0,0,raw.width,raw.height);rx.translate(raw.width/2,raw.height/2);rx.rotate(-ang);rx.scale(s,s);
+  rx.drawImage(bmp,-((reg.x0+reg.x1)/2/k),-((reg.y0+reg.y1)/2/k));
+  /* coupe les bords de table : on ne garde que le papier, désormais droit */
+  let fin=raw;
+  try{const gr=grayOf(raw),pb=paperBox(gr,raw.width,raw.height,-0.7);
+    if(pb&&pb.frac>.25){const b=pb.box,cw=Math.round(b.x1-b.x0),ch=Math.round(b.y1-b.y0);if(cw>200&&ch>200){fin=cvOf(cw,ch);fin.getContext('2d').drawImage(raw,b.x0,b.y0,cw,ch,0,0,cw,ch)}}}catch(e){}
+  return{fin};
+}
+let ocrW=null;
+function killWorker(){try{ocrW&&ocrW.terminate()}catch(e){}ocrW=null}
+async function ensureWorker(say){
+  if(ocrW)return;
   if(!(await loadOcr()))throw new Error('ocr-indisponible');
-  if(!ocrW)ocrW=await Tesseract.createWorker('fra',1,{workerPath:'ocr/worker.min.js',corePath:'ocr',langPath:'ocr/lang',gzip:true,workerBlobURL:false,logger:m=>{if(m.status==='recognizing text')prog(Math.round(m.progress*100))}});
-  try{await ocrW.setParameters({tessedit_pageseg_mode:psm})}catch(e){}
-  const r=await ocrW.recognize(cv);return r.data.text;
+  ocrW=await Tesseract.createWorker('fra',1,{workerPath:'ocr/worker.min.js',corePath:'ocr',langPath:'ocr/lang',gzip:true,workerBlobURL:false,logger:m=>{if(m.status==='recognizing text')say('Lecture du ticket… '+Math.round(m.progress*100)+' %');else if(/load|initializ/i.test(m.status||''))say('Préparation de la lecture…')}});
+}
+async function ocrPass(cv,psm,say){
+  await ensureWorker(say);
+  try{await ocrW.setParameters({tessedit_pageseg_mode:psm,preserve_interword_spaces:'1'})}catch(e){}
+  const r=await ocrW.recognize(cv);return r.data.text||'';
+}
+const scoreR=r=>(r.amount?2:0)+(r.sure?2:0)+(r.confident?2:0)+(r.place?2:0)+(r.date?.5:0)+(r.label?.5:0);
+function mergeR(a,b){
+  if(!a)return b;const [x,y]=scoreR(b)>scoreR(a)?[b,a]:[a,b],o={...x};
+  if(!o.amount&&y.amount){o.amount=y.amount;o.sure=y.sure}
+  if(!o.place&&y.place){o.label=y.label;o.cat=y.cat;o.place=true}
+  if(!o.date&&y.date)o.date=y.date;
+  o.confident=!!(o.amount&&o.sure&&o.place&&(o.confident||y.confident));
+  return o;
 }
 function pickImage(cam){
   const i=document.createElement('input');i.type='file';i.accept='image/*';if(cam)i.setAttribute('capture','environment');
@@ -862,7 +1017,7 @@ function aiNormalize(j){
   if(date){const dt=new Date(date+'T12:00:00');if(isNaN(dt)||dt>new Date(Date.now()+864e5)||+date.slice(0,4)<2020)date=null}
   const amount=isFinite(total)&&total>0&&total<100000?Math.round(total*100)/100:0;
   const label=String(j.libelle||j.commercant||'').slice(0,40);
-  return{amount,date,label,cat,doc:j.document||'ticket',confident:!!(amount&&typeof j.confiance==='number'?j.confiance>=.7:amount),ai:true};
+  return{amount,date,label,cat,doc:j.document||'ticket',confident:!!(amount&&typeof j.confiance==='number'?j.confiance>=.7:amount),sure:true,place:!!label,ai:true};
 }
 async function aiRead(file,signal){
   const d=new Date(),today=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),blob=await aiBlob(file),prompt=aiPrompt(today);
@@ -872,29 +1027,45 @@ async function aiRead(file,signal){
   if(!r.ok)throw new Error('ia-http-'+r.status);return aiNormalize(await r.json());
 }
 let scanCtl=null;
-const scoreR=r=>(r.amount?1:0)+(r.confident?2:0)+(r.date?.5:0)+(r.label?.5:0);
 async function scanFile(file){
   scanCtl=new AbortController();const ctl=scanCtl,useAI=aiOn();
-  openSheet('Analyse de la photo',`<div class="spin" aria-hidden="true"></div><p class="note" id="sp">${useAI?'Claude lit votre document…':'Lecture sur votre téléphone…'}</p>${useAI?'<p class="note" style="margin-top:-6px;font-size:12px">La photo est envoyée à Claude pour être lue, puis oubliée par Budg&amp;Co.</p>':''}<button class="btn soft" data-act="scan-cancel">Annuler</button>`);
-  const sp=()=>document.querySelector('#sp');
+  openSheet('Analyse de la photo',`<div class="spin" aria-hidden="true"></div><p class="note" id="sp">${useAI?'Claude lit votre document…':'Analyse de la photo…'}</p>${useAI?'<p class="note" style="margin-top:-6px;font-size:12px">La photo est envoyée à Claude pour être lue, puis oubliée par Budg&amp;Co.</p>':''}<button class="btn soft" data-act="scan-cancel">Annuler</button>`);
+  const say=m=>{const e=document.querySelector('#sp');if(e)e.textContent=m};
   if(useAI){
-    try{const r=await aiRead(file,ctl.signal);if(ctl.signal.aborted)return;finishScan(r,'');return}
-    catch(e){if(ctl.signal.aborted||e.code==='cancelled')return;const s=sp();if(s)s.textContent='Lecture par IA indisponible, lecture sur votre téléphone…'}
+    try{const r=await withTimeout(aiRead(file,ctl.signal),60000,()=>ctl.signal.aborted||0);if(ctl.signal.aborted)return;finishScan(r,'');return}
+    catch(e){if(ctl.signal.aborted||e.code==='cancelled')return;say('Lecture par IA indisponible, lecture sur votre téléphone…')}
   }
   try{
-    const cv=await prepImage(file),prog=p=>{const e=sp();if(e)e.textContent='Lecture en cours… '+p+' %'};
-    let txt=await ocrRun(cv,'4',prog),r=parseReceipt(txt);
+    const deadline=Date.now()+100000;
+    let pass=null;try{pass=await withTimeout(prepPasses(file),25000)}catch(e){pass=null}
+    if(!pass){const bmp=await decodeBitmap(file),k=Math.min(1,1800/Math.max(bmp.width,bmp.height)),c=cvOf(bmp.width*k,bmp.height*k),x=c.getContext('2d');x.drawImage(bmp,0,0,c.width,c.height);pass={fin:c}}
+    const fin=pass.fin,W0=bestWidth(fin);
+    const plan=[[W0,'bin','6'],[W0,'soft','6'],[Math.round(W0*.8),'bin','6'],[Math.round(W0*1.25),'soft','6'],[Math.round(W0*.65),'bin','6']];
+    if(window.__dbg)window.__pass=pass;
+    let best=null,ocrOk=false;const tally=new Map(),vote=(v,w)=>tally.set(v,(tally.get(v)||0)+w);
+    for(const [W,kind,psm] of plan){
+      if(ctl.signal.aborted)return;if(Date.now()>deadline)break;
+      try{
+        const cv=variant(fin,W,kind);if(window.__dbg)window.__pass={bin:cv,soft:cv};
+        const txt=await withTimeout(ocrPass(cv,psm,say),Math.max(20000,deadline-Date.now()),killWorker);ocrOk=true;if(window.__dbg)window.__dbg.push(kind+'/'+W+'/'+psm+'\n'+txt);
+        const pr=parseReceipt(txt);if(pr.amount)vote(pr.amount,pr.sure?2:1);(pr.keyed||[]).forEach(v=>vote(v,1));
+        best=mergeR(best,pr);
+        const top=[...tally.entries()].sort((a,b)=>b[1]-a[1]||b[0]-a[0])[0];if(top){best.amount=top[0];best.sure=top[1]>=3}
+        if(best.amount&&best.sure&&best.place)break;
+        say('Nouvelle lecture…');
+      }catch(e){if(e.message==='ocr-indisponible')throw e;if(e.message==='timeout')say('La lecture prend du temps…')}
+    }
     if(ctl.signal.aborted)return;
-    if(!r.confident){const e=sp();if(e)e.textContent='Deuxième lecture…';try{const t2=await ocrRun(cv,'6',prog),r2=parseReceipt(t2);if(scoreR(r2)>scoreR(r)){r=r2;txt=t2}}catch(x){}}
-    if(ctl.signal.aborted)return;finishScan(r,txt);
+    if(!ocrOk)throw new Error('illisible');
+    finishScan(best||{amount:0,cat:'courses',label:'',date:null},'');
   }catch(e){
     if(ctl.signal.aborted)return;
-    openSheet('Lecture impossible',`<p class="lead" style="text-align:center;font-size:15px">${e.message==='ocr-indisponible'?'La lecture sans IA fonctionne dans l’application installée.':'La photo n’a pas pu être lue. Essayez avec une photo plus nette, à plat et bien éclairée.'}</p><div class="stack"><button class="btn" data-act="scan-demo">Voir un exemple</button><button class="btn soft" data-act="manual">Saisir à la main</button></div>`);
+    openSheet('Lecture impossible',`<p class="lead" style="text-align:center;font-size:15px">${e.message==='ocr-indisponible'?'La lecture sans IA fonctionne dans l’application installée.':'Je n’ai pas réussi à lire cette photo. Reprenez-la à plat, avec le magasin et le total bien visibles.'}</p><div class="stack"><button class="btn" data-act="scan-cam">Reprendre une photo</button><button class="btn soft" data-act="manual">Saisir à la main</button></div>`);
   }
 }
 function finishScan(r,txt){
   closeSheet();
-  if(!r.amount){toast('Montant introuvable : complétez à la main',{bad:true,ms:3500});expSheet(null,{label:r.label,cat:r.cat,date:r.date});return}
+  if(!r.amount||(r.sure===false&&!r.ai)){toast(r.label?'Lieu lu : '+r.label+'. Complétez le montant.':'Montant introuvable : complétez à la main',{bad:true,ms:4200});expSheet(null,{label:r.label,cat:r.cat,date:r.date});return}
   const dupYm=(r.date||todayIn(cur)).slice(0,7),dup=M(dupYm).exp.some(x=>Math.abs(x.amount-r.amount)<.005&&x.cat===r.cat&&(!r.date||x.date===r.date));
   if(dup&&r.confident){expSheet(null,{amount:r.amount,label:r.label,cat:r.cat,date:r.date});toast('Déjà ajouté ? Vérifiez avant de valider',{bad:true,ms:4500});return}
   if(S.autoScan!==false&&r.confident){
@@ -1004,7 +1175,8 @@ function overBanner(c){
 /* ---------- compte et connexion (démonstration locale) ---------- */
 const FRESH_START=true;   // true : à chaque connexion, l'app repart de zéro, comme pour un nouvel utilisateur
 const ACC_KEY='budgco.accounts';
-let SESSION=null;
+let SESSION=(()=>{try{return localStorage.getItem('budgco.session')}catch(e){return null}})();
+const setSession=e=>{try{e?localStorage.setItem('budgco.session',e):localStorage.removeItem('budgco.session')}catch(_){}if(PREF){try{e?PREF.set({key:'budgco.session',value:e}):PREF.remove({key:'budgco.session'})}catch(_){}}};
 const accs=()=>{try{return JSON.parse(localStorage.getItem(ACC_KEY))||{}}catch(e){return {}}};
 const saveAccs=a=>{const j=JSON.stringify(a);try{localStorage.setItem(ACC_KEY,j)}catch(e){}if(PREF){try{PREF.set({key:ACC_KEY,value:j})}catch(e){}}};
 const validEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
@@ -1018,7 +1190,7 @@ function iosCoach(){
 const authFooter=()=>`<div class="afoot"><button data-act="legal" data-id="cgv">CGV</button><button data-act="legal" data-id="mentions">Mentions légales</button><button data-act="legal" data-id="privacy">Politique de protection des données personnelles</button></div>`;
 function authShell(inner){
   const el=$('#consent');el.hidden=false;document.body.style.overflow='hidden';el.onclick=null;
-  el.innerHTML=`<div class="onb cons"><div class="onb-in auth"><div class="auth-top"><img class="lhead" data-logo="pill" alt="Budg&amp;Co"></div>${inner}<div class="push"></div>${authFooter()}</div></div>`;
+  el.innerHTML=`<div class="onb cons"><div class="onb-in auth"><div class="auth-top"><img class="lhead" data-logo="pill" alt="Budg&amp;Co"><p class="tag">Gérer votre budget en toute simplicité</p></div>${inner}<div class="push"></div>${authFooter()}</div></div>`;
   setLogos();return el;
 }
 function showAuth(email0){
@@ -1051,7 +1223,7 @@ function authPassword(email){
       if(pw.value.length<8){er.textContent='Le mot de passe doit contenir au moins 8 caractères.';return}
       if(!chk.age){er.textContent='Acceptez les conditions pour continuer.';return}
       const salt=uid()+uid(),hash=await pwHash(salt,pw.value),A=accs(),now=new Date().toISOString();
-      A[email]={salt,hash,name,newsletter:!!chk.news,consentAt:now,createdAt:now};saveAccs(A);
+      A[email]={salt,hash,name,newsletter:!!chk.news,consentAt:now,createdAt:now};saveAccs(A);pingSignup();
       welcomeSheet(email,name,!!chk.news,()=>startSession(email));
     }else{
       if(!pw.value){er.textContent='Saisissez votre mot de passe.';return}
@@ -1099,7 +1271,7 @@ function welcomeSheet(email,name,news,done){
    <div class="mailprev">${welcomeBody(name,email,news)}</div><button class="btn" id="wk">Continuer</button>`,l=>{l.querySelector('#wk').onclick=()=>{closeSheet();done()}});
 }
 function startSession(email){
-  const a=accs()[email];SESSION=email;
+  const a=accs()[email];SESSION=email;setSession(email);
   const keep={theme:(S&&S.theme)||'auto'};
   if(FRESH_START||!S||!S.account||S.account.email!==email){
     S={months:{},goals:[],demo:false,onboarded:false,theme:keep.theme,consent:{v:1,at:a.consentAt},profile:{name:a.name,at:a.createdAt},account:{email,newsletter:!!a.newsletter}};
@@ -1108,7 +1280,7 @@ function startSession(email){
   syncCats();const el=$('#consent');el.hidden=true;el.innerHTML='';el.onclick=null;document.body.style.overflow='';
   applyTheme();render();scrollTo(0,0);nextStart();
 }
-function logout(){SESSION=null;closeSheet();$('#layer').innerHTML='';showAuth();}
+function logout(){SESSION=null;setSession(null);closeSheet();$('#layer').innerHTML='';showAuth();}
 
 /* ---------- installation sur l'écran d'accueil (version web) ---------- */
 let dip=null;
@@ -1128,6 +1300,8 @@ function installBanner(){
 }
 
 /* ---------- compte, connexion bancaire et opérations ---------- */
+const STATS_URL='';   // adresse du compteur anonyme (voir STATISTIQUES.md). Vide : aucun envoi.
+const pingSignup=()=>{if(!STATS_URL)return;try{fetch(STATS_URL,{method:'POST',mode:'no-cors',keepalive:true,body:'signup'})}catch(e){}};
 const CONTACT='contact.budgandco@gmail.com';
 const BANK_API='';  // adresse de votre serveur bancaire (voir BANKING-INTEGRATION.md). Vide : mode démonstration, aucune vraie banque.
 const BANKS=[['boursorama','Boursorama','#ff0f64','BO'],['credit-agricole','Crédit Agricole','#009f76','CA'],['bnp','BNP Paribas','#00915a','BNP'],['sg','Société Générale','#e30613','SG'],['caisse-epargne','Caisse d’Épargne','#d6001c','CE'],['lcl','LCL','#1e50a2','LCL'],['banque-postale','La Banque Postale','#0a5aa8','LBP'],['credit-mutuel','Crédit Mutuel','#0b65a8','CM'],['cic','CIC','#c4002f','CIC'],['banque-populaire','Banque Populaire','#0072bc','BP'],['hello','Hello bank!','#00a2e0','HB'],['fortuneo','Fortuneo','#ee7d00','FO'],['ing','ING','#ff6200','ING'],['revolut','Revolut','#191c1f','R'],['n26','N26','#2b9c88','N26'],['qonto','Qonto','#5b3fe0','Q']];
@@ -1393,7 +1567,7 @@ document.addEventListener('click',e=>{
   else if(a==='scan-cam')pickImage(true);else if(a==='scan-gal')pickImage(false);
   else if(a==='scan-demo'){closeSheet();demoI=(demoI+1)%3;setTimeout(()=>finishScan(parseReceipt(sampleReceipt(demoI)),''),150)}
   else if(a==='manual'){closeSheet();expSheet()}
-  else if(a==='scan-cancel'){if(scanCtl)scanCtl.abort();closeSheet()}
+  else if(a==='scan-cancel'){if(scanCtl)scanCtl.abort();killWorker();closeSheet()}
   else if(a==='explain')explainSheet(id);
   else if(a==='logout')logout();
   else if(a==='news-toggle'){const A=accs();if(S.account&&A[S.account.email]){S.account.newsletter=!S.account.newsletter;A[S.account.email].newsletter=S.account.newsletter;saveAccs(A);save();render()}}
@@ -1424,7 +1598,7 @@ setLogos();applyTheme();render();aiInit();
 if(APP){try{APP.addListener('appStateChange',({isActive})=>{if(authing)return;if(!isActive)cover();else{if(locked)unlock();bankSync()}})}catch(e){}}
 if(S.remind&&S.remind.on)scheduleReminder();
 if(S.lock&&BIO){cover();unlock()}
-if(SESSION)nextStart();else showAuth();
+if(SESSION&&accs()[SESSION]&&S.account&&S.account.email===SESSION)nextStart();else{SESSION=null;setSession(null);showAuth()}
 bankSync();
 try{if(!NATIVE&&'serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(_){}
 })();
