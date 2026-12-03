@@ -251,6 +251,7 @@ html .brand{display:inline-block}
 :root[data-theme="light"] .alertcard.warn svg,:root[data-theme="light"] .alertcard.warn b{color:#b45f00}
 .line{padding-right:76px}
 .tile{position:relative}
+.tbtn small{padding-right:24px}
 .tbtn{text-align:left;width:100%;color:inherit}
 .tbtn:active{transform:scale(.98)}
 .tinfo{position:absolute;right:12px;top:12px;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--muted);color:var(--muted);font:700 12px/17px var(--f-display);text-align:center;font-style:normal}
@@ -499,7 +500,7 @@ function viewBudget(c){
   if(mode==='prevu'){
     const segs=[...CATS.map(k=>({id:k.id,v:m.plan[k.id]?.amount||0})),{id:'epargne',v:Math.max(0,c.epargne)}];
     body=donut(segs,Math.max(m.income,c.planned),`<b class="neon" data-count="${Math.max(0,c.epargne)}">${eur(Math.max(0,c.epargne))}</b><small>de marge</small>`)+
-    `<div class="two"><button class="tile glass tbtn" data-act="explain" data-id="budgets"><i class="tinfo" aria-hidden="true">i</i><small>Réparti en budgets</small><b class="red" data-count="${c.planned}">${eur(c.planned)}</b></button>
+    `<div class="two"><button class="tile glass tbtn" data-act="explain" data-id="budgets"><i class="tinfo" aria-hidden="true">i</i><small>Ce que je peux dépenser</small><b class="red" data-count="${c.planned}">${eur(c.planned)}</b></button>
       <button class="tile glass tbtn" data-act="explain" data-id="marge"><i class="tinfo" aria-hidden="true">i</i><small>Reste à mettre de côté</small><b class="green" data-count="${Math.max(0,c.epargne)}">${eur(Math.max(0,c.epargne))}</b></button></div>
      <div class="split"><i style="width:${100-c.pct}%;background:linear-gradient(90deg,#ff8a7a,var(--red))"></i><i style="width:${c.pct}%;background:linear-gradient(90deg,#7be3a8,#2f9b62)"></i></div>`;
   }else{
@@ -856,12 +857,8 @@ function explainSheet(kind){
   const list=a=>`<div class="scanres">${a.map(x=>`<div><span>${esc(x[0])}</span><b class="num">${eur2(x[1])}</b></div>`).join('')}</div>`;
   let title,big,html;
   if(kind==='budgets'){
-    const ks=CATS.filter(k=>(m.plan[k.id]?.amount||0)>0);
-    title='Réparti en budgets';big=eur(c.planned);
-    html=`<div class="why"><p>Vous avez <b>découpé votre salaire</b> en petites enveloppes : une par catégorie.</p>
-      ${list(ks.map(k=>[k.name,m.plan[k.id].amount]))}
-      <div class="calc">${ks.length} budgets = ${eur2(c.planned)}</div>
-      <p>Ce n’est <b>pas de l’argent déjà dépensé</b> : c’est la somme que vous vous autorisez à dépenser ce mois-ci.</p></div>`;
+    title='Ce que je peux dépenser';big=eur(c.planned);
+    html=`<div class="why"><p style="text-align:center">C’est la somme de tous vos budgets, à ne pas dépasser ce mois-ci.</p></div>`;
   }else if(kind==='marge'){
     title='Reste à mettre de côté';big=eur(Math.max(0,c.epargne));
     html=`<div class="why"><p>C’est ce qu’il <b>reste de votre salaire</b> quand toutes les enveloppes sont remplies.</p>
