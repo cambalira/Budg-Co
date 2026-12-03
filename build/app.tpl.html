@@ -492,7 +492,7 @@ function viewBudget(c){
     return `<button class="row" data-act="plan" data-id="${k.id}"><span class="bub" style="--c:${k.c};--c2:${k.c2}">${ico(k.ic)}</span>
      <span class="t"><b>${k.name}</b><small class="num">${eur(re)} sur ${eur(pl)}</small><div class="mini" style="--c:${re>pl?'var(--red)':k.c}"><i style="width:${p}%"></i></div></span>
      <span class="a">${eur(pl-re)}<small>${re>pl?'dépassé':'restant'}</small></span></button>`}).join('');
-  return `<div class="rise">${demoBar()}${installBanner()}${overBanner(c)}
+  return `<div class="rise">${demoBar()}${installBanner()}${planBanner(c)}${overBanner(c)}
    <div class="glass seg" role="group" aria-label="Affichage"><button data-act="mode" data-id="prevu" aria-pressed="${mode==='prevu'}">${ico('pie')} Prévu</button><button data-act="mode" data-id="reel" aria-pressed="${mode==='reel'}">${ico('swap')} Réel</button></div>
    ${body}
    <div class="line"><span>Revenus</span><b data-count="${m.income}">${eur(m.income)}</b></div>
@@ -829,6 +829,10 @@ function checkBudget(ym,cat){
     if(i===0)setTimeout(()=>toast(title+' · '+body,{bad:o.l===2,ms:5500}),900);
     pushNow(title,body);
   });
+}
+function planBanner(c){
+  if(!(c.m.income>0&&c.planned>c.m.income))return '';
+  return `<div class="alertcard" role="alert">${ico('alert')}<div><b>Budgets supérieurs au salaire</b><span>Vos budgets dépassent votre salaire de ${eur(c.planned-c.m.income)}. Baissez un budget pour dégager de l’épargne.</span></div></div>`;
 }
 function overBanner(c){
   const over=CATS.filter(k=>(c.m.plan[k.id]?.amount||0)>0&&c.real[k.id]>c.m.plan[k.id].amount);
