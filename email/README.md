@@ -12,3 +12,7 @@
 L'envoi réel demande un serveur (voir `server/send-welcome-email.js`) et un service d'envoi d'e-mails.
 Important : on ne peut pas envoyer depuis une adresse `@gmail.com` avec un service d'envoi (les messages seraient rejetés ou classés en spam). Il faut un nom de domaine à vous (par exemple `budgandco.fr`) et une adresse `bonjour@budgandco.fr`, vérifiée chez le service d'envoi (SPF et DKIM).
 Marketing : l'envoi de nouveautés ou d'offres exige le **consentement préalable** de la personne. L'application propose donc une case à cocher, décochée par défaut.
+
+## Jour 6 : « Votre plan gratuit se termine demain »
+`essai-6-jours.html` est le message envoyé 6 jours après la création du compte, uniquement si la personne a accepté les e-mails (case cochée à l’inscription ou inscription à « Newsletter » dans les Réglages). Le texte est volontairement sobre : la personne décide.
+L’envoi réel demande un petit serveur (voir `server/send-welcome-email.js`) lancé chaque jour, qui sélectionne les comptes créés il y a 6 jours avec `newsletter=true`. L’application, elle, n’envoie rien toute seule.
