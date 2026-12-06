@@ -14,17 +14,17 @@
   --f-body:"Plus Jakarta Sans",-apple-system,"SF Pro Text",system-ui,sans-serif;
   --mixp:100%;--sh1:rgba(255,255,255,.17);--sh2:rgba(255,255,255,.035);--sh3:rgba(255,255,255,.10);--rim:rgba(255,255,255,.22);--hi:rgba(255,255,255,.2);color-scheme:dark}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
-  --bg:#f5f5f7; --solid:#ffffff; --glass:rgba(255,255,255,.72); --glass-strong:rgba(255,255,255,.95);
-  --fg:#101012; --muted:#6c6c76; --line:rgba(16,16,18,.09); --track:rgba(16,16,18,.07);
+  --bg:#e9e6e0; --solid:#f1efea; --glass:rgba(244,242,237,.68); --glass-strong:rgba(244,242,237,.92);
+  --fg:#1d1c1a; --muted:#6a675f; --line:rgba(30,28,24,.10); --track:rgba(30,28,24,.08);
   --on-neon:#1b1100; --glow:rgba(255,140,0,.32);
   --mesh:radial-gradient(60% 40% at 90% -5%,rgba(255,170,0,.20),transparent 70%),radial-gradient(50% 35% at -5% 40%,rgba(140,110,255,.10),transparent 70%);
-  --red:#d9443a; --green:#1f9a5a; --shadow:0 16px 40px rgba(20,20,40,.10); --mixp:0%;--sh1:rgba(255,255,255,.96);--sh2:rgba(255,255,255,.55);--sh3:rgba(255,255,255,.82);--rim:rgba(255,255,255,.95); --hi:rgba(255,255,255,.95); color-scheme:light}}
+  --red:#d9443a; --green:#1f9a5a; --shadow:0 16px 40px rgba(20,20,40,.10); --mixp:0%;--sh1:rgba(255,255,255,.55);--sh2:rgba(255,255,255,.22);--sh3:rgba(255,255,255,.38);--rim:rgba(255,255,255,.5); --hi:rgba(255,255,255,.5); color-scheme:light}}
 :root[data-theme="light"]{
-  --bg:#f5f5f7; --solid:#ffffff; --glass:rgba(255,255,255,.72); --glass-strong:rgba(255,255,255,.95);
-  --fg:#101012; --muted:#6c6c76; --line:rgba(16,16,18,.09); --track:rgba(16,16,18,.07);
+  --bg:#e9e6e0; --solid:#f1efea; --glass:rgba(244,242,237,.68); --glass-strong:rgba(244,242,237,.92);
+  --fg:#1d1c1a; --muted:#6a675f; --line:rgba(30,28,24,.10); --track:rgba(30,28,24,.08);
   --on-neon:#1b1100; --glow:rgba(255,140,0,.32);
   --mesh:radial-gradient(60% 40% at 90% -5%,rgba(255,170,0,.20),transparent 70%),radial-gradient(50% 35% at -5% 40%,rgba(140,110,255,.10),transparent 70%);
-  --red:#d9443a; --green:#1f9a5a; --shadow:0 16px 40px rgba(20,20,40,.10); --mixp:0%;--sh1:rgba(255,255,255,.96);--sh2:rgba(255,255,255,.55);--sh3:rgba(255,255,255,.82);--rim:rgba(255,255,255,.95); --hi:rgba(255,255,255,.95); color-scheme:light}
+  --red:#d9443a; --green:#1f9a5a; --shadow:0 16px 40px rgba(20,20,40,.10); --mixp:0%;--sh1:rgba(255,255,255,.55);--sh2:rgba(255,255,255,.22);--sh3:rgba(255,255,255,.38);--rim:rgba(255,255,255,.5); --hi:rgba(255,255,255,.5); color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;overscroll-behavior:none}
 .boot .app,.boot .tabbar,.boot .fab,.boot .botfab{opacity:0}
@@ -48,7 +48,7 @@ svg.i{width:1em;height:1em}
 .monthcard{padding:14px 16px;margin:0 0 14px}.monthcard .num{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.monthcard b{font-size:20px}.mrow{display:flex;gap:8px;margin-top:10px}.mrow .btn{min-height:42px;font-size:14px;padding:0 10px}
 .avatar{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0 0 1px;line-height:1;text-align:center;font:800 19px/1 var(--f-display);color:#ffb300;background:transparent;border:1.6px solid #ffb300;box-shadow:0 0 16px rgba(255,170,0,.22);flex:none}
 :root[data-theme="light"] .avatar{color:#e08a00;border-color:#e08a00}@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .avatar{color:#e08a00;border-color:#e08a00}}
-.avatar.two{font-size:17px}.avatar.big.two{font-size:32px}
+.avatar.ini2{font-size:17px}.avatar.big.ini2{font-size:32px}
 .avatar.big{width:84px;height:84px;font-size:36px;margin:0 auto 10px;border-width:2px}
 .simple{text-align:center;font-size:17px;line-height:1.5;margin:6px 4px 10px}.tipx{color:var(--muted);font-size:13.5px}
 .whereex{padding:16px;margin:12px 0 0}.whereex h3{margin:0 0 8px;font-size:16px}.whereex p{margin:0 0 8px;line-height:1.5;font-size:14.5px}
@@ -85,11 +85,12 @@ h2{font-family:var(--f-display);font-size:19px;font-weight:650;letter-spacing:-.
 
 /* donut */
 .donut{position:relative;width:min(100%,340px);aspect-ratio:1;margin:6px auto 0}
-.donut>svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 1.1s cubic-bezier(.2,.8,.2,1) both;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+.donut>svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 1.1s cubic-bezier(.2,.8,.2,1) both;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
 .donut .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
 .donut .mid b{font-family:var(--f-display);font-size:34px;font-weight:700;letter-spacing:-.04em;line-height:1}
 .donut .mid small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
 .donut .mid b.neon{background:var(--neon);-webkit-background-clip:text;background-clip:text;color:transparent}
+.float .bub{border-radius:50%;background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--c2) 38%,transparent),color-mix(in srgb,var(--c) 8%,transparent) 72%);border:1.3px solid color-mix(in srgb,var(--c2) 60%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 1px rgba(255,255,255,.3),0 6px 18px color-mix(in srgb,var(--c) 20%,transparent)}.float .bub::after{display:none}
 .float{position:absolute;translate:-50% -50%;animation:lev 4.8s ease-in-out infinite}
 @keyframes lev{50%{transform:translateY(-8px)}}
 @keyframes spin{from{transform:rotate(-120deg) scale(.88);opacity:0}}
@@ -602,7 +603,7 @@ function donut(segs,total,center,opts={}){
   used.forEach((s,i)=>{
     const k=catOf(s.id),L=s.v/total*C,len=Math.max(.5,L-gap);
     defs+=`<linearGradient id="${id}${s.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${k.c2}"/><stop offset="1" stop-color="${k.c}"/></linearGradient>`;
-    arcs+=`<circle cx="160" cy="160" r="${R}" fill="none" stroke="url(#${id}${s.id})" stroke-width="${SW}" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off+gap/2}"/>`;
+    arcs+=`<circle cx="160" cy="160" r="${R}" fill="none" stroke="url(#${id}${s.id})" stroke-opacity=".78" stroke-width="${SW}" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off+gap/2}"/>`;
     const a=((off+L/2)/C)*2*Math.PI,Rb=134;
     if(opts.bubbles!==false&&s.v/total>.035)bubs+=`<button class="float" data-act="where" data-id="${k.id}" aria-label="Voir ${k.name}" style="left:${(160+Rb*Math.sin(a))/3.2}%;top:${(160-Rb*Math.cos(a))/3.2}%;animation-delay:${-i*.9}s;animation-duration:${4+i*.45}s"><span class="bub" style="--c:${k.c};--c2:${k.c2};--s:40px">${ico(k.ic)}</span></button>`;
     off+=L;
@@ -618,13 +619,13 @@ function orbit(c){
     const k=x.k,a=-Math.PI/2+i*2*Math.PI/n,r=16+18*Math.sqrt(x.v/max),ca=Math.cos(a),sa=Math.sin(a);
     const sx=CX+54*ca,sy=CY+54*sa,ex=CX+(OR-r-3)*ca,ey=CY+(OR-r-3)*sa,mx=(sx+ex)/2-sa*16,my=(sy+ey)/2+ca*16;
     const px=CX+OR*ca,py=CY+OR*sa,w=1.2+3.6*x.v/max,pct=Math.round(x.v/(m.income||1)*100),f=v=>v.toFixed(1);
-    defs+=`<radialGradient id="${id}${k.id}" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="${k.c2}" stop-opacity=".85"/><stop offset="1" stop-color="${k.c}" stop-opacity=".2"/></radialGradient>`;
+    defs+=`<radialGradient id="${id}${k.id}" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="${k.c2}" stop-opacity=".5"/><stop offset="1" stop-color="${k.c}" stop-opacity=".1"/></radialGradient>`;
     const d=`M${f(sx)} ${f(sy)}Q${f(mx)} ${f(my)} ${f(ex)} ${f(ey)}`;
     lines+=`<path d="${d}" fill="none" stroke="${k.c}" stroke-opacity=".3" stroke-width="${f(w)}" stroke-linecap="round"/><path class="flow" d="${d}" fill="none" stroke="${k.c2}" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 9"/>`;
     const isz=r*.95,show=r>=24;
     sats+=`<g class="sat" data-act="where" data-id="${k.id}" style="animation-delay:${-i*.7}s" tabindex="0" role="button" aria-label="${k.name} ${eur(x.v)}">
-     <circle cx="${f(px)}" cy="${f(py)}" r="${f(r+7)}" fill="${k.c}" opacity=".14"/>
-     <circle cx="${f(px)}" cy="${f(py)}" r="${f(r)}" fill="url(#${id}${k.id})" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/>
+     <circle cx="${f(px)}" cy="${f(py)}" r="${f(r+7)}" fill="${k.c}" opacity=".09"/>
+     <circle cx="${f(px)}" cy="${f(py)}" r="${f(r)}" fill="url(#${id}${k.id})" stroke="${k.c2}" stroke-opacity=".7" stroke-width="1.3"/>
      <svg x="${f(px-isz/2)}" y="${f(py-isz/2-(show?5:0))}" width="${f(isz)}" height="${f(isz)}" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="stroke:color-mix(in srgb,${k.c2} var(--mixp),${k.c})">${IC[k.ic]}</svg>
      </g>`;
   });
@@ -708,7 +709,7 @@ function viewReglages(c){
    ${aiAvailable()?`<button class="row" role="switch" aria-checked="${S.aiScan!==false}" data-act="ai-toggle"><span class="bub" style="--c:#d97757;--c2:#ffb596;--s:36px">${ico('scan')}</span><span class="t"><b>Lecture par IA (Claude)</b><small>Plus précise. La photo est envoyée à Claude.</small></span><span class="sw"></span></button>`:''}
    <button class="row" role="switch" aria-checked="${S.autoScan!==false}" data-act="autoscan-toggle"><span class="bub" style="--c:#ff9f0a;--c2:#ffd479;--s:36px">${ico('receipt')}</span><span class="t"><b>Ajout automatique des photos</b><small>Sans confirmation si le document est reconnu</small></span><span class="sw"></span></button>
    <button class="row" role="switch" aria-checked="${!!S.lock}" data-act="lock-toggle"><span class="bub" style="--c:#2dd4a0;--c2:#9af0d2;--s:36px">${ico('face')}</span><span class="t"><b>Verrouillage Face ID</b><small>${NATIVE?'Face ID, empreinte ou code du téléphone':'Disponible dans l’app mobile'}</small></span><span class="sw"></span></button></div>
-  <h2>Apparence</h2><div class="glass seg three" role="group" aria-label="Thème">${[['auto','Auto'],['dark','Noir'],['light','Blanc']].map(t=>`<button data-act="theme" data-id="${t[0]}" aria-pressed="${(S.theme||'auto')===t[0]}">${t[1]}</button>`).join('')}</div>
+  <h2>Apparence</h2><div class="glass seg three" role="group" aria-label="Thème">${[['auto','Auto'],['dark','Noir'],['light','Clair']].map(t=>`<button data-act="theme" data-id="${t[0]}" aria-pressed="${(S.theme||'auto')===t[0]}">${t[1]}</button>`).join('')}</div>
   <h2>Mes données</h2><div class="stack"><button class="btn soft" data-act="backup">Copier une sauvegarde</button><button class="btn soft" data-act="restore">Restaurer une sauvegarde</button><button class="btn ghost" data-act="reset">Tout effacer</button></div>
   <h2>Informations légales</h2><div class="glass rows">${[['cgu','doc','Conditions d’utilisation'],['privacy','lock','Politique de confidentialité'],['cgv','coin','Conditions de vente et d’abonnement'],['mentions','info','Mentions légales'],['marques','tv','Marques de tiers']].map(r=>`<button class="row" data-act="legal" data-id="${r[0]}"><span class="bub" style="--c:#5b72c9;--c2:#a9b9ff;--s:34px">${ico(r[1])}</span><span class="t"><b>${r[2]}</b></span><span class="a" style="color:var(--muted)">›</span></button>`).join('')}</div>
   <h2>Nous contacter</h2><div class="glass rows"><button class="row" data-act="copy-mail"><span class="bub" style="--c:#ff9f0a;--c2:#ffd479;--s:36px">${ico('mail')}</span><span class="t"><b>${CONTACT}</b><small>Touchez pour copier l’adresse</small></span></button><button class="row" data-act="newsletter"><span class="bub" style="--c:#34c759;--c2:#8ff0a6;--s:36px">${ico('mail')}</span><span class="t"><b>Newsletter</b><small>${S.account&&S.account.newsletter?'Vous recevez nos informations':'Recevoir les informations de l’application'}</small></span><span class="a" style="color:var(--muted)">›</span></button></div>
@@ -719,7 +720,7 @@ function viewReglages(c){
 function viewProfil(){
   const A=S.account||{},nm=(S.profile&&S.profile.name)||'',full=[nm,S.profile&&S.profile.last].filter(Boolean).join(' '),paid=isPaid(),c=calc(cur);
   const row=(act,ic,c1,c2,t,sub,right)=>`<button class="row" data-act="${act}"><span class="bub" style="--c:${c1};--c2:${c2};--s:38px">${ico(ic)}</span><span class="t"><b>${t}</b><small>${sub}</small></span>${right||'<span class="a" style="color:var(--muted)">›</span>'}</button>`;
-  return `<div class="pid"><div class="avatar big${initials().length>1?' two':''}" aria-hidden="true">${esc(initials())}</div><h1 style="text-align:center;margin:0">${esc(full||'Mon profil')}</h1><p class="lead" style="text-align:center">${esc(A.email||'')}</p></div>
+  return `<div class="pid"><div class="avatar big${initials().length>1?' ini2':''}" aria-hidden="true">${esc(initials())}</div><h1 style="text-align:center;margin:0">${esc(full||'Mon profil')}</h1><p class="lead" style="text-align:center">${esc(A.email||'')}</p></div>
   <h2>Mon abonnement</h2><div class="glass rows">${row('plans','star','#ff9f0a','#ffd479',paid?'Budg&amp;Co Plus':'Budg&amp;Co',paid?'Vous utilisez le plan payant de Budg&amp;Co':'Vous utilisez le plan gratuit de Budg&amp;Co')}</div>
   <h2>Mes dépenses du mois</h2><div class="glass rows">${row('months','cal','#5b72c9','#a9b9ff','Dépenses du mois de '+MOIS[+cur.slice(5)-1],eur2(c.spent)+' dépensés ce mois-ci')}${row('resume','receipt','#2f9b62','#7be3a8','Résumé du mois dernier','Bilan de fin de mois et fichier à télécharger')}</div>
   <h2>Connexion bancaire</h2><div class="glass rows">${row('bank-open','bank','#2f9b62','#7be3a8','Connexion bancaire',BK().conns.length?BK().conns.map(x=>x.name).join(', ')+(BANK_API?'':' · démonstration'):'Non connectée')}
@@ -786,7 +787,7 @@ function periodSheet(){
 const rangeBar=()=>RANGE?`<div class="glass rangebar"><span>Vue sur <b>${rangeTxt(RANGE)}</b> · budgets au prorata</span><button class="linkb" data-act="range-clear">Mois entier</button></div>`:'';
 function render(){
   syncCats();const c=RANGE?calcRange(RANGE):calc(cur);
-  $('#mlabel').textContent=RANGE?rangeTxt(RANGE):mlabelOf(cur);{const av=$('#av');if(av){av.textContent=initials();av.classList.toggle('two',initials().length>1)}}
+  $('#mlabel').textContent=RANGE?rangeTxt(RANGE):mlabelOf(cur);{const av=$('#av');if(av){av.textContent=initials();av.classList.toggle('ini2',initials().length>1)}}
   $('#view').innerHTML={budget:viewBudget,activite:viewActivite,objectifs:viewObjectifs,profil:viewProfil,reglages:viewReglages}[tab](c);
   $('#tabs').innerHTML=[['budget','pie','Budget'],['activite','swap','Mes dépenses'],['objectifs','target','Objectifs'],['profil','user','Profil']].map(t=>`<button data-tab="${t[0]}" ${t[0]===tab||(t[0]==='profil'&&tab==='reglages')?'aria-current="page"':''}>${ico(t[1])}${t[2]}</button>`).join('');
   $('#fab').hidden=tab==='reglages';
@@ -900,7 +901,7 @@ function goalSheet(id,edit){
   }let gr=g?g.g:'sunset';
   const nd=new Date();nd.setMonth(nd.getMonth()+6);const def=nd.getFullYear()+'-'+pad(nd.getMonth()+1)+'-15';
   openSheet(g?'Modifier l’objectif':'Nouvel objectif',`<form id="f">
-   <label class="field"><span>Nom</span><input id="gn" type="text" placeholder="Ex. Voyage au Japon" value="${esc(g?g.name:'')}" autocomplete="off" required></label>
+   <label class="field"><span>Nom</span><input id="gn" type="text" placeholder="Ex. Voyage en Chine" value="${esc(g?g.name:'')}" autocomplete="off" required></label>
    <div class="two"><label class="field"><span>Objectif (€)</span><input id="gt" type="text" inputmode="decimal" value="${g?g.target:''}" placeholder="3500" required></label>
    <label class="field"><span>Déjà épargné (€)</span><input id="gs" type="text" inputmode="decimal" value="${g?g.saved:''}" placeholder="0"></label></div>
    <label class="field"><span>Échéance</span><input id="gd" type="date" value="${g?g.date:def}"></label>
@@ -1300,12 +1301,12 @@ function trendCard(){
 const tot_=m=>m.exp.reduce((t,e)=>t+e.amount,0);
 const viewC=()=>RANGE?calcRange(RANGE):calc(cur);
 function whereSheet(id){
-  const c=viewC(),m=c.m,k=id==='epargne'?EPA:catOf(id),sal=m.income||0,amt=id==='epargne'?Math.max(0,c.epargne):(m.plan[id]?.amount||0),per100=sal?Math.round(amt/sal*100):0,real=id==='epargne'?0:(c.real[id]||0);
+  const c=viewC(),m=c.m,k=id==='epargne'?EPA:catOf(id),sal=m.income||0,amt=id==='epargne'?Math.max(0,c.epargne):(m.plan[id]?.amount||0),real=id==='epargne'?0:(c.real[id]||0);
   const items=(id==='abos'&&!RANGE?((M(cur).plan.abos||{}).items||[]):[]).filter(x=>ABOS.some(a=>a.id===x));
   openSheet('',`<div class="cform"><div class="chead" style="justify-content:center"><span class="bub" style="--c:${k.c};--c2:${k.c2};--s:48px">${ico(k.ic)}</span><div><b>${esc(k.title||k.name)}</b><small>${RANGE?'Sur '+rangeTxt(RANGE):'Ce mois-ci'}</small></div></div></div>
    <div class="roamt num">${eur2(amt)}</div>
-   ${sal?`<p class="simple">${id==='epargne'?'C’est l’argent qui <b>reste</b> à la fin. Vous pouvez le mettre de côté.':`Si vous gagnez <b>100 €</b>, il y en a <b>${per100} €</b> pour « ${esc(k.name)} ».`}</p>`:'<p class="simple">Ajoutez votre salaire pour comprendre.</p>'}
-   ${id!=='epargne'&&amt>0?`<p class="note" style="text-align:center">Déjà dépensé : ${eur2(real)}<br>${amt-real>=0?'Il reste : '+eur2(amt-real):'Trop dépensé : '+eur2(real-amt)}</p>`:''}
+   <p class="simple">${id==='epargne'?'C’est l’argent que vous <b>gardez</b> à la fin du mois.':`C’est ce que vous avez <b>prévu</b> pour « ${esc(k.name)} ».`}</p>
+   ${id!=='epargne'&&amt>0?`<p class="note" style="text-align:center">Déjà dépensé : <b>${eur2(real)}</b><br>${amt-real>=0?'Il vous reste : <b>'+eur2(amt-real)+'</b>':'Vous avez dépassé de : <b>'+eur2(real-amt)+'</b>'}</p>`:''}
    ${items.length?`<div class="rologos">${items.map(x=>logoHTML(ABOS.find(a=>a.id===x))).join('')}</div>`:''}
    <button class="btn soft" data-act="close">Fermer</button>`);
 }
@@ -1313,9 +1314,9 @@ function whereExplain(c){
   const m=c.m,sal=m.income||0;if(!(sal>0))return '';
   const rows=[...CATS.map(k=>({k,v:m.plan[k.id]?.amount||0})),{k:EPA,v:Math.max(0,c.epargne)}].filter(x=>x.v>0).sort((a,b)=>b.v-a.v),mx=rows.length?rows[0].v:1;
   return `<div class="glass whereex"><h3>Comment lire ce graphique ?</h3>
-   <p>Au milieu : <b>l’argent que vous gagnez</b>.<br>Chaque bulle : <b>un endroit où va votre argent</b>.<br>Grosse bulle = <b>beaucoup</b> d’argent.</p>
-   <p class="tipx">Touchez une bulle pour voir combien.</p>
-   <h3 style="margin-top:14px">Du plus gros au plus petit</h3>
+   <p>Le rond du milieu : <b>votre salaire</b>.<br>Les autres ronds : <b>où va votre argent</b>.</p>
+   <p class="tipx">Touchez un rond pour voir le prix.</p>
+   <h3 style="margin-top:14px">Du plus cher au moins cher</h3>
    ${rows.map(x=>`<div class="row"><span class="bub" style="--c:${x.k.c};--c2:${x.k.c2};--s:34px">${ico(x.k.ic)}</span><span class="t"><b>${esc(x.k.name)}</b><div class="mini" style="--c:${x.k.c}"><i style="width:${Math.max(4,x.v/mx*100)}%"></i></div></span><span class="a">${eur(x.v)}</span></div>`).join('')}</div>`;
 }
 function monthReport(ym){
@@ -1611,6 +1612,7 @@ function authPassword(email){
    <label class="field"><span>Votre email</span><input type="email" value="${esc(email)}" readonly aria-label="Votre email"></label>
    ${isNew?'<label class="field"><span>Votre prénom</span><input id="pn2" type="text" autocomplete="given-name" maxlength="30" placeholder="Votre prénom"></label><label class="field"><span>Votre nom</span><input id="ln2" type="text" autocomplete="family-name" maxlength="40" placeholder="Votre nom"></label>':''}
    <label class="field"><span>Votre mot de passe</span><div class="pw"><input id="pw" type="password" autocomplete="${isNew?'new-password':'current-password'}" ${isNew?'placeholder="Choisissez un mot de passe solide"':''}><button type="button" id="eye" aria-label="Afficher le mot de passe">${ico('eye')}</button></div></label>
+   ${isNew?'<label class="field"><span>Confirmez votre mot de passe</span><div class="pw"><input id="pw2" type="password" autocomplete="new-password" placeholder="Écrivez-le une 2e fois"></div></label>':''}
    ${isNew?pwList():''}
    ${isNew?`<div class="glass rows" style="margin:4px 0 12px"><button type="button" class="row" role="checkbox" aria-checked="false" data-k="age"><span class="chk">${ico('check')}</span><span class="t" style="white-space:normal"><b style="white-space:normal;font-size:14px">J’ai au moins 15 ans et j’accepte les conditions d’utilisation et la politique de confidentialité</b></span></button><button type="button" class="row" role="checkbox" aria-checked="false" data-k="news"><span class="chk">${ico('check')}</span><span class="t" style="white-space:normal"><b style="white-space:normal;font-size:14px">Je souhaite recevoir les nouveautés de Budg&amp;Co par e-mail (facultatif)</b></span></button></div>`:'<button type="button" class="linkb" id="forgot">Mot de passe oublié ?</button>'}
    <div class="err" id="er" role="alert"></div>
@@ -1618,7 +1620,7 @@ function authPassword(email){
    <button class="btn" id="ok">${isNew?'Créer mon compte':'Se connecter'}</button>
    <button type="button" class="linkb" id="back" style="margin-top:12px">← Changer d’adresse</button>`);
   const pw=el.querySelector('#pw'),er=el.querySelector('#er');pwLive(el,pw);
-  el.querySelector('#eye').onclick=()=>{const show=pw.type==='password';pw.type=show?'text':'password';el.querySelector('#eye').innerHTML=ico(show?'eyeoff':'eye');el.querySelector('#eye').setAttribute('aria-label',show?'Masquer le mot de passe':'Afficher le mot de passe')};
+  el.querySelector('#eye').onclick=()=>{const show=pw.type==='password';pw.type=show?'text':'password';{const q2=el.querySelector('#pw2');if(q2)q2.type=pw.type}el.querySelector('#eye').innerHTML=ico(show?'eyeoff':'eye');el.querySelector('#eye').setAttribute('aria-label',show?'Masquer le mot de passe':'Afficher le mot de passe')};
   el.querySelector('#back').onclick=()=>showAuth(email);
   const fg=el.querySelector('#forgot');if(fg)fg.onclick=()=>showForgot(email);
   el.onclick=e=>{const r=e.target.closest('[data-k]');if(!r)return;chk[r.dataset.k]=!chk[r.dataset.k];r.setAttribute('aria-checked',chk[r.dataset.k])};
@@ -1629,6 +1631,7 @@ function authPassword(email){
       if(!name){er.textContent='Indiquez votre prénom.';return}
       const last=el.querySelector('#ln2').value.trim();if(!last){er.textContent='Indiquez votre nom.';return}
       if(!pwOk(pw.value)){er.textContent='Votre mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial.';return}
+      if(el.querySelector('#pw2').value!==pw.value){er.textContent='Les deux mots de passe ne sont pas identiques.';return}
       if(!chk.age){er.textContent='Acceptez les conditions pour continuer.';return}
       const salt=uid()+uid(),hash=await pwHash(salt,pw.value),A=accs(),now=new Date().toISOString();
       A[email]={salt,hash,name,last,newsletter:!!chk.news,consentAt:now,createdAt:now};saveAccs(A);pingSignup();try{localStorage.setItem('budgco.trialNote','1')}catch(e){}
@@ -1639,7 +1642,7 @@ function authPassword(email){
       startSession(email);
     }
   };
-  el.querySelector('#ok').onclick=ok;pw.onkeydown=e=>{if(e.key==='Enter')ok()};setTimeout(()=>{try{(isNew?el.querySelector('#pn2'):pw).focus()}catch(_){}},300);
+  el.querySelector('#ok').onclick=ok;pw.onkeydown=e=>{if(e.key==='Enter')ok()};{const q2=el.querySelector('#pw2');if(q2)q2.onkeydown=e=>{if(e.key==='Enter')ok()}}setTimeout(()=>{try{(isNew?el.querySelector('#pn2'):pw).focus()}catch(_){}},300);
 }
 function showForgot(email){
   const el=authShell(`<h1>(Ré)activer mon compte</h1><p class="lead">Veuillez renseigner votre adresse mail afin d’accéder à votre compte</p>
@@ -1657,8 +1660,8 @@ function showForgot(email){
      <div class="stack">${exists?'<button class="btn" id="np">Choisir un nouveau mot de passe</button>':''}<button class="btn soft" id="bk">Retour à la connexion</button></div>`,l=>{
       l.querySelector('#bk').onclick=()=>{closeSheet();showAuth(v)};
       const np=l.querySelector('#np');if(np)np.onclick=()=>{
-        openSheet('Nouveau mot de passe',`<label class="field"><span>Nouveau mot de passe</span><div class="pw"><input id="n1" type="password" autocomplete="new-password" placeholder="Nouveau mot de passe"></div></label>${pwList()}<div class="err" id="ne" style="color:var(--red);min-height:20px;font-size:14px"></div><button class="btn" id="nk">Enregistrer</button>`,l2=>{pwLive(l2,l2.querySelector('#n1'));
-          l2.querySelector('#nk').onclick=async()=>{const p=l2.querySelector('#n1').value;if(!pwOk(p)){l2.querySelector('#ne').textContent='Mot de passe trop simple : respectez les 5 conditions.';return}
+        openSheet('Nouveau mot de passe',`<label class="field"><span>Nouveau mot de passe</span><div class="pw"><input id="n1" type="password" autocomplete="new-password" placeholder="Nouveau mot de passe"></div></label><label class="field"><span>Confirmez le mot de passe</span><div class="pw"><input id="n2" type="password" autocomplete="new-password" placeholder="Écrivez-le une 2e fois"></div></label>${pwList()}<div class="err" id="ne" style="color:var(--red);min-height:20px;font-size:14px"></div><button class="btn" id="nk">Enregistrer</button>`,l2=>{pwLive(l2,l2.querySelector('#n1'));
+          l2.querySelector('#nk').onclick=async()=>{const p=l2.querySelector('#n1').value;if(l2.querySelector('#n2').value!==p){l2.querySelector('#ne').textContent='Les deux mots de passe ne sont pas identiques.';return}if(!pwOk(p)){l2.querySelector('#ne').textContent='Mot de passe trop simple : respectez les 5 conditions.';return}
             const A=accs(),a=A[v];a.salt=uid()+uid();a.hash=await pwHash(a.salt,p);saveAccs(A);closeSheet();showAuth(v);toast('Mot de passe modifié')}});
       };
     });
