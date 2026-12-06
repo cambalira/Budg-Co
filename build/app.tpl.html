@@ -26,7 +26,8 @@
   --mesh:radial-gradient(60% 40% at 90% -5%,rgba(255,170,0,.20),transparent 70%),radial-gradient(50% 35% at -5% 40%,rgba(140,110,255,.10),transparent 70%);
   --red:#d9443a; --green:#1f9a5a; --shadow:0 16px 40px rgba(20,20,40,.10); --mixp:0%;--sh1:rgba(255,255,255,.96);--sh2:rgba(255,255,255,.55);--sh3:rgba(255,255,255,.82);--rim:rgba(255,255,255,.95); --hi:rgba(255,255,255,.95); color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0}
+html,body{margin:0;overscroll-behavior:none}
+.boot .app,.boot .tabbar,.boot .fab,.boot .botfab{opacity:0}
 body{background:var(--bg);background-image:var(--mesh);background-attachment:fixed;color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.4;
   -webkit-font-smoothing:antialiased;padding-block:0 140px;
   padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
@@ -42,8 +43,8 @@ svg.i{width:1em;height:1em}
 .brand{font-family:var(--f-display);font-weight:700;font-size:19px;letter-spacing:-.02em}
 .brand b{background:var(--neon);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
 .mchip{display:flex;align-items:center;background:var(--glass);border:1px solid var(--line);border-radius:99px;padding:3px;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
-.mchip button{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--muted);font-size:15px}
-.mchip span{font-size:13px;font-weight:600;padding:0 6px;min-width:96px;text-align:center}
+.mchip button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--muted);font-size:18px}
+.mchip span{font-size:14px;font-weight:650;padding:0 4px;min-width:104px;text-align:center;white-space:nowrap}
 h1{font-family:var(--f-display);font-size:34px;line-height:1.08;font-weight:700;letter-spacing:-.04em;margin:22px 0 4px}
 .lead{color:var(--muted);margin:0 0 20px}
 h2{font-family:var(--f-display);font-size:19px;font-weight:650;letter-spacing:-.03em;margin:30px 0 12px}
@@ -155,10 +156,20 @@ textarea{min-height:110px}
 .plan .pp{font:800 34px var(--f-display);margin-top:4px}.plan .pp small{font-size:15px;font-weight:700}
 .plan .pp2{font-weight:700;margin-bottom:6px}
 .plan ul{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.5}
+.monthsrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;margin:12px 0 0}
+.monthsrow .t{flex:1;display:grid}.monthsrow small{color:var(--muted)}
+.mtotal{padding:14px 16px;margin-top:12px}.mtotal .num{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:16px}.mtotal b{font-size:22px}
+.mover{margin:10px 0 0;color:var(--red);font-weight:600;font-size:14px}.mok{margin:10px 0 0;color:var(--green);font-weight:600;font-size:14px}
 .mnav{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:center}
 .mnav .btn{width:44px;min-height:44px;padding:0;flex:none}
+.botfab{position:fixed;z-index:21;left:max(20px,env(safe-area-inset-left,0px));bottom:calc(100px + max(env(safe-area-inset-bottom,0px),var(--sab,0px)));width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:800 22px var(--f-display);color:var(--neon-1);background:var(--glass-strong);border:1px solid var(--line);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:var(--shadow)}
+.blog{max-height:38vh;overflow:auto;display:grid;gap:8px;padding:2px}
+.bmsg{max-width:88%;padding:10px 14px;border-radius:18px 18px 18px 6px;background:var(--glass-strong);font-size:14.5px;line-height:1.45}
+.bmsg.me{justify-self:end;border-radius:18px 18px 6px 18px;background:linear-gradient(135deg,#ffd479,#ff9f0a);color:#1b1100}
+.bchips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 8px}.bchip{padding:8px 12px;border-radius:99px;border:1px solid var(--line);background:var(--glass);font-size:13px}
+.bform{display:flex;gap:8px}.bform input{flex:1;min-width:0;border-radius:16px;border:1px solid var(--line);background:var(--glass);padding:0 14px;min-height:48px}.bform .btn{width:auto;padding:0 18px}
 /* chrome */
-.tabbar{position:fixed;height:76px;box-sizing:border-box;transform:translateZ(0);contain:layout paint;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;max-width:496px;margin:0 auto;border-radius:30px;padding:8px 6px;
+.tabbar{position:fixed;height:76px;box-sizing:border-box;transform:translateZ(0);contain:layout paint;left:12px;right:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--sab,0px)));z-index:20;max-width:496px;margin:0 auto;border-radius:30px;padding:8px 6px;
   background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(4,1fr)}
 .tabbar button{height:58px;justify-content:center;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font-size:11px;font-weight:650;color:var(--muted);border-radius:22px}
 .tabbar button svg{width:24px;height:24px}
@@ -167,7 +178,7 @@ textarea{min-height:110px}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .tabbar button[aria-current="page"]{color:#e27800}}
 .tabbar button[aria-current="page"]{background:linear-gradient(135deg,var(--sh1),var(--sh2));box-shadow:inset 0 1px 0 var(--hi),0 4px 14px rgba(0,0,0,.18)}
 .tabbar button[aria-current="page"] svg{filter:drop-shadow(0 0 8px var(--glow))}
-.fab{position:fixed;z-index:21;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(100px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:var(--on-neon);
+.fab{position:fixed;z-index:21;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(100px + max(env(safe-area-inset-bottom,0px),var(--sab,0px)));width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:var(--on-neon);
   background:var(--neon);box-shadow:0 10px 34px var(--glow),inset 0 2px 2px rgba(255,255,255,.6),inset 0 -5px 10px rgba(180,70,0,.35);animation:pulse 2.8s ease-in-out infinite}
 .fab svg{width:28px;height:28px}
 .fab:active{transform:scale(.94)}
@@ -386,6 +397,7 @@ const IC={
  doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h5M9.5 16h5"/>',
  lock:'<rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/>',
  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+ chat:'<path d="M4 6.5A2.5 2.5 0 016.5 4h11A2.5 2.5 0 0120 6.5v7a2.5 2.5 0 01-2.5 2.5H11l-4 3.5V16h-.5A2.5 2.5 0 014 13.5z"/>',
  bell:'<path d="M6 16v-5a6 6 0 1112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/>',
  face:'<path d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2"/><path d="M9 10v1.5M15 10v1.5M12 10v3.2M9.5 15.5c.7.7 1.5 1 2.5 1s1.8-.3 2.5-1"/>',
  scan:'<path d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2"/><path d="M7 12h10"/>',
@@ -605,7 +617,7 @@ function viewBudget(c){
   return `<div class="rise">${demoBar()}${installBanner()}${revRow}${planBanner(c)}${overBanner(c)}
    <div class="glass seg" role="group" aria-label="Affichage"><button data-act="mode" data-id="prevu" aria-pressed="${mode==='prevu'}">${ico('pie')} Mon budget prévisionnel</button><button data-act="mode" data-id="reel" aria-pressed="${mode==='reel'}">${ico('swap')} Déjà dépensé</button></div>
    ${body}
-   
+   <button class="glass monthsrow" data-act="months"><span class="bub" style="--c:#5b72c9;--c2:#a9b9ff;--s:42px">${ico('cal')}</span><span class="t"><b>Toutes mes dépenses par mois</b><small class="num">Dépenses de ${MOIS[+cur.slice(5)-1]} : ${eur(c.spent)}</small></span><span class="a" style="color:var(--muted)">›</span></button>
    <h2>Mes catégories</h2><div class="glass rows">${rows}<button class="row add" data-act="cat-add">+ Ajouter une catégorie</button></div>
    <h2>Où part ton argent</h2><div class="glass" style="padding:18px 10px 14px">${orbit(c)}</div></div>`;
 }
@@ -620,19 +632,19 @@ function viewActivite(c){
     const k=catOf(e.cat);
     h+=`<button class="row" data-act="edit-exp" data-id="${e.id}"><span class="bub" style="--c:${k.c};--c2:${k.c2}">${ico(k.ic)}</span><span class="t"><b>${esc(e.label||k.name)}</b><small>${k.name}</small></span><span class="a">−${eur2(e.amount)}</span></button>`;
   });
-  return `${demoBar()}<h1>Mes dépenses</h1><p class="lead num">${list.length} opération${list.length>1?'s':''} · ${eur(c.spent)} dépensés</p>${scanCard}<button class="btn soft" data-act="months" style="margin:0 0 14px">Toutes mes dépenses par mois${canMonths()?'':' 🔒'}</button>${h}</div>`;
+  return `${demoBar()}<h1>Mes dépenses</h1><p class="lead num">${list.length} opération${list.length>1?'s':''} · ${eur(c.spent)} dépensés</p>${scanCard}${h}</div>`;
 }
 function monthsUntil(d){const t=new Date(d+'T12:00:00'),n=new Date();return Math.max(1,(t.getFullYear()-n.getFullYear())*12+t.getMonth()-n.getMonth())}
 function viewObjectifs(){
   const g=S.goals||[];
   const cards=g.map(x=>{const gr=GRADS.find(q=>q[0]===x.g)||GRADS[0],left=Math.max(0,x.target-x.saved),mo=monthsUntil(x.date),p=x.target?Math.min(100,x.saved/x.target*100):0;
     return `<button class="goal" style="--gr:${gr[1]}" data-act="edit-goal" data-id="${x.id}"><span class="eyebrow">Objectif</span><h3>${esc(x.name)}</h3>
-     <div class="big" data-count="${x.target}">${eur(x.target)}</div><span class="gchip">${ico('cal')} Dans ${mo} mois</span>
+     <div class="big" data-count="${x.target}">${eur(x.target)}</div><span class="gchip">${ico('cal')} Dans ${mo} mois · ${MOIS[+x.date.slice(5,7)-1]} ${x.date.slice(0,4)}</span>
      <div class="gbar"><i style="width:${p}%"></i></div><div class="foot"><span>${eur(x.saved)} épargnés · ${Math.round(p)} %</span><span>À mettre de côté : <b>${eur(left/mo)}</b>/mois</span></div></button>`}).join('');
   return `<h1>Objectifs</h1><p class="lead">Ce que vous voulez vraiment, et combien mettre de côté chaque mois.</p><div class="rise">${cards||'<div class="glass" style="padding:30px;text-align:center;color:var(--muted)">Aucun objectif pour l’instant.</div>'}</div><button class="btn soft" data-act="add-goal" style="margin-top:6px">Nouvel objectif</button>`;
 }
 function viewReglages(c){
-  return `<h1>Réglages</h1><p class="lead">${S.profile?esc(S.profile.name)+' · ':''}Budget de ${MOIS[+cur.slice(5)-1]} ${cur.slice(0,4)}.</p>
+  return `<h1>Réglages</h1><p class="lead">${S.profile?esc(S.profile.name):''}</p>
   ${S.account?`<h2>Compte</h2><div class="glass rows"><div class="row"><span class="bub" style="--c:#5b72c9;--c2:#a9b9ff;--s:36px">${ico('user')}</span><span class="t"><b>${esc(S.account.email)}</b><small>Connecté</small></span></div>
    </div>`:''}
   ${canInstall()?`<h2>Application</h2><div class="glass rows"><button class="row" data-act="install"><span class="bub" style="--c:#ff9f0a;--c2:#ffd479;--s:36px">${ico('plus')}</span><span class="t"><b>Installer sur l’écran d’accueil</b><small>${isIOS?'Safari : Partager, Sur l’écran d’accueil':'Comme une vraie application'}</small></span><span class="a" style="color:var(--muted)">›</span></button></div>`:''}
@@ -640,7 +652,7 @@ function viewReglages(c){
    <button class="row" data-act="bank-open"><span class="bub sq" style="--c:#2f9b62;--c2:#7be3a8;--s:36px">${ico('bank')}</span><span class="t"><b>Connexion bancaire</b><small>${BK().conns.length?BK().conns.map(x=>x.name).join(', ')+(BANK_API?'':' · démonstration'):'Non connectée'}</small></span><span class="a" style="color:var(--muted)">›</span></button>
    <button class="row" role="switch" aria-checked="${BK().notify!==false}" data-act="bank-notify"><span class="bub" style="--c:#ff9f0a;--c2:#ffd479;--s:36px">${ico('bell')}</span><span class="t"><b>Notification à chaque débit</b><small>Quand une dépense est détectée</small></span><span class="sw"></span></button></div>
   <h2>Rappels et sécurité</h2><div class="glass rows">
-   <button class="row" role="switch" aria-checked="${!!(S.remind&&S.remind.on)}" data-act="remind-toggle"><span class="bub" style="--c:#ff9f0a;--c2:#ffd479;--s:36px">${ico('bell')}</span><span class="t"><b>Rappel de saisie</b><small>${!NATIVE?'Disponible dans l’app mobile':S.remind&&S.remind.on?'Chaque jour à '+pad(S.remind.h)+':'+pad(S.remind.m):'Désactivé'}</small></span><span class="sw"></span></button>
+   <button class="row" role="switch" aria-checked="${!!(S.remind&&S.remind.on)}" data-act="remind-toggle"><span class="bub" style="--c:#ff9f0a;--c2:#ffd479;--s:36px">${ico('bell')}</span><span class="t"><b>Activez les notifications</b><small>${!NATIVE?'Disponible dans l’app mobile':S.remind&&S.remind.on?'Chaque jour à '+pad(S.remind.h)+':'+pad(S.remind.m):'Désactivé'}</small></span><span class="sw"></span></button>
    ${S.remind&&S.remind.on?`<button class="row" data-act="remind-time"><span class="bub" style="--c:#ff9f0a;--c2:#ffd479;--s:36px">${ico('cal')}</span><span class="t"><b>Heure du rappel</b></span><span class="a num">${pad(S.remind.h)}:${pad(S.remind.m)}</span></button>`:''}
    <button class="row" role="switch" aria-checked="${S.alertsOn!==false}" data-act="alerts-toggle"><span class="bub" style="--c:#ff5a4d;--c2:#ffa299;--s:36px">${ico('alert')}</span><span class="t"><b>Alertes de budget</b><small>À 80 % puis en cas de dépassement</small></span><span class="sw"></span></button>
    ${aiAvailable()?`<button class="row" role="switch" aria-checked="${S.aiScan!==false}" data-act="ai-toggle"><span class="bub" style="--c:#d97757;--c2:#ffb596;--s:36px">${ico('scan')}</span><span class="t"><b>Lecture par IA (Claude)</b><small>Plus précise. La photo est envoyée à Claude.</small></span><span class="sw"></span></button>`:''}
@@ -649,7 +661,8 @@ function viewReglages(c){
   <h2>Apparence</h2><div class="glass seg three" role="group" aria-label="Thème">${[['auto','Auto'],['dark','Noir'],['light','Blanc']].map(t=>`<button data-act="theme" data-id="${t[0]}" aria-pressed="${(S.theme||'auto')===t[0]}">${t[1]}</button>`).join('')}</div>
   <h2>Mes données</h2><div class="stack"><button class="btn soft" data-act="backup">Copier une sauvegarde</button><button class="btn soft" data-act="restore">Restaurer une sauvegarde</button><button class="btn ghost" data-act="reset">Tout effacer</button></div>
   <h2>Informations légales</h2><div class="glass rows">${[['cgu','doc','Conditions d’utilisation'],['privacy','lock','Politique de confidentialité'],['cgv','coin','Conditions de vente et d’abonnement'],['mentions','info','Mentions légales'],['marques','tv','Marques de tiers']].map(r=>`<button class="row" data-act="legal" data-id="${r[0]}"><span class="bub" style="--c:#5b72c9;--c2:#a9b9ff;--s:34px">${ico(r[1])}</span><span class="t"><b>${r[2]}</b></span><span class="a" style="color:var(--muted)">›</span></button>`).join('')}</div>
-  ${S.account?`<h2>Mon plan</h2><div class="glass rows"><button class="row" data-act="plans"><span class="bub" style="--c:#ff9f0a;--c2:#ffd479;--s:36px">${ico('star')}</span><span class="t"><b>${planName()}</b><small>${planSub()}</small></span><span class="a" style="color:var(--muted)">›</span></button><button class="row" data-act="months"><span class="bub" style="--c:#5b72c9;--c2:#a9b9ff;--s:36px">${ico('cal')}</span><span class="t"><b>Toutes mes dépenses par mois</b><small>${canMonths()?'Le détail de chaque mois':'Avec le plan payant'}</small></span><span class="a" style="color:var(--muted)">›</span></button></div>`:''}
+  ${S.account?`<h2>Mon plan</h2><div class="glass rows"><button class="row" data-act="plans"><span class="bub" style="--c:#ff9f0a;--c2:#ffd479;--s:36px">${ico('star')}</span><span class="t"><b>${planName()}</b><small>${planSub()}</small></span><span class="a" style="color:var(--muted)">›</span></button></div>`:''}
+  <h2>Assistant</h2><div class="glass rows"><button class="row" role="switch" aria-checked="${!!S.bot}" data-act="bot-toggle"><span class="bub" style="--c:#5b72c9;--c2:#a9b9ff;--s:36px">${ico('chat')}</span><span class="t"><b>Chatbot William</b><small>${S.bot?'Activé : touchez le W en bas de l’écran':'Répond à vos questions sur l’application'}</small></span><span class="sw"></span></button></div>
   <h2>Nous contacter</h2><div class="glass rows"><button class="row" data-act="copy-mail"><span class="bub" style="--c:#ff9f0a;--c2:#ffd479;--s:36px">${ico('mail')}</span><span class="t"><b>${CONTACT}</b><small>Touchez pour copier l’adresse</small></span></button><button class="row" data-act="newsletter"><span class="bub" style="--c:#34c759;--c2:#8ff0a6;--s:36px">${ico('mail')}</span><span class="t"><b>Newsletter</b><small>${S.account&&S.account.newsletter?'Vous recevez nos informations':'Recevoir les informations de l’application'}</small></span><span class="a" style="color:var(--muted)">›</span></button></div>
   <div class="glass rows" style="margin-top:18px"><button class="row" data-act="logout"><span class="bub" style="--c:#ff5a4d;--c2:#ffa299;--s:36px">${ico('logout')}</span><span class="t"><b style="color:var(--red)">Déconnexion</b></span></button></div>
   <p class="lead" style="font-size:13px;margin-top:16px">Vos données restent sur cet appareil. Budg&amp;Co fournit des repères et ne constitue pas un conseil financier.<br>Version 1.0.0</p>`;
@@ -1117,23 +1130,20 @@ async function scanFile(file){
 }
 function finishScan(r,txt){
   closeSheet();
-  if(!r.amount||(r.sure===false&&!r.ai)){toast(r.label?'Lieu lu : '+r.label+'. Complétez le montant.':'Montant introuvable : complétez à la main',{bad:true,ms:4200});expSheet(null,{label:r.label,cat:r.cat,date:r.date});return}
-  const dupYm=(r.date||todayIn(cur)).slice(0,7),dup=M(dupYm).exp.some(x=>Math.abs(x.amount-r.amount)<.005&&x.cat===r.cat&&(!r.date||x.date===r.date));
-  if(dup&&r.confident){expSheet(null,{amount:r.amount,label:r.label,cat:r.cat,date:r.date});toast('Déjà ajouté ? Vérifiez avant de valider',{bad:true,ms:4500});return}
-  if(S.autoScan!==false&&r.confident){
-    const ym=(r.date||todayIn(cur)).slice(0,7),m=M(ym),e={id:uid(),amount:r.amount,label:r.label||catOf(r.cat).name,cat:r.cat,date:r.date||todayIn(ym)};
-    m.exp.push(e);save();cur=ym;tab='activite';render();
-    toast(`${e.label} · ${eur2(e.amount)} ajoutés en ${catOf(e.cat).name}${r.ai?' (lu par Claude)':''}`,{action:'Annuler',ms:6000,fn:()=>{m.exp=m.exp.filter(x=>x.id!==e.id);save();render()}});
-    checkBudget(ym,e.cat);return;
-  }
-  expSheet(null,{amount:r.amount,label:r.label,cat:r.cat,date:r.date});toast('Vérifiez puis ajoutez');
+  if(!r.amount){toast(r.label?'Lieu lu : '+r.label+'. Complétez le montant.':'Montant introuvable : complétez à la main',{bad:true,ms:4200});expSheet(null,{label:r.label,cat:r.cat,date:r.date});return}
+  /* le prix est lu : la dépense est ajoutée toute seule (le magasin, la catégorie et la date aussi), avec un bouton Annuler */
+  const ym=(r.date||todayIn(cur)).slice(0,7),m=M(ym),dup=m.exp.some(x=>Math.abs(x.amount-r.amount)<.005&&x.cat===r.cat&&(!r.date||x.date===r.date)),e={id:uid(),amount:r.amount,label:r.label||catOf(r.cat).name,cat:r.cat,date:r.date||todayIn(ym)};
+  m.exp.push(e);save();cur=ym;tab='activite';render();
+  toast(`${e.label} · ${eur2(e.amount)} ajoutés en ${catOf(e.cat).name}${dup?'. Déjà ajouté ? Touchez Annuler':''}${r.ai?' (lu par Claude)':''}`,{action:'Annuler',ms:dup?8000:6000,bad:dup,fn:()=>{m.exp=m.exp.filter(x=>x.id!==e.id);save();render()}});
+  checkBudget(ym,e.cat);
 }
 
 
 /* ---------- essai de 7 jours, plans, newsletter, dépenses par mois ---------- */
+const FREE_VERSION=false;   /* false : toutes les fonctions sont ouvertes (comme le plan payant). true : version gratuite avec plan payant dans Réglages */
 const TRIAL_DAYS=7,DAY=864e5;
 const trialLeft=()=>{const a=S.account&&accs()[S.account.email];const t=a?new Date(a.createdAt).getTime():0;if(!t)return TRIAL_DAYS;return Math.max(0,Math.ceil((t+TRIAL_DAYS*DAY-Date.now())/DAY))};
-const isPaid=()=>S.plan==='paid',inTrial=()=>trialLeft()>0;
+const isPaid=()=>!FREE_VERSION||S.plan==='paid'||!!(S.account&&(accs()[S.account.email]||{}).plan==='paid'),inTrial=()=>FREE_VERSION&&trialLeft()>0;
 const canMonths=()=>isPaid()||inTrial(),canBank=()=>isPaid()||inTrial();
 const planName=()=>isPaid()?'Plan payant':inTrial()?'Essai gratuit sans publicité':'Plan gratuit';
 const planSub=()=>isPaid()?'Sans publicité, toutes les fonctionnalités':inTrial()?`Encore ${trialLeft()} jour${trialLeft()>1?'s':''}`:'Avec publicités';
@@ -1141,20 +1151,22 @@ function planCards(){return `<div class="plan paid"><span class="eyebrow">Plan p
  <div class="plan free"><span class="eyebrow">Plan gratuit</span><ul><li>Publicités</li><li>Ne peut pas connecter sa banque</li><li>N’a pas accès à toutes les fonctionnalités de l’application</li></ul></div>`}
 function planSheet(){
   openSheet('Mon plan',`<p class="note" style="margin-top:0">${isPaid()?'Vous avez le plan payant. Merci de votre confiance.':inTrial()?`Votre essai sans publicité se termine dans ${trialLeft()} jour${trialLeft()>1?'s':''}. Vous restez libre de choisir : rien n’est automatique.`:'Vous utilisez le plan gratuit. Vous pouvez continuer à utiliser Budg&amp;Co avec des publicités, ou passer au plan payant quand vous le souhaitez.'}</p>${planCards()}
-   <div class="stack">${isPaid()?'':'<button class="btn" data-act="plan-pay">Passer au plan payant</button>'}<button class="btn soft" data-act="close">Fermer</button></div>`);
+   <div class="stack">${isPaid()?'':'<button class="btn" data-act="plan-pay">Passer au plan payant</button>'}<button class="btn soft" data-act="restore-buy">Restaurer mes achats</button><button class="btn ghost" data-act="close">Fermer</button></div><p class="note" style="font-size:12px">Déjà payé, puis réinstallé l’application ? Touchez « Restaurer mes achats » : votre compte App Store ou Google Play retrouve votre abonnement, sans repayer.</p>`);
 }
 function planPaySheet(){
   openSheet('Plan payant',`<p class="note" style="margin-top:0">Le paiement passera par l’App Store ou Google Play (abonnement 19,99 €/an ou 2,49 €/mois, résiliable à tout moment). Il sera disponible à la publication de l’application.</p>
    <span class="demotag">Mode démonstration</span><div class="stack" style="margin-top:10px"><button class="btn" data-act="plan-demo">Essayer le plan payant (démo)</button><button class="btn soft" data-act="close">Plus tard</button></div>`);
 }
+const tot_=m=>m.exp.reduce((t,e)=>t+e.amount,0);
 function monthsSheet(ym){
   if(!canMonths()){openSheet('Toutes mes dépenses par mois',`<p class="note" style="margin-top:0">Cette page, qui liste toutes les dépenses de chaque mois, est comprise dans le plan payant.</p><div class="stack"><button class="btn" data-act="plans">Voir les plans</button><button class="btn soft" data-act="close">Fermer</button></div>`);return}
-  ym=ym||cur;const m=M(ym),list=[...m.exp].sort((a,b)=>b.date.localeCompare(a.date)),tot=list.reduce((t,e)=>t+e.amount,0),mn=MOIS[+ym.slice(5)-1],y=ym.slice(0,4);
+  ym=ym||cur;const m=M(ym),cc=calc(ym),over=cc.planned>0?tot_(m)-cc.planned:0,list=[...m.exp].sort((a,b)=>b.date.localeCompare(a.date)),tot=list.reduce((t,e)=>t+e.amount,0),mn=MOIS[+ym.slice(5)-1],y=ym.slice(0,4);
   const rows=list.map(e=>{const k=catOf(e.cat),d=e.date.slice(8,10)+'/'+e.date.slice(5,7);return `<div class="row"><span class="bub" style="--c:${k.c};--c2:${k.c2};--s:34px">${ico(k.ic)}</span><span class="t"><b>${esc(e.label||k.name)}</b><small>${d} · ${k.name}</small></span><span class="a">−${eur2(e.amount)}</span></div>`}).join('');
   const sh=(d)=>{const dt=new Date(+y,+ym.slice(5)-1+d,1);return dt.getFullYear()+'-'+pad(dt.getMonth()+1)};
   openSheet('Toutes mes dépenses par mois',`<div class="mnav"><button class="btn soft" data-act="months-go" data-ym="${sh(-1)}" aria-label="Mois précédent">‹</button><b>Dépenses du mois de ${mn} ${y}</b><button class="btn soft" data-act="months-go" data-ym="${sh(1)}" aria-label="Mois suivant">›</button></div>
    <p class="lead num" style="margin:4px 0 10px">${list.length} dépense${list.length>1?'s':''} · ${eur2(tot)} au total</p>
-   ${list.length?`<div class="glass rows" style="max-height:48vh;overflow:auto">${rows}</div>`:'<div class="glass" style="padding:24px;text-align:center;color:var(--muted)">Aucune dépense ce mois-ci.</div>'}<button class="btn soft" data-act="close" style="margin-top:12px">Fermer</button>`);
+   ${list.length?`<div class="glass rows" style="max-height:42vh;overflow:auto">${rows}</div>`:'<div class="glass" style="padding:24px;text-align:center;color:var(--muted)">Aucune dépense ce mois-ci.</div>'}
+   <div class="glass mtotal"><div class="num"><span>Dépenses du mois de ${mn}</span><b>${eur2(tot)}</b></div>${over>0?`<p class="mover">Vous avez dépassé votre budget de <b>${eur2(over)}</b> ce mois-ci. Essayez de réduire l’écart le mois prochain, vous y êtes presque.</p>`:(cc.planned>0&&list.length?`<p class="mok">Bravo, vous êtes dans votre budget : il vous restait ${eur2(cc.planned-tot)}.</p>`:'')}</div><button class="btn soft" data-act="close" style="margin-top:12px">Fermer</button>`);
 }
 function newsletterSheet(){
   const a=S.account;if(!a)return;
@@ -1167,11 +1179,55 @@ function newsletterSheet(){
 }
 /* notification de rappel (jour 6) : seulement si les notifications sont autorisées */
 async function scheduleTrialNotif(){
-  if(!LN||!S.account||S.alertsOn===false)return;
+  if(!FREE_VERSION||!LN||!S.account||S.alertsOn===false)return;
   try{const a=accs()[S.account.email];if(!a)return;const at=new Date(new Date(a.createdAt).getTime()+6*DAY);if(at<=new Date()||isPaid())return;
     const p=await LN.checkPermissions();if(p.display!=='granted')return;
     const mail=!!S.account.newsletter;
     await LN.schedule({notifications:[{id:70006,title:'Votre essai se termine bientôt',body:mail?'Votre essai de 7 jours se termine bientôt, mais pas de panique ! Vous trouverez dans votre boîte mail les différentes options pour continuer avec Budg&Co, si vous le souhaitez.':'Votre essai de 7 jours se termine bientôt, mais pas de panique ! Retrouvez les différentes options dans Réglages, rubrique « Mon plan ».',schedule:{at}}]})}catch(e){}
+}
+
+
+/* ---------- William, l'assistant (réponses intégrées, sans envoi de données) ---------- */
+const nrm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const KB=[
+ [['scan','photo','ticket','quittance','facture','justificatif','appareil'],'Pour ajouter une dépense en photo : touchez le bouton + puis « Photographier un justificatif ». Budg&Co lit le magasin, le prix et la date, puis ajoute la dépense toute seule dans la bonne catégorie. Un bouton « Annuler » apparaît juste après si vous voulez corriger. Posez le ticket à plat, avec le magasin et le total bien visibles.'],
+ [['budget previsionnel','prevu','ce que je peux depenser','repartir','repartition'],'« Ce que je peux dépenser ce mois-ci » est la somme des montants que vous avez prévus pour chaque catégorie. Vous la voyez dans l’onglet Budget. Touchez la case pour une explication simple.'],
+ [['epargne','economise','marge','de cote','mettre de cote'],'« Ce que j’économise ce mois-ci » est ce qu’il reste de votre salaire après avoir réparti vos budgets : c’est votre marge pour mettre de l’argent de côté.'],
+ [['categorie','ajouter une categorie','supprimer une categorie'],'Dans Budget, descendez jusqu’à « Mes catégories » : touchez une catégorie pour modifier son montant ou la supprimer, et « + Ajouter une catégorie » pour en créer une nouvelle, avec l’icône de votre choix.'],
+ [['objectif','voyage','projet'],'Dans l’onglet Objectifs, touchez « Nouvel objectif » : indiquez un nom, un montant et une date. Budg&Co calcule combien mettre de côté chaque mois.'],
+ [['banque','bancaire','compte bancaire','connecter'],'Dans Réglages, rubrique Banque, vous pouvez connecter votre banque pour que chaque paiement soit détecté automatiquement. Vous la déconnectez quand vous voulez. Cette fonction est en démonstration tant que l’application n’est pas publiée.'],
+ [['notification','alerte','depassement','depasse','rappel'],'Activez les notifications dans Réglages : Budg&Co vous prévient quand un budget est presque atteint (80 %) puis quand il est dépassé. Vous pouvez aussi recevoir un rappel chaque jour pour noter vos dépenses.'],
+ [['mot de passe','mdp','oublie'],'Sur la page de connexion, touchez « Mot de passe oublié ? » et suivez les étapes. Vos données restent sur votre téléphone.'],
+ [['donnee','confidentialite','prive','securite','sauvegarde','supprimer','effacer'],'Vos données restent sur votre téléphone. Dans Réglages › Mes données, vous pouvez copier une sauvegarde, la restaurer, ou tout effacer. Aucune donnée personnelle n’est envoyée ailleurs.'],
+ [['prix','plan','payant','gratuit','abonnement','publicite','payer','tarif'],'Budg&Co propose un plan payant (19,99 € par an ou 2,49 € par mois) sans publicité et avec toutes les fonctionnalités, et un plan gratuit avec publicités. Vous trouvez le détail dans Réglages › Mon plan. Si vous avez déjà payé et réinstallé l’application, touchez « Restaurer mes achats ».'],
+ [['newsletter','mail','email','e-mail'],'Dans Réglages, sous « Nous contacter », la rubrique Newsletter permet de recevoir ou d’arrêter les e-mails de Budg&Co à tout moment.'],
+ [['face id','verrouillage','empreinte','biometrique','code'],'Dans Réglages › Rappels et sécurité, activez le verrouillage : l’application demandera Face ID ou votre empreinte à l’ouverture.'],
+ [['toutes mes depenses','par mois','depenses du mois','mois'],'Dans l’onglet Budget, la ligne « Toutes mes dépenses par mois » liste toutes les dépenses d’un mois. En bas, vous voyez le total du mois et, si besoin, de combien vous avez dépassé votre budget.'],
+ [['iphone','ios','installer','installation','ecran d accueil'],'Sur iPhone, ouvrez le lien dans Safari, touchez Partager puis « Sur l’écran d’accueil ». Sur Android, installez l’application depuis le fichier ou le store.'],
+ [['contact','humain','bug','probleme','erreur'],'Je n’ai pas pu vous aider ? Écrivez à {MAIL} en décrivant le problème, nous vous répondrons.'],
+ [['bonjour','salut','coucou','hello'],'Bonjour ! Posez-moi votre question sur Budg&Co.'],
+ [['merci'],'Avec plaisir ! N’hésitez pas si vous avez une autre question.']
+];
+const BOT_CHIPS=['Comment scanner un ticket ?','Que veut dire « marge » ?','Comment connecter ma banque ?','Quel est le prix ?'];
+let botLog=[];
+function botAnswer(q){
+  const n=nrm(q);let best=null,bs=0;
+  KB.forEach(([keys,a])=>{let sc=0;keys.forEach(k=>{if(n.includes(nrm(k)))sc+=k.length>4?2:1});if(sc>bs){bs=sc;best=a}});
+  return best||'Je n’ai pas la réponse à cette question. Pour une demande particulière, écrivez à {MAIL} : le message sera lu par l’équipe Budg&Co.';
+}
+function botInit(){
+  document.querySelectorAll('.botfab').forEach(e=>e.remove());
+  if(!S.bot)return;
+  const b=document.createElement('button');b.className='botfab';b.setAttribute('data-act','bot-open');b.setAttribute('aria-label','Parler à William, l’assistant');b.innerHTML='<span>W</span>';document.body.appendChild(b);
+}
+function botSheet(){
+  if(!botLog.length)botLog.push({me:0,t:'Bonjour, je suis William, le chatbot de Budg&Co.'},{me:0,t:'Je suis là pour répondre à vos questions sur l’application : comment ajouter une dépense en photo, comprendre votre budget, régler les notifications, connecter votre banque… Pas besoin d’attendre un e-mail : posez votre question ici, je vous réponds tout de suite. Pour une demande que je ne sais pas traiter, je vous indique comment écrire à l’équipe.'});
+  const draw=l=>{const box=l.querySelector('#bl');box.innerHTML=botLog.map(m=>`<div class="bmsg ${m.me?'me':''}">${esc(m.t)}</div>`).join('');box.scrollTop=box.scrollHeight};
+  openSheet('William · assistant Budg&Co',`<div class="blog" id="bl" aria-live="polite"></div><div class="bchips">${BOT_CHIPS.map(c=>`<button type="button" class="bchip">${esc(c)}</button>`).join('')}</div><form id="bf" class="bform"><input id="bq" type="text" autocomplete="off" placeholder="Votre question" aria-label="Votre question"><button class="btn" type="submit">Envoyer</button></form>`,l=>{
+    draw(l);const ask=q=>{q=q.trim();if(!q)return;botLog.push({me:1,t:q});botLog.push({me:0,t:botAnswer(q).replace('{MAIL}',CONTACT)});draw(l);l.querySelector('#bq').value=''};
+    l.querySelector('#bf').onsubmit=e=>{e.preventDefault();ask(l.querySelector('#bq').value)};
+    l.querySelectorAll('.bchip').forEach(b=>b.onclick=()=>ask(b.textContent));
+  });
 }
 
 /* ---------- alertes de budget ---------- */
@@ -1284,6 +1340,7 @@ function iosCoach(){
   const sh='<svg class="i" style="vertical-align:-3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>';
   return `<div class="glass coach"><span class="t"><b>Installer sur votre iPhone</b>${isSafari?`Touchez ${sh} en bas de l’écran, puis « Sur l’écran d’accueil ».`:'Ouvrez ce lien dans Safari, puis touchez Partager et « Sur l’écran d’accueil ».'}</span><i aria-hidden="true">↓</i></div>`;
 }
+const seenTrialNote=()=>{try{return localStorage.getItem('budgco.trialNote')==='1'}catch(e){return false}};
 const authFooter=()=>`<div class="afoot"><button data-act="legal" data-id="cgv">CGV</button><button data-act="legal" data-id="mentions">Mentions légales</button><button data-act="legal" data-id="privacy">Politique de protection des données personnelles</button></div>`;
 function authShell(inner){
   const el=$('#consent');el.hidden=false;document.body.style.overflow='hidden';el.onclick=null;
@@ -1305,7 +1362,7 @@ function authPassword(email){
    <label class="field"><span>Votre mot de passe</span><div class="pw"><input id="pw" type="password" autocomplete="${isNew?'new-password':'current-password'}" ${isNew?'placeholder="8 caractères minimum"':''}><button type="button" id="eye" aria-label="Afficher le mot de passe">${ico('eye')}</button></div></label>
    ${isNew?`<div class="glass rows" style="margin:4px 0 12px"><button type="button" class="row" role="checkbox" aria-checked="false" data-k="age"><span class="chk">${ico('check')}</span><span class="t" style="white-space:normal"><b style="white-space:normal;font-size:14px">J’ai au moins 15 ans et j’accepte les conditions d’utilisation et la politique de confidentialité</b></span></button><button type="button" class="row" role="checkbox" aria-checked="false" data-k="news"><span class="chk">${ico('check')}</span><span class="t" style="white-space:normal"><b style="white-space:normal;font-size:14px">Je souhaite recevoir les nouveautés de Budg&amp;Co par e-mail (facultatif)</b></span></button></div>`:'<button type="button" class="linkb" id="forgot">Mot de passe oublié ?</button>'}
    <div class="err" id="er" role="alert"></div>
-   ${isNew?'<p class="note" style="margin:0 0 12px;text-align:center">Vous utilisez actuellement la version gratuite de Budg&amp;Co. Dans 7 jours, un mail vous sera envoyé pour vous rappeler que votre plan gratuit expire bientôt.</p>':''}
+   ${isNew&&FREE_VERSION&&!seenTrialNote()?'<p class="note" style="margin:0 0 12px;text-align:center">Vous utilisez actuellement la version gratuite de Budg&amp;Co. Dans 7 jours, un mail vous sera envoyé pour vous rappeler que votre plan gratuit expire bientôt.</p>':''}
    <button class="btn" id="ok">${isNew?'Créer mon compte':'Se connecter'}</button>
    <button type="button" class="linkb" id="back" style="margin-top:12px">← Changer d’adresse</button>`);
   const pw=el.querySelector('#pw'),er=el.querySelector('#er');
@@ -1321,7 +1378,7 @@ function authPassword(email){
       if(pw.value.length<8){er.textContent='Le mot de passe doit contenir au moins 8 caractères.';return}
       if(!chk.age){er.textContent='Acceptez les conditions pour continuer.';return}
       const salt=uid()+uid(),hash=await pwHash(salt,pw.value),A=accs(),now=new Date().toISOString();
-      A[email]={salt,hash,name,newsletter:!!chk.news,consentAt:now,createdAt:now};saveAccs(A);pingSignup();
+      A[email]={salt,hash,name,newsletter:!!chk.news,consentAt:now,createdAt:now};saveAccs(A);pingSignup();try{localStorage.setItem('budgco.trialNote','1')}catch(e){}
       welcomeSheet(email,name,!!chk.news,()=>startSession(email));
     }else{
       if(!pw.value){er.textContent='Saisissez votre mot de passe.';return}
@@ -1647,9 +1704,22 @@ function finishOnb(){
 }
 
 /* ---------- events ---------- */
+const tabHist=[];
+function goBack(){
+  if($('#layer').innerHTML.trim()){closeSheet();return true}
+  const co=$('#consent'),ob=$('#onb');if((co&&!co.hidden)||(ob&&!ob.hidden))return true;
+  if(tabHist.length){tab=tabHist.pop();render();scrollTo(0,0);return true}
+  if(tab!=='budget'){tab='budget';render();scrollTo(0,0);return true}
+  return false;
+}
+/* glisser depuis le bord gauche ou droit = retour (sur Android, le geste du système appelle déjà le retour) */
+if(!(NATIVE&&/Android/i.test(navigator.userAgent))){let sx=0,sy=0,edge=false;
+  addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;edge=e.touches.length===1&&(sx<28||sx>innerWidth-28)},{passive:true});
+  addEventListener('touchend',e=>{if(!edge)return;edge=false;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>70&&Math.abs(dy)<Math.abs(dx)/2&&((sx<28&&dx>0)||(sx>innerWidth-28&&dx<0)))goBack()},{passive:true});
+}
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-act],[data-tab]');if(!t)return;
-  if(t.dataset.tab){tab=t.dataset.tab;try{history.replaceState(null,'','#'+tab)}catch(_){}render();scrollTo(0,0);return}
+  if(t.dataset.tab){if(t.dataset.tab!==tab){tabHist.push(tab);if(tabHist.length>8)tabHist.shift()}tab=t.dataset.tab;try{history.replaceState(null,'','#'+tab)}catch(_){}render();scrollTo(0,0);return}
   const a=t.dataset.act,id=t.dataset.id;
   if(a==='close')closeSheet();
   else if(a==='prev'){cur=shift(cur,-1);render()}
@@ -1670,6 +1740,9 @@ document.addEventListener('click',e=>{
   else if(a==='explain')explainSheet(id);
   else if(a==='logout')logout();
   else if(a==='news-toggle'){const A=accs();if(S.account&&A[S.account.email]){S.account.newsletter=!S.account.newsletter;A[S.account.email].newsletter=S.account.newsletter;saveAccs(A);save();render()}}
+  else if(a==='restore-buy'){toast(NATIVE?'Recherche de vos achats…':'Disponible dans l’application installée',{ms:3000});if(NATIVE&&window.restorePurchases)restorePurchases()}
+  else if(a==='bot-toggle'){S.bot=!S.bot;save();botInit();render();if(S.bot){botLog=[];botSheet()}}
+  else if(a==='bot-open')botSheet();
   else if(a==='plans')planSheet();else if(a==='plan-pay')planPaySheet();
   else if(a==='plan-demo'){S.plan='paid';save();closeSheet();render();toast('Plan payant activé (démonstration)')}
   else if(a==='months')monthsSheet();else if(a==='months-go')monthsSheet(t.dataset.ym);
@@ -1698,7 +1771,14 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.includes(h)&&h!==tab){tab=h;render()}});
 {const h=location.hash.slice(1);if(TABS.includes(h))tab=h}
-setLogos();applyTheme();render();aiInit();
+try{history.scrollRestoration='manual'}catch(e){}
+/* la barre d'onglets ne doit plus bouger : on mémorise la marge du bas du téléphone et on attend les polices */
+const measureSab=()=>{try{const pr=document.createElement('div');pr.style.cssText='position:fixed;left:0;bottom:0;width:1px;height:env(safe-area-inset-bottom,0px);visibility:hidden';document.body.appendChild(pr);const v=pr.getBoundingClientRect().height;pr.remove();let o=0;try{o=+localStorage.getItem('budgco.sab')||0}catch(e){}const m=Math.max(v,o);if(v>o){try{localStorage.setItem('budgco.sab',String(v))}catch(e){}}document.documentElement.style.setProperty('--sab',m+'px')}catch(e){}};
+measureSab();document.documentElement.classList.add('boot');
+{let shown=false;const show=()=>{if(shown)return;shown=true;measureSab();document.documentElement.classList.remove('boot')};try{Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1100))]).then(show,show)}catch(e){}setTimeout(show,1500)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)measureSab()});
+setLogos();applyTheme();render();aiInit();botInit();
+if(APP){try{APP.addListener('backButton',()=>{if(!goBack()){try{APP.minimizeApp()}catch(e){try{APP.exitApp()}catch(_){}}}})}catch(e){}}
 if(APP){try{APP.addListener('appStateChange',({isActive})=>{if(authing)return;if(!isActive)cover();else{if(locked)unlock();bankSync()}})}catch(e){}}
 if(S.remind&&S.remind.on)scheduleReminder();
 if(S.lock&&BIO){cover();unlock()}
