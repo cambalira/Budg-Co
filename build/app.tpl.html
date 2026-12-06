@@ -46,9 +46,11 @@ svg.i{width:1em;height:1em}
 .pace,.trend{padding:14px 16px;margin:12px 0 0}.pace p{margin:4px 0 0}.pace .num{font-size:16px}.rd{color:var(--red)}.gd{color:var(--green)}
 .bars{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:8px}.bcol{display:grid;gap:4px;justify-items:center;font-size:11px;color:var(--muted)}.bb{position:relative;width:100%;height:70px;display:flex;align-items:flex-end;justify-content:center;gap:3px}.bb i{display:block;width:40%;border-radius:6px 6px 2px 2px;min-height:2px}.bp{background:var(--track)}.bs{background:linear-gradient(180deg,#ffd479,#ff9f0a)}.bs.ov{background:linear-gradient(180deg,#ff8a7a,var(--red))}
 .monthcard{padding:14px 16px;margin:0 0 14px}.monthcard .num{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.monthcard b{font-size:20px}.mrow{display:flex;gap:8px;margin-top:10px}.mrow .btn{min-height:42px;font-size:14px;padding:0 10px}
-.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:800 22px var(--f-display);color:var(--on-neon);background:radial-gradient(circle at 30% 25%,#ffe27a,#ff9f0a 70%);box-shadow:0 6px 18px rgba(255,140,0,.45),inset 0 2px 3px rgba(255,255,255,.6),inset 0 -4px 8px rgba(0,0,0,.15);flex:none}
-.avatar.two{font-size:19px;letter-spacing:-.5px}.avatar.big.two{font-size:34px}
-.avatar.big{width:84px;height:84px;font-size:38px;margin:0 auto 10px}
+.avatar{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0 0 1px;line-height:1;text-align:center;font:800 19px/1 var(--f-display);color:#ffb300;background:transparent;border:1.6px solid #ffb300;box-shadow:0 0 16px rgba(255,170,0,.22);flex:none}
+:root[data-theme="light"] .avatar{color:#e08a00;border-color:#e08a00}@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .avatar{color:#e08a00;border-color:#e08a00}}
+.avatar.two{font-size:17px}.avatar.big.two{font-size:32px}
+.avatar.big{width:84px;height:84px;font-size:36px;margin:0 auto 10px;border-width:2px}
+.simple{text-align:center;font-size:17px;line-height:1.5;margin:6px 4px 10px}.tipx{color:var(--muted);font-size:13.5px}
 .whereex{padding:16px;margin:12px 0 0}.whereex h3{margin:0 0 8px;font-size:16px}.whereex p{margin:0 0 8px;line-height:1.5;font-size:14.5px}
 .askw{display:block;margin:10px auto 0;font-size:13px;color:var(--muted)}
 .hint{margin:-4px 2px 8px;font-size:12.5px;color:var(--muted)}
@@ -91,7 +93,8 @@ h2{font-family:var(--f-display);font-size:19px;font-weight:650;letter-spacing:-.
 .float{position:absolute;translate:-50% -50%;animation:lev 4.8s ease-in-out infinite}
 @keyframes lev{50%{transform:translateY(-8px)}}
 @keyframes spin{from{transform:rotate(-120deg) scale(.88);opacity:0}}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes rise{from{opacity:0}}
+.calm .rise>*{animation:none!important}
 .rise>*{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
 .rise>*:nth-child(2){animation-delay:.06s}.rise>*:nth-child(3){animation-delay:.12s}.rise>*:nth-child(4){animation-delay:.18s}.rise>*:nth-child(5){animation-delay:.24s}.rise>*:nth-child(6){animation-delay:.3s}
 
@@ -368,6 +371,7 @@ button.row .logo2,.logo2{width:42px;height:42px;border-radius:13px;display:grid;
 @media (max-width:360px){h1{font-size:29px}}
 </style>
 
+<script>setTimeout(function(){try{window.Capacitor.Plugins.SplashScreen.hide()}catch(e){}},4500)</script>
 <div class="app">
   <header class="top">
     <button class="avatar" id="av" data-act="goprofil" aria-label="Mon profil">B</button>
@@ -622,7 +626,7 @@ function orbit(c){
      <circle cx="${f(px)}" cy="${f(py)}" r="${f(r+7)}" fill="${k.c}" opacity=".14"/>
      <circle cx="${f(px)}" cy="${f(py)}" r="${f(r)}" fill="url(#${id}${k.id})" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/>
      <svg x="${f(px-isz/2)}" y="${f(py-isz/2-(show?5:0))}" width="${f(isz)}" height="${f(isz)}" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="stroke:color-mix(in srgb,${k.c2} var(--mixp),${k.c})">${IC[k.ic]}</svg>
-     ${show?`<text x="${f(px)}" y="${f(py+r*.62)}" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--fg)">${pct}%</text>`:''}</g>`;
+     </g>`;
   });
   const legend=items.map(x=>`<button data-act="where" data-id="${x.k.id}"><i style="background:${x.k.c}"></i>${x.k.name}<b class="num">${eur(x.v)}</b></button>`).join('');
   return `<svg viewBox="0 0 360 360" width="100%" style="max-width:400px;display:block;margin:0 auto" role="group" aria-label="Répartition des revenus"><defs>${defs}</defs>${lines}
@@ -756,9 +760,11 @@ function calcRange(R){
   const m={income,plan,exp},planned=sum(CATS.map(c=>plan[c.id]?.amount||0)),real=Object.fromEntries(CATS.map(c=>[c.id,sum(exp.filter(e=>e.cat===c.id).map(e=>e.amount))])),spent=sum(Object.values(real)),epargne=income-planned;
   return{m,planned,epargne,pct:income>0?Math.max(0,epargne)/income*100:0,real,spent,left:income-spent};
 }
-function setRange(a,b){if(b<a)[a,b]=[b,a];RANGE={a,b};cur=a.slice(0,7);render()}
+const midYm=R=>addDays(R.a,Math.floor((pd(R.b)-pd(R.a))/864e5/2)).slice(0,7);
+function setRange(a,b){if(b<a)[a,b]=[b,a];RANGE={a,b};cur=midYm(RANGE);render()}
+function backToMonth(){if(RANGE)cur=midYm(RANGE);RANGE=null;render()}
 function stepPeriod(d){
-  if(RANGE){const n=Math.round((pd(RANGE.b)-pd(RANGE.a))/864e5)+1;RANGE={a:addDays(RANGE.a,d*n),b:addDays(RANGE.b,d*n)};cur=RANGE.a.slice(0,7)}else cur=shift(cur,d);
+  if(RANGE){const n=Math.round((pd(RANGE.b)-pd(RANGE.a))/864e5)+1;RANGE={a:addDays(RANGE.a,d*n),b:addDays(RANGE.b,d*n)};cur=midYm(RANGE)}else cur=shift(cur,d);
   render();
 }
 function weekOf(t){const d=pd(t),w=(d.getDay()+6)%7;return{a:addDays(t,-w),b:addDays(t,6-w)}}
@@ -771,7 +777,7 @@ function periodSheet(){
    <h2 style="margin-top:16px">Les semaines de ${MOIS[+cur.slice(5)-1]}</h2><div class="bchips">${weeks.map((x,i)=>`<button type="button" class="bchip" data-wa="${x.a}" data-wb="${x.b}" aria-pressed="${act(x)}">S${i+1} · ${rangeTxt(x)}</button>`).join('')}</div>
    <h2 style="margin-top:16px">Ou choisissez deux dates</h2><div class="two"><label class="field"><span>Du</span><input id="pa" type="date" value="${RANGE?RANGE.a:first}"></label><label class="field"><span>Au</span><input id="pb" type="date" value="${RANGE?RANGE.b:last}"></label></div>
    <div class="stack"><button class="btn" id="pgo">Voir cette période</button></div>`,l=>{
-    l.querySelector('#pm').onclick=()=>{RANGE=null;closeSheet();render()};
+    l.querySelector('#pm').onclick=()=>{closeSheet();backToMonth()};
     l.querySelector('#pw1').onclick=()=>{closeSheet();setRange(w.a,w.b)};l.querySelector('#pw2').onclick=()=>{closeSheet();setRange(lw.a,lw.b)};
     l.querySelectorAll('[data-wa]').forEach(b=>b.onclick=()=>{closeSheet();setRange(b.dataset.wa,b.dataset.wb)});
     l.querySelector('#pgo').onclick=()=>{const a=l.querySelector('#pa').value,b=l.querySelector('#pb').value;if(!a||!b){toast('Choisissez deux dates',{bad:true});return}closeSheet();setRange(a,b)};
@@ -786,7 +792,9 @@ function render(){
   $('#fab').hidden=tab==='reglages';
   countUp();
 }
+let calm=true;setTimeout(()=>{calm=false},2200);
 function countUp(){
+  if(calm)return;
   document.querySelectorAll('[data-count]').forEach(el=>{
     const to=+el.dataset.count,fmt=el.dataset.fmt==='pct'?(v=>Math.round(v)+'%'):eur;
     if(reduce)return;const t0=performance.now(),d=1000;
@@ -1292,26 +1300,23 @@ function trendCard(){
 const tot_=m=>m.exp.reduce((t,e)=>t+e.amount,0);
 const viewC=()=>RANGE?calcRange(RANGE):calc(cur);
 function whereSheet(id){
-  const c=viewC(),m=c.m,k=id==='epargne'?EPA:catOf(id),sal=m.income||0,amt=id==='epargne'?Math.max(0,c.epargne):(m.plan[id]?.amount||0),pct=sal?amt/sal*100:0,real=id==='epargne'?0:(c.real[id]||0);
+  const c=viewC(),m=c.m,k=id==='epargne'?EPA:catOf(id),sal=m.income||0,amt=id==='epargne'?Math.max(0,c.epargne):(m.plan[id]?.amount||0),per100=sal?Math.round(amt/sal*100):0,real=id==='epargne'?0:(c.real[id]||0);
   const items=(id==='abos'&&!RANGE?((M(cur).plan.abos||{}).items||[]):[]).filter(x=>ABOS.some(a=>a.id===x));
   openSheet('',`<div class="cform"><div class="chead" style="justify-content:center"><span class="bub" style="--c:${k.c};--c2:${k.c2};--s:48px">${ico(k.ic)}</span><div><b>${esc(k.title||k.name)}</b><small>${RANGE?'Sur '+rangeTxt(RANGE):'Ce mois-ci'}</small></div></div></div>
    <div class="roamt num">${eur2(amt)}</div>
-   <p class="rosub">${sal?`C’est <b style="color:var(--fg)">${Math.round(pct)} %</b> de votre salaire.`:'Ajoutez votre salaire pour voir la part.'}</p>
-   ${sal?`<div class="glass mtotal"><p style="margin:0;line-height:1.5">${id==='epargne'?'Ce qui reste quand tous vos budgets sont payés : c’est la part que vous pouvez mettre de côté.':`Autrement dit : sur chaque <b>100 €</b> que vous gagnez, <b>${(Math.round(pct*10)/10).toString().replace('.',',')} €</b> sont prévus pour « ${esc(k.name)} ».`}</p></div>`:''}
-   ${id!=='epargne'&&amt>0?`<p class="note" style="text-align:center">Déjà dépensé : ${eur2(real)} · ${amt-real>=0?'il reste '+eur2(amt-real):'dépassé de '+eur2(real-amt)}</p>`:''}
+   ${sal?`<p class="simple">${id==='epargne'?'C’est l’argent qui <b>reste</b> à la fin. Vous pouvez le mettre de côté.':`Si vous gagnez <b>100 €</b>, il y en a <b>${per100} €</b> pour « ${esc(k.name)} ».`}</p>`:'<p class="simple">Ajoutez votre salaire pour comprendre.</p>'}
+   ${id!=='epargne'&&amt>0?`<p class="note" style="text-align:center">Déjà dépensé : ${eur2(real)}<br>${amt-real>=0?'Il reste : '+eur2(amt-real):'Trop dépensé : '+eur2(real-amt)}</p>`:''}
    ${items.length?`<div class="rologos">${items.map(x=>logoHTML(ABOS.find(a=>a.id===x))).join('')}</div>`:''}
    <button class="btn soft" data-act="close">Fermer</button>`);
 }
 function whereExplain(c){
   const m=c.m,sal=m.income||0;if(!(sal>0))return '';
-  const rows=[...CATS.map(k=>({k,v:m.plan[k.id]?.amount||0})),{k:EPA,v:Math.max(0,c.epargne)}].filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
-  const bar=x=>`<div class="mini" style="--c:${x.k.c}"><i style="width:${Math.min(100,x.v/sal*100)}%"></i></div>`;
+  const rows=[...CATS.map(k=>({k,v:m.plan[k.id]?.amount||0})),{k:EPA,v:Math.max(0,c.epargne)}].filter(x=>x.v>0).sort((a,b)=>b.v-a.v),mx=rows.length?rows[0].v:1;
   return `<div class="glass whereex"><h3>Comment lire ce graphique ?</h3>
-   <p>Au centre, il y a <b>votre salaire</b>. Chaque bulle est une <b>catégorie</b> : courses, loyer, loisirs… Plus la bulle est grosse, plus vous y mettez d’argent.</p>
-   <p>Le <b>pourcentage</b> dit quelle part de votre salaire part là. Exemple : 25 %, c’est 1 € sur chaque 4 € que vous gagnez.</p>
-   <h3 style="margin-top:14px">Le détail</h3>
-   ${rows.map(x=>`<div class="row"><span class="bub" style="--c:${x.k.c};--c2:${x.k.c2};--s:34px">${ico(x.k.ic)}</span><span class="t"><b>${esc(x.k.name)}</b><small>${Math.round(x.v/sal*100)} % · sur 100 € gagnés : ${(Math.round(x.v/sal*1000)/10).toString().replace('.',',')} €</small>${bar(x)}</span><span class="a">${eur(x.v)}</span></div>`).join('')}
-   <p class="note" style="margin-top:10px">En tout : ${eur(c.planned)} répartis sur ${eur(sal)} de salaire.${c.epargne>0?` Il reste ${eur(c.epargne)} à mettre de côté.`:c.epargne<0?` Vous prévoyez ${eur(-c.epargne)} de plus que votre salaire.`:''}</p></div>`;
+   <p>Au milieu : <b>l’argent que vous gagnez</b>.<br>Chaque bulle : <b>un endroit où va votre argent</b>.<br>Grosse bulle = <b>beaucoup</b> d’argent.</p>
+   <p class="tipx">Touchez une bulle pour voir combien.</p>
+   <h3 style="margin-top:14px">Du plus gros au plus petit</h3>
+   ${rows.map(x=>`<div class="row"><span class="bub" style="--c:${x.k.c};--c2:${x.k.c2};--s:34px">${ico(x.k.ic)}</span><span class="t"><b>${esc(x.k.name)}</b><div class="mini" style="--c:${x.k.c}"><i style="width:${Math.max(4,x.v/mx*100)}%"></i></div></span><span class="a">${eur(x.v)}</span></div>`).join('')}</div>`;
 }
 function monthReport(ym){
   const c=calc(ym),m=c.m,mn=MOIS[+ym.slice(5)-1],rows=CATS.map(k=>({name:k.name,plan:m.plan[k.id]?.amount||0,real:c.real[k.id]||0})).filter(r=>r.plan>0||r.real>0);
@@ -1971,7 +1976,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.tab){if(t.dataset.tab!==tab){tabHist.push(tab);if(tabHist.length>8)tabHist.shift()}tab=t.dataset.tab;try{history.replaceState(null,'','#'+tab)}catch(_){}render();scrollTo(0,0);return}
   const a=t.dataset.act,id=t.dataset.id;
   if(a==='close')closeSheet();
-  else if(a==='prev')stepPeriod(-1);else if(a==='period')periodSheet();else if(a==='range-clear'){RANGE=null;render()}
+  else if(a==='prev')stepPeriod(-1);else if(a==='period')periodSheet();else if(a==='range-clear')backToMonth();
   else if(a==='next')stepPeriod(1);
   else if(a==='fab'){tab==='objectifs'?goalSheet():addSheet()}
   else if(a==='mode'){mode=id;render()}
@@ -2028,8 +2033,12 @@ window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS
 try{history.scrollRestoration='manual'}catch(e){}
 /* la barre d'onglets ne doit plus bouger : on mémorise la marge du bas du téléphone et on attend les polices */
 const measureSab=()=>{try{const pr=document.createElement('div');pr.style.cssText='position:fixed;left:0;bottom:0;width:1px;height:env(safe-area-inset-bottom,0px);visibility:hidden';document.body.appendChild(pr);const v=pr.getBoundingClientRect().height;pr.remove();let o=0;try{o=+localStorage.getItem('budgco.sab')||0}catch(e){}const m=Math.max(v,o);if(v>o){try{localStorage.setItem('budgco.sab',String(v))}catch(e){}}document.documentElement.style.setProperty('--sab',m+'px')}catch(e){}};
-measureSab();document.documentElement.classList.add('boot');
-{let shown=false;const show=()=>{if(shown)return;shown=true;measureSab();document.documentElement.classList.remove('boot')};try{Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1100))]).then(show,show)}catch(e){}setTimeout(show,1500)}
+measureSab();document.documentElement.classList.add('boot','calm');setTimeout(()=>document.documentElement.classList.remove('calm'),2200);
+{let shown=false;
+ const hideSplash=()=>{try{const SP=NATIVE&&CAP.Plugins&&CAP.Plugins.SplashScreen;if(SP)SP.hide({fadeOutDuration:180})}catch(e){}};
+ const reveal=()=>{measureSab();document.documentElement.classList.remove('boot');hideSplash()};
+ const show=()=>{if(shown)return;shown=true;let last=-1,n=0;const t0=Date.now();const tick=()=>{const h=innerHeight;n=h===last?n+1:0;last=h;if(n>=3||Date.now()-t0>900)reveal();else setTimeout(tick,60)};tick()};
+ setTimeout(hideSplash,3200);try{Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1100))]).then(show,show)}catch(e){}setTimeout(show,1500)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)measureSab()});
 {let st=null;addEventListener('scroll',()=>{const b=document.querySelector('.botfab');if(!b)return;b.classList.add('away');clearTimeout(st);st=setTimeout(()=>b.classList.remove('away'),1800)},{passive:true})}
 setLogos();applyTheme();render();aiInit();botInit();

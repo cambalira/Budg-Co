@@ -6,7 +6,7 @@
   "ios": { "contentInset": "never", "backgroundColor": "#050506" },
   "android": { "backgroundColor": "#050506", "allowMixedContent": false },
   "plugins": {
-    "SplashScreen": { "launchShowDuration": 900, "backgroundColor": "#050506", "showSpinner": false },
+    "SplashScreen": { "launchAutoHide": false, "launchShowDuration": 0, "backgroundColor": "#050506", "showSpinner": false },
     "StatusBar": { "style": "DARK", "backgroundColor": "#050506" }
   }
 }

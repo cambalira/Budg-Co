@@ -13,7 +13,7 @@ from reportlab.lib.styles import ParagraphStyle
 F='/usr/share/fonts/truetype/liberation/'
 pdfmetrics.registerFont(TTFont('S',F+'LiberationSans-Regular.ttf'));pdfmetrics.registerFont(TTFont('SB',F+'LiberationSans-Bold.ttf'))
 ORANGE=colors.HexColor('#ff8a00');INK=colors.HexColor('#16161a');GREY=colors.HexColor('#5c5c66');SOFT=colors.HexColor('#fff4e3')
-VERSION='MAJ 9 · décembre 2026'
+VERSION='MAJ 10 · décembre 2026'
 
 FEATURES=[
 ('1. Démarrer avec Budg&Co',[
@@ -114,6 +114,7 @@ FEATURES=[
 ]),
 ]
 
+NEW10=['Initiales centrées dans le cercle, fond transparent, toujours en jaune','Passer de la semaine au mois garde automatiquement le mois de la semaine choisie','Graphique « Où part ton argent ? » expliqué en 3 phrases très simples ; toucher une bulle ou une ligne donne le montant (ex. « si vous gagnez 100 €, il y en a 14 € pour Logement »)','Lancement plus calme : l’écran ne bouge presque plus au démarrage']
 NEW9=['Nom demandé juste sous le prénom à l’inscription ; initiales (prénom + nom) dans le cercle jaune','Logo de lancement revenu à son ancienne taille','Plus de 40 abonnements dans la liste (vidéo, musique, jeux, cloud et IA, téléphone, sport, presse…) avec recherche',
  'William ne dérange plus : aucun bouton flottant par défaut, il attend que vous veniez','Mon évolution sur 6 mois : une rangée discrète dans le Budget, à ouvrir en cas de besoin','Période au choix : mois entier, semaine, ou deux dates (le mois entier reste le réglage de départ)','« Où part ton argent ? » : un toucher affiche le prix (sans modification) avec une explication simple et un détail pour comprendre en un coup d’œil']
 NEW8=['Mot de passe renforcé (majuscule, minuscule, chiffre, caractère spécial, 8 caractères)','Nouvel onglet Profil et cercle jaune en haut à gauche : abonnement, dépenses du mois, banque, William, informations personnelles, paramètres',
@@ -165,8 +166,8 @@ def build(out):
     n=sum(len(x[1]) for x in FEATURES)
     box=Table([[Paragraph('<b>%d fonctionnalités</b> réparties en %d thèmes. Budg&amp;Co est un budget mensuel simple : vous notez votre salaire, répartissez-le en catégories, photographiez vos tickets, et l’application vous prévient avant de dépasser.'%(n,len(FEATURES)),sD)]],colWidths=[W-36*mm])
     box.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,-1),SOFT),('BOX',(0,0),(-1,-1),.6,ORANGE),('LEFTPADDING',(0,0),(-1,-1),12),('RIGHTPADDING',(0,0),(-1,-1),12),('TOPPADDING',(0,0),(-1,-1),10),('BOTTOMPADDING',(0,0),(-1,-1),10)]))
-    st+=[box,Paragraph('Nouveautés de la MAJ 9',sH)]
-    for x in NEW9: st.append(Paragraph('•&nbsp;&nbsp;'+x.replace('&','&amp;'),sD))
+    st+=[box,Paragraph('Nouveautés de la MAJ 10',sH)]
+    for x in NEW10: st.append(Paragraph('•&nbsp;&nbsp;'+x.replace('&','&amp;'),sD))
     for title,items in FEATURES:
         rows=[[Paragraph(a,sN),Paragraph(b.replace('&','&amp;').replace('&amp;amp;','&amp;'),sD)] for a,b in items]
         t=Table(rows,colWidths=[46*mm,W-36*mm-46*mm])
