@@ -13,12 +13,13 @@ from reportlab.lib.styles import ParagraphStyle
 F='/usr/share/fonts/truetype/liberation/'
 pdfmetrics.registerFont(TTFont('S',F+'LiberationSans-Regular.ttf'));pdfmetrics.registerFont(TTFont('SB',F+'LiberationSans-Bold.ttf'))
 ORANGE=colors.HexColor('#ff8a00');INK=colors.HexColor('#16161a');GREY=colors.HexColor('#5c5c66');SOFT=colors.HexColor('#fff4e3')
-VERSION='MAJ 7 · décembre 2026'
+VERSION='MAJ 8 · décembre 2026'
 
 FEATURES=[
 ('1. Démarrer avec Budg&Co',[
  ('Connexion / Inscription','Une seule page : vous saisissez votre adresse e-mail, puis votre mot de passe (œil pour l’afficher). Mot de passe oublié ? disponible.'),
- ('Création de compte','Prénom, e-mail, mot de passe de 8 caractères minimum, et acceptation des conditions (15 ans minimum). La case « recevoir les nouveautés » est décochée par défaut : vous seul décidez.'),
+ ('Création de compte','Prénom, e-mail, mot de passe solide (voir ci-dessous), et acceptation des conditions (15 ans minimum). La case « recevoir les nouveautés » est décochée par défaut : vous seul décidez.'),
+ ('Mot de passe solide','Pour votre sécurité, le mot de passe doit avoir 8 caractères minimum, une majuscule, une minuscule, un chiffre et un caractère spécial. Les cinq conditions se cochent en vert au fur et à mesure de la saisie.'),
  ('Rester connecté','Une fois connecté, vous n’êtes plus déconnecté tant que vous ne touchez pas « Déconnexion » (en bas des Réglages).'),
  ('Départ de zéro','À chaque nouvelle connexion volontaire, l’application repart d’une page blanche, prête à être remplie.'),
  ('E-mail de bienvenue','Un message de bienvenue vous est présenté à la création du compte (aperçu pour l’instant, envoi réel à la mise en service).'),
@@ -29,19 +30,20 @@ FEATURES=[
  ('Mes revenus','Le salaire du mois en grand en haut de l’écran. Touchez-le une fois pour le voir, une seconde fois pour le modifier.'),
  ('Mon budget prévisionnel','Ce que vous prévoyez pour chaque catégorie. « Ce que je peux dépenser ce mois-ci » : le total des budgets. « Ce que j’économise ce mois-ci » : ce qui reste de votre salaire.'),
  ('Déjà dépensé','Bascule en un toucher vers ce que vous avez réellement dépensé et ce qu’il vous reste.'),
- ('Anneau coloré et bulles','Un graphique en anneau avec une bulle par catégorie. Touchez une bulle pour ouvrir directement la catégorie.'),
+ ('Anneau coloré et bulles','Un graphique en anneau avec une bulle par catégorie. Touchez une bulle pour voir son montant et sa part du budget.'),
  ('Explications simples','Chaque grande case a un « i » : un court texte en français simple explique d’où vient le chiffre.'),
  ('Mes catégories','Courses, Logement, Restaurants, Loisirs, Shopping, Abonnements, Transport… avec barre de progression, montant restant ou dépassé.'),
- ('Ajouter / supprimer une catégorie','« + Ajouter une catégorie » avec un choix d’icônes et une liste d’idées prêtes à l’emploi. Toute catégorie peut être retirée.'),
+ ('Ajouter / modifier / supprimer','« + Ajouter une catégorie » avec un choix d’icônes et des idées prêtes à l’emploi. Touchez une catégorie pour changer son montant directement. Pour la supprimer, maintenez-la appuyée : « Supprimer cette catégorie ? Oui / Non ».'),
  ('Toutes mes dépenses par mois','Dans l’onglet Budget : la liste de toutes les dépenses d’un mois, avec flèches pour changer de mois.'),
- ('Bilan du mois','En bas du tableau : « Dépenses du mois de décembre : X € ». En cas de dépassement, un petit message indique de combien vous avez dépassé votre budget, pour progresser le mois suivant.'),
+ ('Bilan du mois','En bas du tableau : « Dépenses du mois de décembre : X € ». En cas de dépassement, un petit message indique de combien vous avez dépassé votre budget, pour progresser le mois suivant. Un bouton permet de télécharger le fichier du mois.'),
  ('Où part ton argent','Un second graphique original, en cercle, qui montre où part l’argent du mois.'),
- ('Mois précédent / suivant','Un sélecteur en haut (par exemple « 1 déc. → 31 déc. ») pour naviguer de mois en mois. Chaque mois a son propre budget.'),
+ ('Mois précédent / suivant','Un grand sélecteur en haut (par exemple « 1 déc. → 31 déc. », facile à toucher) pour naviguer de mois en mois. Chaque mois a son propre budget.'),
 ]),
 ('3. Mes dépenses',[
  ('Liste des dépenses','Toutes les dépenses du mois, classées par jour, avec icône de catégorie et montant.'),
  ('Ajouter à la main','Le gros bouton + : montant, libellé, catégorie, date. Un montant s’affiche d’abord, on touche « Modifier » pour le changer.'),
  ('Modifier / supprimer','Touchez une dépense pour la corriger ou la supprimer.'),
+ ('Mes dépenses du mois','Une carte dans l’onglet Mes dépenses : « Mes dépenses du mois de décembre : X € », avec le détail et le fichier du mois à télécharger (Excel).'),
  ('Opérations à classer','Si votre banque est connectée, les paiements détectés arrivent ici : vous choisissez la catégorie en un toucher.'),
 ]),
 ('4. Le scan de tickets et de documents',[
@@ -54,7 +56,7 @@ FEATURES=[
 ]),
 ('5. Les objectifs',[
  ('Créer un objectif','Un nom (par exemple « Voyage en Chine »), un montant et une date. Une carte colorée en dégradé est créée.'),
- ('Calcul automatique','« Dans X mois · mai 2027 » et « À mettre de côté : X € par mois » sont calculés pour vous.'),
+ ('Calcul automatique','« Dans 5 mois · 15 juin 2027 » (l’échéance complète) et « À mettre de côté : X € par mois » sont calculés pour vous.'),
  ('Suivi','Barre de progression : combien vous avez déjà épargné pour cet objectif.'),
 ]),
 ('6. Alertes et notifications',[
@@ -67,20 +69,22 @@ FEATURES=[
  ('Détection automatique','Les paiements détectés s’ajoutent comme dépenses, avec une catégorie devinée. Vous pouvez désactiver les notifications bancaires.'),
  ('État actuel','Fonction en démonstration : le branchement réel nécessite un partenaire bancaire agréé (voir le dossier technique).'),
 ]),
-('8. Réglages et compte',[
- ('Compte','Votre prénom et votre e-mail. Déconnexion en bas de la page.'),
- ('Apparence','Automatique, Noir ou Blanc. Design verre dépoli inspiré d’iOS, bords arrondis, animations douces.'),
- ('Sécurité','Verrouillage par Face ID ou empreinte (application installée).'),
- ('Mes données','Copier une sauvegarde, restaurer une sauvegarde, tout effacer. Vos données restent sur votre téléphone.'),
- ('Informations légales','Conditions d’utilisation, confidentialité, conditions de vente et d’abonnement, mentions légales, marques de tiers.'),
- ('Newsletter','Sous « Nous contacter » : recevoir ou arrêter les e-mails de Budg&Co quand vous voulez. Les e-mails ne sont envoyés qu’aux personnes qui ont accepté.'),
- ('Nous contacter','contact.budgandco@gmail.com (touchez pour copier).'),
- ('Chatbot William','Un assistant qu’on active ou désactive avec un interrupteur. Il répond aux questions sur l’application (scan, budget, notifications, prix…) sans attendre un e-mail. Un bouton « W » apparaît à l’écran.'),
+('8. Profil et paramètres',[
+ ('Cercle jaune en haut à gauche','Votre initiale dans un cercle jaune : un toucher ouvre votre Profil, depuis n’importe quel écran.'),
+ ('Onglet Profil','Le quatrième onglet, après Objectifs, regroupe tout ce qui vous concerne.'),
+ ('Mon abonnement','Budg&Co Plus : « Vous utilisez le plan payant de Budg&Co ». Ou Budg&Co : « Vous utilisez le plan gratuit de Budg&Co ».'),
+ ('Mes dépenses du mois','« Dépenses du mois de décembre », plus le résumé du mois dernier et son fichier.'),
+ ('Connexion bancaire','Connecter ou déconnecter la banque, et les notifications à chaque débit.'),
+ ('Assistant William','Un interrupteur pour activer ou couper le chatbot. Il répond aux questions sur l’application et propose un accompagnement sans jamais décider à votre place.'),
+ ('Mes informations personnelles','Prénom, nom, adresse mail, date de création du compte, date d’acceptation des conditions, choix des e-mails, plan, revenus du mois, banque. Prénom et nom sont modifiables.'),
+ ('Paramètres','Notifications et alertes, rappel quotidien, verrouillage Face ID, lecture IA, ajout automatique des photos, apparence (Auto / Noir / Blanc), sauvegarde et restauration, tout effacer, informations légales, Newsletter, contact et déconnexion.'),
+ ('Newsletter','Dans Paramètres, sous « Nous contacter » : recevoir ou arrêter les e-mails de Budg&Co quand vous voulez. Les e-mails ne sont envoyés qu’aux personnes qui ont accepté.'),
 ]),
 ('9. Budg&Co Plus : plans et abonnement',[
- ('Rubrique dans les Réglages','La rubrique s’appelle « Budg&Co Plus » : vous y voyez votre plan et ses avantages, et vous pouvez restaurer vos achats.'),
+ ('Rubrique dans le Profil','La rubrique s’appelle « Budg&Co Plus » : vous y voyez votre plan et ses avantages, et vous pouvez restaurer vos achats.'),
  ('Version actuelle','Pour l’instant, toutes les fonctionnalités sont ouvertes, comme avec le plan payant.'),
- ('Plan payant','19,99 € par an ou 2,49 € par mois. Sans publicité, toutes les fonctionnalités.'),
+ ('Plan payant','19,99 € par an ou 2,49 € par mois. Sans publicité, toutes les fonctionnalités (liste complète plus bas).'),
+ ('Message de remerciement','À chaque passage au plan payant, un écran de remerciement chaleureux s’affiche. Il est aussi rappelé dans Budg&Co Plus.'),
  ('Plan gratuit','Avec publicités, sans connexion bancaire, avec certaines fonctionnalités limitées. Prévu pour la mise en vente, activable en un mot.'),
  ('Essai de 7 jours','Prévu en version gratuite : 7 jours sans publicité, un e-mail et une notification le jour 6, sans rien forcer.'),
  ('Restaurer mes achats','Si vous avez déjà payé puis réinstallé l’application, ce bouton retrouve votre abonnement via votre compte App Store ou Google Play.'),
@@ -91,8 +95,55 @@ FEATURES=[
  ('Installation','Android : fichier APK. iPhone : lien dans Safari puis « Sur l’écran d’accueil ». Aperçu sur ordinateur possible.'),
  ('Compteur anonyme','Seul le nombre d’inscriptions est compté, sans aucune donnée personnelle.'),
 ]),
+
+('11. Résumé de fin de mois et accompagnement (Budg&Co Plus)',[
+ ('Résumé du mois','Le 1er du mois, un résumé du mois écoulé : total dépensé, budgets respectés sur le total, écart par catégorie. Une notification prévient qu’il est prêt.'),
+ ('Fichier automatique','Un fichier Excel (CSV) est créé tout seul pour chaque mois : dépenses détaillées, total, budget prévu et écart par catégorie.'),
+ ('E-mail de fin de mois','Si la personne a accepté les e-mails, le résumé lui est aussi envoyé par e-mail pour vérifier qu’elle a respecté ses engagements (modèle prêt, envoi réel à la mise en service).'),
+ ('Réfléchir avec William','En cas de dépassement, William pose des questions et la personne trouve elle-même sa solution (voir « Pourquoi et comment »).'),
+ ('Mon engagement','La personne note elle-même une action pour le mois suivant ; elle la retrouve dans le Budget et dans le résumé suivant.'),
+]),
+('12. Deux fonctions pour donner envie du plan payant',[
+ ('Prévision de fin de mois','Dans le Budget : « À ce rythme, vous finirez le mois à X € ». Dit si le budget sera dépassé et combien dépenser par jour pour le tenir. Avec le plan gratuit, la carte est visible mais floutée.'),
+ ('Évolution sur 6 mois','Dans le Budget : 6 petites barres (prévu / dépensé) et « Votre mois le plus économe ». Avec le plan gratuit, la carte est floutée avec le cadenas.'),
+]),
+('13. Icônes des abonnements',[
+ ('Netflix, Spotify, Disney+, Prime Video, Apple TV, Canal+, YouTube','Icônes redessinées en vectoriel : nettes sur tous les écrans, même forme arrondie, léger reflet de verre. Sans défaut de découpe ni de fond.'),
+]),
 ]
 
+NEW8=['Mot de passe renforcé (majuscule, minuscule, chiffre, caractère spécial, 8 caractères)','Nouvel onglet Profil et cercle jaune en haut à gauche : abonnement, dépenses du mois, banque, William, informations personnelles, paramètres',
+ 'Résumé de fin de mois, fichier Excel automatique et e-mail pour Budg&Co Plus','William accompagne sans décider à votre place (engagement personnel)','Prévision de fin de mois et évolution sur 6 mois (Budg&Co Plus)',
+ 'Icônes Netflix, Spotify, Disney+… redessinées','Appui long sur une catégorie pour la supprimer (Oui / Non) ; un toucher modifie le montant','Message de remerciement au passage au plan payant',
+ 'Objectifs : échéance complète (15 juin 2027)','Logo plus grand au démarrage']
+PAID=[
+ 'Aucune publicité, jamais','Toutes les fonctions de l’application ouvertes','Connexion de votre banque et détection automatique des paiements',
+ 'Toutes mes dépenses par mois, avec bilan et message en cas de dépassement','Fichier Excel du mois créé automatiquement','Résumé de fin de mois (et e-mail si vous l’acceptez)',
+ 'William, l’assistant qui vous accompagne pour progresser','Scan illimité des tickets, quittances et factures','Alertes de budget et notifications',
+ 'Prévision de fin de mois (nouveau)','Évolution sur 6 mois (nouveau)']
+NOTES=[
+('Pourquoi ces deux nouvelles fonctions ?',[
+ 'Un abonnement se vend sur une promesse simple : « avec le plan payant, je sais ce qui va se passer, pas seulement ce qui s’est passé ». Le plan gratuit montre le passé (ce que j’ai dépensé). Les deux nouveautés regardent devant et autour :',
+ '<b>La prévision de fin de mois</b> répond à la question que tout le monde se pose le 15 : « Vais-je tenir jusqu’au 31 ? ». Elle est utile maintenant, chaque jour, et chaque fois qu’on l’ouvre elle donne un chiffre concret (« 24 € par jour »).',
+ '<b>L’évolution sur 6 mois</b> donne le sentiment de progresser. Voir ses barres baisser d’un mois à l’autre est la meilleure motivation à continuer, et elle n’a de sens qu’avec de l’historique : plus on utilise l’application, plus elle vaut cher.',
+ 'Dans le plan gratuit, les deux cartes sont visibles mais floutées, avec un cadenas : la personne voit exactement ce qu’elle gagnerait, sans qu’on l’y force. Un toucher ouvre la page Budg&Co Plus, où elle choisit librement.']),
+('Ce qui convertit le mieux les utilisateurs du plan gratuit (exemples)',[
+ '<b>1. Montrer la valeur au bon moment.</b> Exemple : une personne dépasse son budget Restaurants. Juste après, l’application affiche (floutée) la prévision « À ce rythme, vous finirez à 1 940 € ». Elle vient de vivre le problème, elle comprend l’utilité.',
+ '<b>2. Un aperçu, pas un mur.</b> Exemple : la carte « Évolution sur 6 mois » floutée avec ses vraies barres. La curiosité est plus forte qu’un message « Passez au plan payant ».',
+ '<b>3. Gagner de la place pour soi.</b> Exemple : « Sans publicité » mis en avant au moment où une publicité apparaît, avec le prix du mois (2,49 €, moins qu’un café).',
+ '<b>4. Fin de mois = moment fort.</b> Exemple : le 1er du mois, le résumé du mois s’affiche à tous. Le gratuit voit le total ; le payant reçoit en plus le fichier et le bilan complet par e-mail.',
+ '<b>5. L’annuel plutôt que le mensuel.</b> Exemple : « 19,99 € par an, soit 1,67 € par mois » à côté de 2,49 € par mois : l’offre annuelle paraît évidente (économie de 33 %).',
+ '<b>6. Remercier et rassurer.</b> Exemple : message de remerciement à l’achat, résiliation possible à tout moment, « Restaurer mes achats » : la personne n’a pas peur de s’engager.',
+ 'À éviter : des publicités trop nombreuses (la personne désinstalle), bloquer une fonction qu’elle utilise déjà, ou répéter les demandes d’abonnement. Le plan gratuit doit rester agréable : c’est lui qui fait connaître l’application.']),
+('William : aider sans rendre dépendant',[
+ 'Principe : <b>la personne cherche d’abord, William soutient ensuite</b>. William ne dit jamais quoi faire en premier.',
+ '1. William montre les faits, sans jugement : le total, la catégorie la plus au-dessus du budget, les trois plus grosses dépenses.',
+ '2. Il pose une question : « À votre avis, qu’est-ce qui explique l’écart ? ». La personne choisit ou écrit sa raison.',
+ '3. Il demande : « Que pourriez-vous changer, vous-même, le mois prochain ? ». La personne écrit son idée avec ses mots (obligatoire) et fixe son propre budget cible.',
+ '4. Seulement ensuite, William félicite, reformule l’engagement et pose une dernière question (« Qu’est-ce qui pourrait vous empêcher de tenir ? »).',
+ '5. Une idée supplémentaire est possible, une seule, sur demande, « à adapter à votre situation ». Elle ne s’affiche jamais d’office.',
+ 'Les réponses de William sont préparées à l’avance : aucune donnée n’est envoyée à une IA. Plus tard, une IA pourrait seulement reformuler ce que la personne a écrit, jamais proposer le plan à sa place.']),
+]
 def build(out):
     W,H=A4
     def page(c,d):
@@ -110,12 +161,18 @@ def build(out):
     n=sum(len(x[1]) for x in FEATURES)
     box=Table([[Paragraph('<b>%d fonctionnalités</b> réparties en %d thèmes. Budg&amp;Co est un budget mensuel simple : vous notez votre salaire, répartissez-le en catégories, photographiez vos tickets, et l’application vous prévient avant de dépasser.'%(n,len(FEATURES)),sD)]],colWidths=[W-36*mm])
     box.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,-1),SOFT),('BOX',(0,0),(-1,-1),.6,ORANGE),('LEFTPADDING',(0,0),(-1,-1),12),('RIGHTPADDING',(0,0),(-1,-1),12),('TOPPADDING',(0,0),(-1,-1),10),('BOTTOMPADDING',(0,0),(-1,-1),10)]))
-    st+=[box]
+    st+=[box,Paragraph('Nouveautés de la MAJ 8',sH)]
+    for x in NEW8: st.append(Paragraph('•&nbsp;&nbsp;'+x.replace('&','&amp;'),sD))
     for title,items in FEATURES:
         rows=[[Paragraph(a,sN),Paragraph(b.replace('&','&amp;').replace('&amp;amp;','&amp;'),sD)] for a,b in items]
         t=Table(rows,colWidths=[46*mm,W-36*mm-46*mm])
         t.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'),('LINEBELOW',(0,0),(-1,-1),.4,colors.HexColor('#e4e4ea')),('TOPPADDING',(0,0),(-1,-1),5),('BOTTOMPADDING',(0,0),(-1,-1),6),('LEFTPADDING',(0,0),(-1,-1),0)]))
         st+=[KeepTogether([Paragraph(title.replace('&','&amp;'),sH),t])] if len(items)<6 else [Paragraph(title.replace('&','&amp;'),sH),t]
+    st+=[Paragraph('14. Toutes les fonctionnalités du plan payant',sH)]
+    for x in PAID: st.append(Paragraph('•&nbsp;&nbsp;'+x.replace('&','&amp;'),sD))
+    for title,paras in NOTES:
+        st+=[Paragraph(title.replace('&','&amp;'),sH)]
+        for t in paras: st+=[Paragraph(t.replace('&','&amp;').replace('&amp;amp;','&amp;'),sD),Spacer(1,3*mm)]
     doc.build(st)
 if __name__=='__main__':
     out=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','Budg-Co-fonctionnalites.pdf');build(out);print(os.path.abspath(out))

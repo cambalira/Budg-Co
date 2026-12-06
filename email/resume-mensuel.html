@@ -1,0 +1,18 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Votre résumé de {{mois}}</title></head>
+<body style="margin:0;background:#0b0b0f;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1d1d1f">
+<!-- Envoyé le 1er de chaque mois, UNIQUEMENT aux personnes qui ont le plan Budg&Co Plus ET ont accepté de recevoir les e-mails -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="560" style="max-width:560px;background:#fff;border-radius:22px;overflow:hidden">
+<tr><td style="background:#0b0b0f;padding:22px 28px;font-size:22px;font-weight:800;color:#ff9f0a">Budg<span style="color:#fff">&amp;</span>Co</td></tr>
+<tr><td style="padding:28px">
+<h1 style="margin:0 0 14px;font-size:22px">Bonjour {{prenom}},</h1>
+<p style="line-height:1.6">Voici le résumé de vos dépenses du mois de <b>{{mois}}</b>.</p>
+<table role="presentation" width="100%" style="background:#fff4e3;border:1px solid #ff9f0a;border-radius:16px;padding:14px"><tr><td style="font-size:15px">Dépenses du mois de {{mois}}</td><td align="right" style="font-size:24px;font-weight:800">{{total}} €</td></tr><tr><td colspan="2" style="font-size:14px;color:#444;padding-top:6px">{{budgets_respectes}} budgets respectés sur {{budgets_total}}. {{message_depassement}}</td></tr></table>
+<h3 style="margin:20px 0 8px">Vos catégories</h3>
+<!-- une ligne par catégorie : nom, dépensé / prévu, ✓ ou dépassement -->
+<table role="presentation" width="100%" style="font-size:14px;border-collapse:collapse">{{lignes_categories}}</table>
+<p style="line-height:1.6;margin-top:18px"><b>Votre engagement du mois dernier :</b> {{engagement}}<br><span style="color:#6e6e73">Vous l’avez noté vous-même : c’est ce qui compte. Est-ce que cela a fonctionné ?</span></p>
+<p style="line-height:1.6">Le fichier détaillé du mois est disponible dans l’application : Profil › Résumé du mois dernier.</p>
+<p>À très vite,<br><b>L’équipe Budg&amp;Co</b></p>
+<p style="font-size:12px;color:#6e6e73;line-height:1.5">Vous recevez ce message parce que vous avez Budg&amp;Co Plus et accepté de recevoir les informations de Budg&amp;Co. Pour vous désinscrire : Profil › Paramètres › Newsletter. Contact : contact.budgandco@gmail.com</p>
+</td></tr></table></td></tr></table></body></html>

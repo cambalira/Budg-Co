@@ -21,8 +21,8 @@ open(os.path.join(res,'values/ic_launcher_background.xml'),'w').write('<?xml ver
 mark(1024).convert('RGB').save(os.path.join(P,'ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png'))
 # Écrans de lancement unis (fond noir + monogramme)
 def splash(w,h):
-    tile=Image.open(L+'/logo-tile.png').convert('RGBA'); im=Image.new('RGB',(w,h),BG); sz=int(min(w,h)*.46); t=tile.resize((sz,sz),Image.LANCZOS)
-    ty=int(h*.5-sz*.62); im.paste(t,((w-sz)//2,ty),t); d=ImageDraw.Draw(im); f=ImageFont.truetype(F,max(14,int(min(w,h)*.045)))
+    tile=Image.open(L+'/logo-tile.png').convert('RGBA'); im=Image.new('RGB',(w,h),BG); sz=int(min(w,h)*.62); t=tile.resize((sz,sz),Image.LANCZOS)
+    ty=int(h*.5-sz*.66); im.paste(t,((w-sz)//2,ty),t); d=ImageDraw.Draw(im); f=ImageFont.truetype(F,max(14,int(min(w,h)*.045)))
     txt='Gérer votre budget en toute simplicité'; bb=d.textbbox((0,0),txt,font=f)
     d.text(((w-(bb[2]-bb[0]))/2,ty+sz+int(min(w,h)*.045)),txt,font=f,fill=(190,190,198)); return im
 for r,dirs in [('ios/App/App/Assets.xcassets/Splash.imageset',[ 'splash-2732x2732.png','splash-2732x2732-1.png','splash-2732x2732-2.png'])]:
