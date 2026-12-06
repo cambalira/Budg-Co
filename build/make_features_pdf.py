@@ -77,7 +77,8 @@ FEATURES=[
  ('Nous contacter','contact.budgandco@gmail.com (touchez pour copier).'),
  ('Chatbot William','Un assistant qu’on active ou désactive avec un interrupteur. Il répond aux questions sur l’application (scan, budget, notifications, prix…) sans attendre un e-mail. Un bouton « W » apparaît à l’écran.'),
 ]),
-('9. Plans et abonnement',[
+('9. Budg&Co Plus : plans et abonnement',[
+ ('Rubrique dans les Réglages','La rubrique s’appelle « Budg&Co Plus » : vous y voyez votre plan et ses avantages, et vous pouvez restaurer vos achats.'),
  ('Version actuelle','Pour l’instant, toutes les fonctionnalités sont ouvertes, comme avec le plan payant.'),
  ('Plan payant','19,99 € par an ou 2,49 € par mois. Sans publicité, toutes les fonctionnalités.'),
  ('Plan gratuit','Avec publicités, sans connexion bancaire, avec certaines fonctionnalités limitées. Prévu pour la mise en vente, activable en un mot.'),
