@@ -77,7 +77,7 @@ FEATURES=[
  ('Connexion bancaire','Connecter ou déconnecter la banque, et les notifications à chaque débit.'),
  ('Assistant William','Un interrupteur pour l’activer ou le couper. Il ne dérange jamais : pas de bouton flottant par défaut, on le trouve dans le Profil et via « Une question ? Demandez à William » dans le Budget. Un petit bouton « W » est possible en option (désactivé au départ, il se cache quand on défile).'),
  ('Mes informations personnelles','Prénom, nom, adresse mail, date de création du compte, date d’acceptation des conditions, choix des e-mails, plan, revenus du mois, banque. Prénom et nom sont modifiables.'),
- ('Paramètres','Notifications et alertes, rappel quotidien, verrouillage Face ID, lecture IA, ajout automatique des photos, apparence (Auto / Noir / Blanc), sauvegarde et restauration, tout effacer, informations légales, Newsletter, contact et déconnexion.'),
+ ('Paramètres','Notifications et alertes, rappel quotidien, verrouillage Face ID, lecture IA, ajout automatique des photos, apparence (Auto / Noir / Clair), sauvegarde et restauration, tout effacer, informations légales, Newsletter, contact et déconnexion.'),
  ('Newsletter','Dans Paramètres, sous « Nous contacter » : recevoir ou arrêter les e-mails de Budg&Co quand vous voulez. Les e-mails ne sont envoyés qu’aux personnes qui ont accepté.'),
 ]),
 ('9. Budg&Co Plus : plans et abonnement',[
