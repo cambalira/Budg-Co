@@ -13,7 +13,7 @@ from reportlab.lib.styles import ParagraphStyle
 F='/usr/share/fonts/truetype/liberation/'
 pdfmetrics.registerFont(TTFont('S',F+'LiberationSans-Regular.ttf'));pdfmetrics.registerFont(TTFont('SB',F+'LiberationSans-Bold.ttf'))
 ORANGE=colors.HexColor('#ff8a00');INK=colors.HexColor('#16161a');GREY=colors.HexColor('#5c5c66');SOFT=colors.HexColor('#fff4e3')
-VERSION='MAJ 8 · décembre 2026'
+VERSION='MAJ 9 · décembre 2026'
 
 FEATURES=[
 ('1. Démarrer avec Budg&Co',[
@@ -36,8 +36,8 @@ FEATURES=[
  ('Ajouter / modifier / supprimer','« + Ajouter une catégorie » avec un choix d’icônes et des idées prêtes à l’emploi. Touchez une catégorie pour changer son montant directement. Pour la supprimer, maintenez-la appuyée : « Supprimer cette catégorie ? Oui / Non ».'),
  ('Toutes mes dépenses par mois','Dans l’onglet Budget : la liste de toutes les dépenses d’un mois, avec flèches pour changer de mois.'),
  ('Bilan du mois','En bas du tableau : « Dépenses du mois de décembre : X € ». En cas de dépassement, un petit message indique de combien vous avez dépassé votre budget, pour progresser le mois suivant. Un bouton permet de télécharger le fichier du mois.'),
- ('Où part ton argent','Un second graphique original, en cercle, qui montre où part l’argent du mois.'),
- ('Mois précédent / suivant','Un grand sélecteur en haut (par exemple « 1 déc. → 31 déc. », facile à toucher) pour naviguer de mois en mois. Chaque mois a son propre budget.'),
+ ('Où part ton argent ?','Un graphique en cercle. Un toucher sur une icône affiche le prix, sans possibilité de modifier. En dessous, une explication très simple (compréhensible dès 15 ans) et le détail : pour chaque catégorie, le pourcentage du salaire et « sur 100 € gagnés, X € vont ici ».'),
+ ('Choisir la période','Touchez la barre du haut (par exemple « 1 déc. → 31 déc. ») : le mois entier, cette semaine, la semaine dernière, les semaines du mois (S1, S2…) ou deux dates au choix. Les flèches avancent d’un mois ou d’une semaine. Sur une semaine, les budgets sont calculés au prorata des jours.'),
 ]),
 ('3. Mes dépenses',[
  ('Liste des dépenses','Toutes les dépenses du mois, classées par jour, avec icône de catégorie et montant.'),
@@ -70,12 +70,12 @@ FEATURES=[
  ('État actuel','Fonction en démonstration : le branchement réel nécessite un partenaire bancaire agréé (voir le dossier technique).'),
 ]),
 ('8. Profil et paramètres',[
- ('Cercle jaune en haut à gauche','Votre initiale dans un cercle jaune : un toucher ouvre votre Profil, depuis n’importe quel écran.'),
+ ('Cercle jaune en haut à gauche','Vos initiales (prénom et nom, par exemple TP) dans un cercle jaune : un toucher ouvre votre Profil, depuis n’importe quel écran.'),
  ('Onglet Profil','Le quatrième onglet, après Objectifs, regroupe tout ce qui vous concerne.'),
  ('Mon abonnement','Budg&Co Plus : « Vous utilisez le plan payant de Budg&Co ». Ou Budg&Co : « Vous utilisez le plan gratuit de Budg&Co ».'),
  ('Mes dépenses du mois','« Dépenses du mois de décembre », plus le résumé du mois dernier et son fichier.'),
  ('Connexion bancaire','Connecter ou déconnecter la banque, et les notifications à chaque débit.'),
- ('Assistant William','Un interrupteur pour activer ou couper le chatbot. Il répond aux questions sur l’application et propose un accompagnement sans jamais décider à votre place.'),
+ ('Assistant William','Un interrupteur pour l’activer ou le couper. Il ne dérange jamais : pas de bouton flottant par défaut, on le trouve dans le Profil et via « Une question ? Demandez à William » dans le Budget. Un petit bouton « W » est possible en option (désactivé au départ, il se cache quand on défile).'),
  ('Mes informations personnelles','Prénom, nom, adresse mail, date de création du compte, date d’acceptation des conditions, choix des e-mails, plan, revenus du mois, banque. Prénom et nom sont modifiables.'),
  ('Paramètres','Notifications et alertes, rappel quotidien, verrouillage Face ID, lecture IA, ajout automatique des photos, apparence (Auto / Noir / Blanc), sauvegarde et restauration, tout effacer, informations légales, Newsletter, contact et déconnexion.'),
  ('Newsletter','Dans Paramètres, sous « Nous contacter » : recevoir ou arrêter les e-mails de Budg&Co quand vous voulez. Les e-mails ne sont envoyés qu’aux personnes qui ont accepté.'),
@@ -105,13 +105,17 @@ FEATURES=[
 ]),
 ('12. Deux fonctions pour donner envie du plan payant',[
  ('Prévision de fin de mois','Dans le Budget : « À ce rythme, vous finirez le mois à X € ». Dit si le budget sera dépassé et combien dépenser par jour pour le tenir. Avec le plan gratuit, la carte est visible mais floutée.'),
- ('Évolution sur 6 mois','Dans le Budget : 6 petites barres (prévu / dépensé) et « Votre mois le plus économe ». Avec le plan gratuit, la carte est floutée avec le cadenas.'),
+ ('Mon évolution sur 6 mois','Une rangée discrète dans le Budget (« À ouvrir quand vous voulez voir si vous progressez ») : 6 petites barres prévu / dépensé et « Votre mois le plus économe ». Avec le plan gratuit, la rangée porte un cadenas.'),
 ]),
-('13. Icônes des abonnements',[
+('13. Abonnements et icônes',[
+ ('Liste d’applications','Plus de 40 abonnements classés par thème : Vidéo (Netflix, Prime Video, Disney+, Canal+, Apple TV, YouTube, Max, Paramount+, Crunchyroll, DAZN, Ligue 1+, beIN SPORTS, Twitch, Arte), Musique et livres (Spotify, Apple Music, Deezer, YouTube Music, Amazon Music, Audible, Kindle Unlimited, Le Monde), Jeux (Xbox Game Pass, PlayStation Plus, Nintendo Switch Online), Cloud et IA (ChatGPT, Claude, iCloud+, Google One, Microsoft 365, Adobe, Dropbox, Canva, NordVPN), Téléphone et internet (Free, Orange, SFR, Bouygues, Sosh, RED), Sport, transport et quotidien (Salle de sport, Basic-Fit, Navigo, Uber One, Deliveroo, Strava, Duolingo, Cdiscount, Fnac+, Amazon Prime).'),
+ ('Recherche et total','Une barre de recherche, et le total se calcule tout seul quand on coche des applications (prix indicatifs).'),
  ('Netflix, Spotify, Disney+, Prime Video, Apple TV, Canal+, YouTube','Icônes redessinées en vectoriel : nettes sur tous les écrans, même forme arrondie, léger reflet de verre. Sans défaut de découpe ni de fond.'),
 ]),
 ]
 
+NEW9=['Nom demandé juste sous le prénom à l’inscription ; initiales (prénom + nom) dans le cercle jaune','Logo de lancement revenu à son ancienne taille','Plus de 40 abonnements dans la liste (vidéo, musique, jeux, cloud et IA, téléphone, sport, presse…) avec recherche',
+ 'William ne dérange plus : aucun bouton flottant par défaut, il attend que vous veniez','Mon évolution sur 6 mois : une rangée discrète dans le Budget, à ouvrir en cas de besoin','Période au choix : mois entier, semaine, ou deux dates (le mois entier reste le réglage de départ)','« Où part ton argent ? » : un toucher affiche le prix (sans modification) avec une explication simple et un détail pour comprendre en un coup d’œil']
 NEW8=['Mot de passe renforcé (majuscule, minuscule, chiffre, caractère spécial, 8 caractères)','Nouvel onglet Profil et cercle jaune en haut à gauche : abonnement, dépenses du mois, banque, William, informations personnelles, paramètres',
  'Résumé de fin de mois, fichier Excel automatique et e-mail pour Budg&Co Plus','William accompagne sans décider à votre place (engagement personnel)','Prévision de fin de mois et évolution sur 6 mois (Budg&Co Plus)',
  'Icônes Netflix, Spotify, Disney+… redessinées','Appui long sur une catégorie pour la supprimer (Oui / Non) ; un toucher modifie le montant','Message de remerciement au passage au plan payant',
@@ -120,7 +124,7 @@ PAID=[
  'Aucune publicité, jamais','Toutes les fonctions de l’application ouvertes','Connexion de votre banque et détection automatique des paiements',
  'Toutes mes dépenses par mois, avec bilan et message en cas de dépassement','Fichier Excel du mois créé automatiquement','Résumé de fin de mois (et e-mail si vous l’acceptez)',
  'William, l’assistant qui vous accompagne pour progresser','Scan illimité des tickets, quittances et factures','Alertes de budget et notifications',
- 'Prévision de fin de mois (nouveau)','Évolution sur 6 mois (nouveau)']
+ 'Prévision de fin de mois','Évolution sur 6 mois','Choix de la période (semaine, dates libres)']
 NOTES=[
 ('Pourquoi ces deux nouvelles fonctions ?',[
  'Un abonnement se vend sur une promesse simple : « avec le plan payant, je sais ce qui va se passer, pas seulement ce qui s’est passé ». Le plan gratuit montre le passé (ce que j’ai dépensé). Les deux nouveautés regardent devant et autour :',
@@ -161,8 +165,8 @@ def build(out):
     n=sum(len(x[1]) for x in FEATURES)
     box=Table([[Paragraph('<b>%d fonctionnalités</b> réparties en %d thèmes. Budg&amp;Co est un budget mensuel simple : vous notez votre salaire, répartissez-le en catégories, photographiez vos tickets, et l’application vous prévient avant de dépasser.'%(n,len(FEATURES)),sD)]],colWidths=[W-36*mm])
     box.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,-1),SOFT),('BOX',(0,0),(-1,-1),.6,ORANGE),('LEFTPADDING',(0,0),(-1,-1),12),('RIGHTPADDING',(0,0),(-1,-1),12),('TOPPADDING',(0,0),(-1,-1),10),('BOTTOMPADDING',(0,0),(-1,-1),10)]))
-    st+=[box,Paragraph('Nouveautés de la MAJ 8',sH)]
-    for x in NEW8: st.append(Paragraph('•&nbsp;&nbsp;'+x.replace('&','&amp;'),sD))
+    st+=[box,Paragraph('Nouveautés de la MAJ 9',sH)]
+    for x in NEW9: st.append(Paragraph('•&nbsp;&nbsp;'+x.replace('&','&amp;'),sD))
     for title,items in FEATURES:
         rows=[[Paragraph(a,sN),Paragraph(b.replace('&','&amp;').replace('&amp;amp;','&amp;'),sD)] for a,b in items]
         t=Table(rows,colWidths=[46*mm,W-36*mm-46*mm])
