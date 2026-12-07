@@ -13,7 +13,7 @@ from reportlab.lib.styles import ParagraphStyle
 F='/usr/share/fonts/truetype/liberation/'
 pdfmetrics.registerFont(TTFont('S',F+'LiberationSans-Regular.ttf'));pdfmetrics.registerFont(TTFont('SB',F+'LiberationSans-Bold.ttf'))
 ORANGE=colors.HexColor('#ff8a00');INK=colors.HexColor('#16161a');GREY=colors.HexColor('#5c5c66');SOFT=colors.HexColor('#fff4e3')
-VERSION='MAJ 15 · décembre 2026'
+VERSION='MAJ 16 · décembre 2026'
 
 FEATURES=[
 ('1. Démarrer avec Budg&Co',[
@@ -114,6 +114,7 @@ FEATURES=[
 ]),
 ]
 
+NEW16=['Connexion en un seul écran : adresse mail + mot de passe (si le compte n’existe pas sur l’appareil, l’app propose de le créer)','À la création du budget, les icônes du haut sont plus grandes et cliquables : on touche une icône pour corriger un montant, puis on revient là où on était','Guillemets toujours collés au mot (« Logement ») partout dans l’app','Explication du graphique : « Le cercle du milieu : votre salaire. Les autres cercles : où va votre argent. »']
 NEW15=['Logos et prix mis à jour pour RED by SFR, Fitness Park (remplace « Salle de sport »), Navigo, Uber One, Deliveroo Plus, Strava, Super Duolingo, Cdiscount à volonté, Fnac+ et Amazon Prime']
 NEW14=['Logos de Bouygues Telecom et Sosh ; Sosh à 24,99 €']
 NEW13=['Logos et prix mis à jour pour Free (19,99 €), Orange (29,99 €), SFR (27,99 €) et Bouygues Telecom (24,99 €)']
@@ -171,8 +172,8 @@ def build(out):
     n=sum(len(x[1]) for x in FEATURES)
     box=Table([[Paragraph('<b>%d fonctionnalités</b> réparties en %d thèmes. Budg&amp;Co est un budget mensuel simple : vous notez votre salaire, répartissez-le en catégories, photographiez vos tickets, et l’application vous prévient avant de dépasser.'%(n,len(FEATURES)),sD)]],colWidths=[W-36*mm])
     box.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,-1),SOFT),('BOX',(0,0),(-1,-1),.6,ORANGE),('LEFTPADDING',(0,0),(-1,-1),12),('RIGHTPADDING',(0,0),(-1,-1),12),('TOPPADDING',(0,0),(-1,-1),10),('BOTTOMPADDING',(0,0),(-1,-1),10)]))
-    st+=[box,Paragraph('Nouveautés de la MAJ 15',sH)]
-    for x in NEW15: st.append(Paragraph('•&nbsp;&nbsp;'+x.replace('&','&amp;'),sD))
+    st+=[box,Paragraph('Nouveautés de la MAJ 16',sH)]
+    for x in NEW16: st.append(Paragraph('•&nbsp;&nbsp;'+x.replace('&','&amp;'),sD))
     for title,items in FEATURES:
         rows=[[Paragraph(a,sN),Paragraph(b.replace('&','&amp;').replace('&amp;amp;','&amp;'),sD)] for a,b in items]
         t=Table(rows,colWidths=[46*mm,W-36*mm-46*mm])
