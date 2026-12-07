@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ImportAuto — CRM mandataire auto-importateur</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--brand:#2563eb;--brand-d:#1d4ed8;--ok:#16a34a;--warn:#d97706;--bad:#dc2626;--side:#0f172a;--r:12px}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--brand);text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.layout{display:flex;min-height:100vh}
+.side{width:224px;background:var(--side);color:#cbd5e1;padding:18px 12px;position:sticky;top:0;height:100vh;flex-shrink:0;display:flex;flex-direction:column;gap:4px}
+.logo{font-weight:800;font-size:18px;color:#fff;padding:4px 10px 16px;letter-spacing:.2px}
+.logo span{color:#60a5fa}
+.side a{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:8px;color:#cbd5e1;font-weight:500}
+.side a:hover{background:#1e293b}
+.side a.on{background:var(--brand);color:#fff}
+.side .grow{flex:1}
+.badge{margin-left:auto;background:var(--bad);color:#fff;border-radius:99px;padding:0 7px;font-size:11px;font-weight:700}
+.main{flex:1;min-width:0;padding:24px 28px 60px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{margin:0;font-size:22px;flex:1}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--brand-d)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{background:#f1f5f9}
+.btn.danger{background:#fff;color:var(--bad);border:1px solid #fecaca}
+.btn.sm{padding:4px 9px;font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card h3{margin:0 0 10px;font-size:15px}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:14px}
+.kpi .v{font-size:24px;font-weight:800;margin-top:2px}
+.kpi .l{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+.kpi.bad .v{color:var(--bad)}.kpi.ok .v{color:var(--ok)}
+.two{grid-template-columns:1fr 1fr}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.muted{color:var(--mute)}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;background:#e2e8f0;color:#334155;white-space:nowrap}
+.tag.ok{background:#dcfce7;color:#166534}.tag.warn{background:#fef3c7;color:#92400e}.tag.bad{background:#fee2e2;color:#991b1b}.tag.blue{background:#dbeafe;color:#1e40af}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.4px;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.click{cursor:pointer}tr.click:hover td{background:#f8fafc}
+.tablewrap{overflow-x:auto}
+input,select,textarea{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:#fff;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid #bfdbfe;border-color:var(--brand)}
+input[type=checkbox]{width:auto}
+label{display:block;font-size:12px;color:var(--mute);font-weight:600;margin-bottom:3px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.f .full{grid-column:1/-1}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.bar input,.bar select{width:auto;min-width:160px}
+/* kanban */
+.kanban{display:flex;gap:12px;overflow-x:auto;padding-bottom:12px;align-items:flex-start}
+.col{background:#e9edf4;border-radius:var(--r);min-width:248px;width:248px;padding:10px;flex-shrink:0}
+.col h4{margin:0 0 8px;font-size:13px;display:flex;align-items:center;gap:6px}
+.col h4 .n{margin-left:auto;background:#fff;border-radius:99px;padding:0 8px;font-size:12px}
+.col.over{outline:2px dashed var(--brand)}
+.kc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;cursor:grab;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.kc:hover{border-color:#93c5fd}
+.kc .t{font-weight:700}
+.kc .s{color:var(--mute);font-size:12px}
+.kc .r{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.prog{height:5px;background:#e2e8f0;border-radius:9px;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:var(--ok)}
+/* stepper */
+.stepper{display:flex;gap:4px;margin:6px 0 16px;overflow-x:auto}
+.step{flex:1;min-width:92px;text-align:center;font-size:11px;padding:8px 4px;border-radius:8px;background:#e2e8f0;color:#475569;cursor:pointer;border:0;font-weight:600}
+.step.done{background:#bbf7d0;color:#14532d}
+.step.cur{background:var(--brand);color:#fff}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px;overflow-x:auto}
+.tabs button{background:none;border:0;padding:9px 14px;cursor:pointer;font-weight:600;color:var(--mute);border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--brand);border-color:var(--brand)}
+.row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row .g{flex:1;min-width:0}
+.done-t{text-decoration:line-through;color:var(--mute)}
+.alert{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);align-items:center}
+.alert:last-child{border:0}
+.dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.sum td{padding:6px 10px}.sum tr.tot td{font-weight:800;border-top:2px solid var(--ink)}
+.empty{text-align:center;padding:36px;color:var(--mute)}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:flex-start;justify-content:center;padding:30px 12px;overflow:auto;z-index:50}
+.modal{background:#fff;border-radius:14px;width:100%;max-width:640px;padding:20px}
+.modal h2{margin:0 0 14px}
+.modal .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:8px;z-index:99}
+.paper{font-family:Georgia,serif;color:#000}
+.paper h1{font-size:22px;margin:0}
+.paper table td,.paper table th{border:1px solid #999;padding:6px 8px}
+@media(max-width:760px){
+ .layout{flex-direction:column}
+ .side{position:fixed;bottom:0;top:auto;left:0;right:0;width:auto;height:auto;flex-direction:row;overflow-x:auto;z-index:40;padding:6px;gap:2px}
+ .side .logo,.side .grow,.side .lbl{display:none}
+ .side a{flex-direction:column;gap:0;font-size:11px;padding:6px 10px}
+ .main{padding:16px 14px 90px}
+}
+@media print{
+ body>*:not(.ov){display:none!important}
+ .ov{position:static;background:none;padding:0}
+ .modal{box-shadow:none;max-width:none;padding:0}
+ .noprint{display:none!important}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ============ Données & utilitaires ============ */
+const KEY='importauto.v1';
+const STAGES=[
+ {id:'prospect',label:'Prospect',c:'#64748b',hint:'Premier contact, besoin du client (budget, modèle, délai).'},
+ {id:'devis',label:'Devis envoyé',c:'#8b5cf6',hint:'Devis chiffré envoyé, en attente de décision.'},
+ {id:'mandat',label:'Mandat signé',c:'#0ea5e9',hint:'Contrat de mandat + acompte reçus : la recherche peut démarrer.'},
+ {id:'achat',label:'Achat du véhicule',c:'#06b6d4',hint:'Véhicule trouvé, contrôlé, facture d’achat obtenue.'},
+ {id:'transport',label:'Paiement & transport',c:'#f59e0b',hint:'Règlement vendeur, organisation du convoyage / plateau.'},
+ {id:'douane',label:'Conformité & douane',c:'#f97316',hint:'COC, quitus / formalités douane et TVA, contrôle technique.'},
+ {id:'immat',label:'Immatriculation',c:'#ec4899',hint:'Dépôt du dossier ANTS, attente de la carte grise / WW.'},
+ {id:'livraison',label:'Livraison',c:'#10b981',hint:'Remise du véhicule au client, encaissement du solde.'},
+ {id:'termine',label:'Terminé',c:'#16a34a',hint:'Dossier clôturé et facturé.'},
+ {id:'perdu',label:'Perdu / annulé',c:'#94a3b8',hint:'Dossier abandonné.'}
+];
+const ACTIVE=['prospect','devis','mandat','achat','transport','douane','immat','livraison'];
+const NON_EU=['Suisse','Royaume-Uni','États-Unis','Canada','Japon','Émirats arabes unis','Autre (hors UE)'];
+const COUNTRIES=['Allemagne','Belgique','Espagne','Italie','Pays-Bas','Luxembourg','Portugal','Pologne','Autriche','Tchéquie','Danemark','Suède','Irlande','Roumanie','Hongrie','Autre (UE)',...NON_EU];
+const SOURCES=['Bouche-à-oreille','Leboncoin','Facebook / Instagram','Site web','Recommandation partenaire','Autre'];
+const euro=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(+n||0);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
+const today=()=>new Date().toISOString().slice(0,10);
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+const fdate=d=>d?new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'}):'—';
+const daysBetween=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+const stage=id=>STAGES.find(s=>s.id===id)||STAGES[0];
+
+let S=load();
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.clients)return s}catch(e){}return{clients:[],dossiers:[],tasks:[],settings:{company:'Mon activité de mandataire',honoraires:900,phone:'',email:'',siret:''}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+const D=id=>S.dossiers.find(d=>d.id===id);
+const C=id=>S.clients.find(c=>c.id===id);
+const isEU=country=>!NON_EU.includes(country);
+
+function docTemplate(origin){
+ const common=[
+  ['Client','Pièce d’identité du client'],['Client','Justificatif de domicile de moins de 6 mois'],
+  ['Mandat','Contrat de mandat d’importation signé'],['Mandat','Mandat d’immatriculation (cerfa 13757)'],
+  ['Achat','Facture d’achat / bon de commande'],['Achat','Preuve de paiement du vendeur'],['Achat','Certificat d’immatriculation étranger'],
+  ['Conformité','Certificat de conformité (COC)'],['Conformité','Attestation d’assurance'],
+  ['Immat','Demande de certificat d’immatriculation (cerfa 13749)'],['Immat','Certificat d’immatriculation français (carte grise)'],
+  ['Clôture','Facture finale au client']];
+ const eu=[['Douane','Contrôle technique de moins de 6 mois (si véhicule de plus de 4 ans)'],['Douane','Justificatif fiscal / TVA (selon véhicule neuf ou d’occasion)']];
+ const hors=[['Douane','Déclaration en douane (DAU) et justificatif de dédouanement (846 A)'],['Conformité','Réception à titre isolé (DREAL)'],['Douane','Contrôle technique']];
+ const all=[...common.slice(0,6),...common.slice(6)];
+ const extra=origin==='UE'?eu:hors;
+ return [...all.slice(0,8),...extra,...all.slice(8)].map(([cat,label])=>({id:uid(),cat,label,status:'todo'}));
+}
+function newRef(){const y=new Date().getFullYear();const n=S.dossiers.filter(d=>(d.ref||'').includes('-'+y+'-')).length+1;return`IMP-${y}-${String(n).padStart(3,'0')}`}
+function mkDossier(o){
+ const origin=isEU(o.country)?'UE':'Hors UE';
+ return{id:uid(),ref:newRef(),clientId:o.clientId,stage:'prospect',stageSince:today(),createdAt:today(),country:o.country,origin,
+  vehicle:{brand:o.brand||'',model:o.model||'',version:'',year:o.year||'',km:o.km||'',vin:'',color:'',fuel:'',co2:'',neuf:false},
+  seller:{name:'',type:'Professionnel',contact:'',url:''},
+  fin:{prixAchat:+o.prix||0,transport:0,taxes:0,carteGrise:0,malus:0,ct:0,autres:0,honoraires:+o.hono||S.settings.honoraires||0,fraisInternes:0},
+  payments:[],docs:docTemplate(origin),journal:[{id:uid(),date:today(),text:'Dossier créé.'}],notes:o.notes||''};
+}
+const tot=d=>{const f=d.fin;const deb=['prixAchat','transport','taxes','carteGrise','malus','ct','autres'].reduce((a,k)=>a+(+f[k]||0),0);const total=deb+(+f.honoraires||0);
+ const paid=d.payments.filter(p=>p.type==='in').reduce((a,p)=>a+(+p.amount||0),0);const out=d.payments.filter(p=>p.type==='out').reduce((a,p)=>a+(+p.amount||0),0);
+ return{deb,total,paid,out,reste:total-paid,marge:(+f.honoraires||0)-(+f.fraisInternes||0)}};
+const docProg=d=>{const n=d.docs.length;const ok=d.docs.filter(x=>x.status==='ok').length;return{n,ok,pct:n?Math.round(ok/n*100):0}};
+const isActive=d=>ACTIVE.includes(d.stage);
+const title=d=>[d.vehicle.brand,d.vehicle.model].filter(Boolean).join(' ')||'Véhicule à définir';
+const cname=id=>C(id)?.name||'Client inconnu';
+const dtasks=id=>S.tasks.filter(t=>t.dossierId===id);
+
+function alerts(){
+ const out=[];const t=today();
+ S.tasks.filter(x=>!x.done&&x.due&&x.due<t).forEach(x=>out.push({k:'bad',txt:`Tâche en retard : ${x.label}`,sub:x.dossierId&&D(x.dossierId)?`${D(x.dossierId).ref} · ${fdate(x.due)}`:fdate(x.due),to:x.dossierId?'#/dossier/'+x.dossierId:'#/agenda'}));
+ S.dossiers.filter(isActive).forEach(d=>{
+  const idle=daysBetween(d.stageSince,t);
+  if(idle>=7&&d.stage!=='prospect'||idle>=14)out.push({k:'warn',txt:`${d.ref} bloqué à « ${stage(d.stage).label} » depuis ${idle} j`,sub:`${title(d)} · ${cname(d.clientId)}`,to:'#/dossier/'+d.id});
+  const t2=tot(d);
+  if(d.stage==='livraison'&&t2.reste>0)out.push({k:'bad',txt:`Solde à encaisser avant remise : ${euro(t2.reste)}`,sub:`${d.ref} · ${cname(d.clientId)}`,to:'#/dossier/'+d.id});
+  const idx=ACTIVE.indexOf(d.stage);
+  if(idx>=5){const m=d.docs.filter(x=>x.status!=='ok'&&['Client','Mandat','Achat','Conformité','Douane'].includes(x.cat));if(m.length)out.push({k:'warn',txt:`${m.length} document(s) manquant(s) — ${d.ref}`,sub:m.slice(0,2).map(x=>x.label).join(' · '),to:'#/dossier/'+d.id})}
+  if(idx>=2&&!d.payments.some(p=>p.type==='in'))out.push({k:'warn',txt:`Aucun acompte enregistré — ${d.ref}`,sub:`${title(d)} · ${cname(d.clientId)}`,to:'#/dossier/'+d.id});
+ });
+ return out;
+}
+
+/* ============ UI : état, routage, modales ============ */
+const ui={tab:'resume',q:'',fStage:'',fOrigin:'',showLost:false,modal:null};
+const route=()=>{const h=location.hash.replace(/^#\/?/,'').split('/');return{p:h[0]||'dashboard',id:h[1]}};
+window.addEventListener('hashchange',()=>{ui.tab='resume';render();window.scrollTo(0,0)});
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+function go(h){location.hash=h}
+
+function render(){
+ const r=route();const nAl=alerts().filter(a=>a.k==='bad').length;
+ const nav=[['dashboard','📊','Tableau de bord'],['pipeline','🧭','Pipeline'],['dossiers','🚗','Dossiers'],['clients','👥','Clients'],['agenda','✅','Agenda'],['settings','⚙️','Réglages']];
+ let body='';
+ try{body={dashboard:vDash,pipeline:vPipe,dossiers:vDossiers,dossier:vDossier,clients:vClients,client:vClient,agenda:vAgenda,settings:vSettings}[r.p]?.(r.id)||vDash()}catch(e){console.error(e);body='<div class="card">Erreur d’affichage.</div>'}
+ document.getElementById('app').innerHTML=`<div class="layout"><nav class="side"><div class="logo">Import<span>Auto</span></div>
+ ${nav.map(([p,i,l])=>`<a href="#/${p}" class="${r.p===p||(p==='dossiers'&&r.p==='dossier')||(p==='clients'&&r.p==='client')?'on':''}"><span>${i}</span><span class="lbl">${l}</span>${p==='agenda'&&nAl?`<span class="badge">${nAl}</span>`:''}</a>`).join('')}
+ <div class="grow"></div><div class="lbl muted" style="padding:8px 10px;font-size:11px">Données enregistrées sur cet appareil</div></nav>
+ <main class="main">${body}</main></div>${ui.modal?`<div class="ov" data-action="ovclose"><div class="modal">${ui.modal}</div></div>`:''}`;
+}
+function modal(html){ui.modal=html;render()}
+function closeModal(){ui.modal=null;render()}
+
+/* ============ Vues ============ */
+function vDash(){
+ const act=S.dossiers.filter(isActive);
+ const val=act.reduce((a,d)=>a+tot(d).total,0);
+ const marge=act.reduce((a,d)=>a+tot(d).marge,0);
+ const reste=act.filter(d=>ACTIVE.indexOf(d.stage)>=2).reduce((a,d)=>a+Math.max(0,tot(d).reste),0);
+ const m=today().slice(0,7);
+ const livres=S.dossiers.filter(d=>d.stage==='termine'&&(d.closedAt||'').startsWith(m));
+ const margeMois=livres.reduce((a,d)=>a+tot(d).marge,0);
+ const al=alerts();
+ const late=S.tasks.filter(x=>!x.done&&x.due&&x.due<today()).length;
+ const max=Math.max(1,...ACTIVE.map(s=>S.dossiers.filter(d=>d.stage===s).length));
+ const upcoming=S.tasks.filter(x=>!x.done).sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1).slice(0,6);
+ if(!S.clients.length&&!S.dossiers.length)return`<div class="top"><h1>Bienvenue 👋</h1></div><div class="card empty"><p style="font-size:16px;color:var(--ink)"><b>Votre CRM d’import automobile est prêt.</b></p><p>Commencez par créer un client puis un dossier, ou chargez des données de démonstration pour explorer.</p><p><button class="btn" data-action="newClient">+ Nouveau client</button> <button class="btn ghost" data-action="demo">Charger la démo</button></p></div>`;
+ return`<div class="top"><h1>Tableau de bord</h1><button class="btn" data-action="newDossier">+ Nouveau dossier</button></div>
+ <div class="grid kpis">
+ <div class="card kpi"><div class="l">Dossiers en cours</div><div class="v">${act.length}</div></div>
+ <div class="card kpi"><div class="l">Volume en cours (TTC)</div><div class="v">${euro(val)}</div></div>
+ <div class="card kpi ok"><div class="l">Marge prévisionnelle</div><div class="v">${euro(marge)}</div></div>
+ <div class="card kpi ${reste>0?'bad':''}"><div class="l">Reste à encaisser</div><div class="v">${euro(reste)}</div></div>
+ <div class="card kpi ${late?'bad':''}"><div class="l">Tâches en retard</div><div class="v">${late}</div></div>
+ <div class="card kpi"><div class="l">Marge réalisée (mois)</div><div class="v">${euro(margeMois)}</div></div></div>
+ <div class="grid two">
+ <div class="card"><h3>Pipeline</h3>${ACTIVE.map(s=>{const n=S.dossiers.filter(d=>d.stage===s).length;return`<a href="#/pipeline" style="display:flex;align-items:center;gap:10px;margin:7px 0;color:inherit"><span style="width:150px">${stage(s).label}</span><span style="flex:1;background:#e2e8f0;border-radius:9px;height:12px;overflow:hidden"><i style="display:block;height:100%;width:${n/max*100}%;background:${stage(s).c}"></i></span><b style="width:20px;text-align:right">${n}</b></a>`}).join('')}</div>
+ <div class="card"><h3>À traiter ${al.length?`<span class="tag bad">${al.length}</span>`:''}</h3>${al.length?al.slice(0,8).map(a=>`<a class="alert" href="${a.to}" style="color:inherit"><span class="dot" style="background:${a.k==='bad'?'var(--bad)':'var(--warn)'}"></span><span class="g"><b>${esc(a.txt)}</b><br><span class="muted">${esc(a.sub)}</span></span></a>`).join(''):'<div class="empty">Rien d’urgent 🎉</div>'}</div>
+ <div class="card"><h3>Prochaines tâches</h3>${upcoming.length?upcoming.map(taskRow).join(''):'<div class="empty">Aucune tâche</div>'}<p><button class="btn ghost sm" data-action="newTask">+ Tâche</button></p></div>
+ <div class="card"><h3>Dossiers récents</h3>${S.dossiers.slice(-5).reverse().map(d=>`<a class="alert" href="#/dossier/${d.id}" style="color:inherit"><span class="g"><b>${esc(title(d))}</b> <span class="muted">· ${esc(cname(d.clientId))}</span></span><span class="tag" style="background:${stage(d.stage).c}22;color:${stage(d.stage).c}">${stage(d.stage).label}</span></a>`).join('')||'<div class="empty">Aucun dossier</div>'}</div>
+ </div>`;
+}
+function taskRow(t){
+ const late=!t.done&&t.due&&t.due<today();const d=t.dossierId&&D(t.dossierId);
+ return`<div class="row"><input type="checkbox" data-action="toggleTask" data-id="${t.id}" ${t.done?'checked':''}><div class="g"><span class="${t.done?'done-t':''}">${esc(t.label)}</span>${d?` <a href="#/dossier/${d.id}" class="muted">· ${esc(d.ref)}</a>`:''}</div><span class="tag ${late?'bad':t.done?'':'blue'}">${fdate(t.due)}</span><button class="btn ghost sm" data-action="delTask" data-id="${t.id}" title="Supprimer">✕</button></div>`;
+}
+function card(d){
+ const t=tot(d),p=docProg(d),idle=daysBetween(d.stageSince,today());
+ return`<div class="kc" draggable="true" data-drag="${d.id}" data-action="open" data-id="${d.id}"><div class="t">${esc(title(d))} ${d.vehicle.year?`<span class="muted">${esc(d.vehicle.year)}</span>`:''}</div><div class="s">${esc(cname(d.clientId))} · ${esc(d.ref)}</div>
+ <div class="r"><span class="tag ${d.origin==='UE'?'blue':'warn'}">${esc(d.country)}</span>${t.reste>0&&ACTIVE.indexOf(d.stage)>=2?`<span class="tag bad">Reste ${euro(t.reste)}</span>`:''}${idle>=7&&isActive(d)?`<span class="tag warn">${idle} j</span>`:''}</div>
+ <div class="prog" title="Documents ${p.ok}/${p.n}"><i style="width:${p.pct}%"></i></div></div>`;
+}
+function vPipe(){
+ const cols=STAGES.filter(s=>s.id!=='perdu'||ui.showLost);
+ return`<div class="top"><h1>Pipeline</h1><label style="margin:0;display:flex;gap:6px;align-items:center"><input type="checkbox" data-action="toggleLost" ${ui.showLost?'checked':''}> Afficher les perdus</label><button class="btn" data-action="newDossier">+ Nouveau dossier</button></div>
+ <p class="muted" style="margin-top:-8px">Glissez-déposez une carte pour changer l’étape du dossier.</p>
+ <div class="kanban">${cols.map(s=>{const ds=S.dossiers.filter(d=>d.stage===s.id);return`<div class="col" data-drop="${s.id}"><h4><span class="dot" style="background:${s.c}"></span>${s.label}<span class="n">${ds.length}</span></h4>${ds.map(card).join('')||'<div class="muted" style="font-size:12px;padding:8px">—</div>'}</div>`}).join('')}</div>`;
+}
+function vDossiers(){
+ const q=ui.q.toLowerCase();
+ const list=S.dossiers.filter(d=>(!ui.fStage||d.stage===ui.fStage)&&(!ui.fOrigin||d.origin===ui.fOrigin)&&(!q||[title(d),d.ref,cname(d.clientId),d.vehicle.vin,d.country].join(' ').toLowerCase().includes(q))).reverse();
+ return`<div class="top"><h1>Dossiers</h1><button class="btn ghost" data-action="csv">Export CSV</button><button class="btn" data-action="newDossier">+ Nouveau dossier</button></div>
+ <div class="bar"><input placeholder="Rechercher (client, modèle, VIN, réf.)" value="${esc(ui.q)}" data-bindui="q"><select data-bindui="fStage"><option value="">Toutes les étapes</option>${STAGES.map(s=>`<option value="${s.id}" ${ui.fStage===s.id?'selected':''}>${s.label}</option>`).join('')}</select>
+ <select data-bindui="fOrigin"><option value="">UE + hors UE</option><option ${ui.fOrigin==='UE'?'selected':''}>UE</option><option ${ui.fOrigin==='Hors UE'?'selected':''}>Hors UE</option></select></div>
+ <div class="card tablewrap">${list.length?`<table><tr><th>Réf.</th><th>Véhicule</th><th>Client</th><th>Origine</th><th>Étape</th><th>Docs</th><th>Total TTC</th><th>Reste</th></tr>${list.map(d=>{const t=tot(d),p=docProg(d);return`<tr class="click" data-action="open" data-id="${d.id}"><td>${esc(d.ref)}</td><td><b>${esc(title(d))}</b> <span class="muted">${esc(d.vehicle.year)}</span></td><td>${esc(cname(d.clientId))}</td><td>${esc(d.country)}</td><td><span class="tag" style="background:${stage(d.stage).c}22;color:${stage(d.stage).c}">${stage(d.stage).label}</span></td><td>${p.ok}/${p.n}</td><td>${euro(t.total)}</td><td>${t.reste>0?`<b style="color:var(--bad)">${euro(t.reste)}</b>`:'<span class="tag ok">Soldé</span>'}</td></tr>`}).join('')}</table>`:'<div class="empty">Aucun dossier ne correspond.</div>'}</div>`;
+}
+function vDossier(id){
+ const d=D(id);if(!d)return'<div class="card empty">Dossier introuvable. <a href="#/dossiers">Retour</a></div>';
+ const t=tot(d),p=docProg(d),cur=ACTIVE.indexOf(d.stage),c=C(d.clientId);
+ const tabs=[['resume','Résumé'],['docs',`Documents (${p.ok}/${p.n})`],['fin','Finances'],['suivi','Tâches & journal']];
+ let b='';
+ if(ui.tab==='resume')b=`<div class="grid two"><div class="card"><h3>Véhicule</h3><div class="f">${[['brand','Marque'],['model','Modèle'],['version','Version / finition'],['year','Année'],['km','Kilométrage'],['vin','N° de série (VIN)'],['color','Couleur'],['fuel','Énergie'],['co2','CO₂ (g/km)']].map(([k,l])=>`<div><label>${l}</label><input data-bind="vehicle.${k}" data-id="${d.id}" value="${esc(d.vehicle[k])}"></div>`).join('')}<div><label>Pays d’origine</label><select data-bind="country" data-id="${d.id}">${COUNTRIES.map(x=>`<option ${x===d.country?'selected':''}>${x}</option>`).join('')}</select></div><div><label>Véhicule neuf (< 6 mois / 6 000 km)</label><select data-bind="vehicle.neuf" data-bool data-id="${d.id}"><option value="0">Non</option><option value="1" ${d.vehicle.neuf?'selected':''}>Oui</option></select></div></div></div>
+ <div class="card"><h3>Vendeur</h3><div class="f"><div><label>Nom / société</label><input data-bind="seller.name" data-id="${d.id}" value="${esc(d.seller.name)}"></div><div><label>Type</label><select data-bind="seller.type" data-id="${d.id}">${['Professionnel','Particulier','Enchères / plateforme','Concessionnaire'].map(x=>`<option ${x===d.seller.type?'selected':''}>${x}</option>`).join('')}</select></div><div><label>Contact</label><input data-bind="seller.contact" data-id="${d.id}" value="${esc(d.seller.contact)}"></div><div class="full"><label>Lien de l’annonce</label><input data-bind="seller.url" data-id="${d.id}" value="${esc(d.seller.url)}">${d.seller.url?`<a href="${esc(d.seller.url)}" target="_blank" rel="noopener noreferrer">Ouvrir l’annonce ↗</a>`:''}</div></div>
+ <h3 style="margin-top:16px">Notes</h3><textarea rows="5" data-bind="notes" data-id="${d.id}">${esc(d.notes)}</textarea></div></div>`;
+ if(ui.tab==='docs'){const cats=[...new Set(d.docs.map(x=>x.cat))];b=`<div class="card"><div class="prog" style="height:8px;margin:0 0 6px"><i style="width:${p.pct}%"></i></div><p class="muted">${p.pct}% des documents validés. Liste indicative adaptée à une importation ${d.origin} : vérifiez les exigences en vigueur (ANTS, douane, DREAL) selon le véhicule.</p>${cats.map(cat=>`<h3 style="margin-top:14px">${cat}</h3>${d.docs.filter(x=>x.cat===cat).map(x=>`<div class="row"><div class="g ${x.status==='ok'?'done-t':''}">${esc(x.label)}</div><select style="width:150px" data-action="docStatus" data-id="${d.id}" data-doc="${x.id}"><option value="todo" ${x.status==='todo'?'selected':''}>À fournir</option><option value="asked" ${x.status==='asked'?'selected':''}>Demandé</option><option value="ok" ${x.status==='ok'?'selected':''}>Reçu / validé</option></select><button class="btn ghost sm" data-action="delDoc" data-id="${d.id}" data-doc="${x.id}">✕</button></div>`).join('')}`).join('')}<p><button class="btn ghost sm" data-action="addDoc" data-id="${d.id}">+ Ajouter un document</button></p></div>`}
+ if(ui.tab==='fin'){const f=d.fin;b=`<div class="grid two"><div class="card"><h3>Coûts du dossier (TTC)</h3><div class="f">${[['prixAchat','Prix d’achat véhicule'],['transport','Transport / convoyage'],['taxes','Taxes & douane / TVA'],['carteGrise','Carte grise (taxes régionales)'],['malus','Malus / taxe au poids'],['ct','Contrôle technique'],['autres','Autres frais']].map(([k,l])=>`<div><label>${l}</label><input type="number" min="0" step="any" data-num data-bind="fin.${k}" data-id="${d.id}" value="${f[k]}"></div>`).join('')}</div>
+ <h3 style="margin-top:16px">Votre rémunération</h3><div class="f"><div><label>Honoraires mandataire</label><input type="number" min="0" step="any" data-num data-bind="fin.honoraires" data-id="${d.id}" value="${f.honoraires}"></div><div><label>Vos frais internes (déplacement, etc.)</label><input type="number" min="0" step="any" data-num data-bind="fin.fraisInternes" data-id="${d.id}" value="${f.fraisInternes}"></div></div></div>
+ <div><div class="card"><h3>Synthèse</h3><table class="sum"><tr><td>Débours (achat + frais)</td><td align="right">${euro(t.deb)}</td></tr><tr><td>Honoraires</td><td align="right">${euro(f.honoraires)}</td></tr><tr class="tot"><td>Total client</td><td align="right">${euro(t.total)}</td></tr><tr><td>Déjà encaissé</td><td align="right">${euro(t.paid)}</td></tr><tr><td><b>Reste à encaisser</b></td><td align="right"><b style="color:${t.reste>0?'var(--bad)':'var(--ok)'}">${euro(t.reste)}</b></td></tr><tr><td>Marge nette estimée</td><td align="right"><b style="color:var(--ok)">${euro(t.marge)}</b></td></tr></table><p><button class="btn ghost sm" data-action="print" data-id="${d.id}">🖨 Devis / récapitulatif imprimable</button></p></div>
+ <div class="card" style="margin-top:14px"><h3>Paiements</h3>${d.payments.map(x=>`<div class="row"><div class="g">${esc(x.label)}<br><span class="muted">${fdate(x.date)}</span></div><span class="tag ${x.type==='in'?'ok':'warn'}">${x.type==='in'?'+':'−'} ${euro(x.amount)}</span><button class="btn ghost sm" data-action="delPay" data-id="${d.id}" data-pay="${x.id}">✕</button></div>`).join('')||'<div class="muted">Aucun paiement.</div>'}<p><button class="btn ghost sm" data-action="addPay" data-id="${d.id}" data-type="in">+ Encaissement client</button> <button class="btn ghost sm" data-action="addPay" data-id="${d.id}" data-type="out">+ Règlement vendeur / frais</button></p>${t.out?`<p class="muted">Déjà décaissé : ${euro(t.out)}</p>`:''}</div></div></div>`}
+ if(ui.tab==='suivi')b=`<div class="grid two"><div class="card"><h3>Tâches</h3>${dtasks(d.id).map(taskRow).join('')||'<div class="muted">Aucune tâche.</div>'}<p><button class="btn ghost sm" data-action="newTask" data-id="${d.id}">+ Tâche / relance</button></p></div>
+ <div class="card"><h3>Journal</h3><div style="display:flex;gap:6px"><input id="jin" placeholder="Appel, message, décision…" data-enter="journal" data-id="${d.id}"><button class="btn" data-action="journal" data-id="${d.id}">Ajouter</button></div>${[...d.journal].reverse().map(j=>`<div class="row"><div class="g">${esc(j.text)}</div><span class="muted">${fdate(j.date)}</span></div>`).join('')}</div></div>`;
+ return`<div class="top"><a href="#/dossiers">← Dossiers</a><h1>${esc(title(d))} <span class="muted" style="font-size:14px">${esc(d.ref)}</span></h1><button class="btn danger sm" data-action="delDossier" data-id="${d.id}">Supprimer</button></div>
+ <p style="margin-top:-8px">Client : ${c?`<a href="#/client/${c.id}"><b>${esc(c.name)}</b></a>${c.phone?` · <a href="tel:${esc(c.phone)}">${esc(c.phone)}</a>`:''}${c.email?` · <a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:''}`:'—'} · <span class="tag ${d.origin==='UE'?'blue':'warn'}">${esc(d.country)} (${d.origin})</span> · en cours à cette étape depuis ${daysBetween(d.stageSince,today())} j</p>
+ <div class="stepper">${ACTIVE.map((s,i)=>`<button class="step ${i<cur||d.stage==='termine'?'done':i===cur?'cur':''}" data-action="setStage" data-id="${d.id}" data-stage="${s}" title="${esc(stage(s).hint)}">${i+1}. ${stage(s).label}</button>`).join('')}<button class="step ${d.stage==='termine'?'cur':''}" data-action="setStage" data-id="${d.id}" data-stage="termine">✓ Terminé</button></div>
+ <p class="muted" style="margin-top:-8px">${esc(stage(d.stage).hint)} ${d.stage!=='perdu'?`<a href="#" data-action="setStage" data-id="${d.id}" data-stage="perdu">Marquer perdu</a>`:''}</p>
+ <div class="tabs">${tabs.map(([k,l])=>`<button class="${ui.tab===k?'on':''}" data-action="tab" data-tab="${k}">${l}</button>`).join('')}</div>${b}`;
+}
+function vClients(){
+ const q=ui.q.toLowerCase();const list=S.clients.filter(c=>!q||[c.name,c.email,c.phone,c.city].join(' ').toLowerCase().includes(q));
+ return`<div class="top"><h1>Clients</h1><button class="btn" data-action="newClient">+ Nouveau client</button></div><div class="bar"><input placeholder="Rechercher un client" value="${esc(ui.q)}" data-bindui="q"></div>
+ <div class="card tablewrap">${list.length?`<table><tr><th>Nom</th><th>Contact</th><th>Ville</th><th>Source</th><th>Dossiers</th></tr>${list.map(c=>{const n=S.dossiers.filter(d=>d.clientId===c.id);return`<tr class="click" data-action="openClient" data-id="${c.id}"><td><b>${esc(c.name)}</b></td><td>${esc(c.phone)} ${esc(c.email)}</td><td>${esc(c.city)}</td><td>${esc(c.source)}</td><td>${n.length}</td></tr>`}).join('')}</table>`:'<div class="empty">Aucun client.</div>'}</div>`;
+}
+function vClient(id){
+ const c=C(id);if(!c)return'<div class="card empty">Client introuvable.</div>';const ds=S.dossiers.filter(d=>d.clientId===id);
+ return`<div class="top"><a href="#/clients">← Clients</a><h1>${esc(c.name)}</h1><button class="btn ghost" data-action="editClient" data-id="${c.id}">Modifier</button><button class="btn" data-action="newDossier" data-client="${c.id}">+ Dossier</button></div>
+ <div class="grid two"><div class="card"><h3>Coordonnées</h3><p>${c.phone?`📞 <a href="tel:${esc(c.phone)}">${esc(c.phone)}</a><br>`:''}${c.email?`✉️ <a href="mailto:${esc(c.email)}">${esc(c.email)}</a><br>`:''}${c.city?`📍 ${esc(c.city)}<br>`:''}<span class="muted">Source : ${esc(c.source||'—')}</span></p><h3>Notes</h3><p style="white-space:pre-wrap">${esc(c.notes)||'<span class="muted">—</span>'}</p><button class="btn danger sm" data-action="delClient" data-id="${c.id}">Supprimer le client</button></div>
+ <div class="card"><h3>Dossiers (${ds.length})</h3>${ds.map(d=>`<a class="alert" href="#/dossier/${d.id}" style="color:inherit"><span class="g"><b>${esc(title(d))}</b> <span class="muted">${esc(d.ref)}</span></span><span class="tag" style="background:${stage(d.stage).c}22;color:${stage(d.stage).c}">${stage(d.stage).label}</span></a>`).join('')||'<div class="empty">Aucun dossier.</div>'}</div></div>`;
+}
+function vAgenda(){
+ const t=today();const open=S.tasks.filter(x=>!x.done).sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1);const done=S.tasks.filter(x=>x.done).slice(-10);
+ const g=[['En retard',open.filter(x=>x.due&&x.due<t)],['Aujourd’hui',open.filter(x=>x.due===t)],['À venir',open.filter(x=>x.due>t)],['Sans date',open.filter(x=>!x.due)]];
+ return`<div class="top"><h1>Agenda & relances</h1><button class="btn" data-action="newTask">+ Tâche</button></div>
+ <div class="grid two"><div>${g.map(([l,a])=>`<div class="card" style="margin-bottom:14px"><h3>${l} <span class="tag ${l==='En retard'&&a.length?'bad':''}">${a.length}</span></h3>${a.map(taskRow).join('')||'<div class="muted">—</div>'}</div>`).join('')}</div>
+ <div><div class="card"><h3>Alertes automatiques</h3>${alerts().map(a=>`<a class="alert" href="${a.to}" style="color:inherit"><span class="dot" style="background:${a.k==='bad'?'var(--bad)':'var(--warn)'}"></span><span class="g"><b>${esc(a.txt)}</b><br><span class="muted">${esc(a.sub)}</span></span></a>`).join('')||'<div class="empty">Aucune alerte</div>'}</div>
+ <div class="card" style="margin-top:14px"><h3>Terminées récemment</h3>${done.map(taskRow).join('')||'<div class="muted">—</div>'}</div></div></div>`;
+}
+function vSettings(){
+ const s=S.settings;
+ return`<div class="top"><h1>Réglages</h1></div><div class="grid two"><div class="card"><h3>Votre activité</h3><div class="f"><div class="full"><label>Raison sociale / nom commercial</label><input data-bind="settings.company" value="${esc(s.company)}"></div><div><label>SIRET</label><input data-bind="settings.siret" value="${esc(s.siret)}"></div><div><label>Téléphone</label><input data-bind="settings.phone" value="${esc(s.phone)}"></div><div class="full"><label>E-mail</label><input data-bind="settings.email" value="${esc(s.email)}"></div><div><label>Honoraires par défaut (€)</label><input type="number" data-num data-bind="settings.honoraires" value="${s.honoraires}"></div></div></div>
+ <div class="card"><h3>Données</h3><p class="muted">Tout est stocké dans ce navigateur. Faites une sauvegarde régulière.</p><p><button class="btn" data-action="export">⬇ Sauvegarder (JSON)</button> <button class="btn ghost" data-action="import">⬆ Restaurer</button></p><p><button class="btn ghost" data-action="demo">Charger la démo</button> <button class="btn danger" data-action="reset">Tout effacer</button></p><input type="file" id="file" accept=".json" hidden></div></div>`;
+}
+
+/* ============ Formulaires ============ */
+const opt=(arr,sel)=>arr.map(x=>`<option ${x===sel?'selected':''}>${x}</option>`).join('');
+function clientForm(c={}){
+ modal(`<h2>${c.id?'Modifier':'Nouveau'} client</h2><form data-form="client"><input type="hidden" name="id" value="${c.id||''}"><div class="f"><div class="full"><label>Nom complet *</label><input name="name" required value="${esc(c.name)}"></div><div><label>Téléphone</label><input name="phone" value="${esc(c.phone)}"></div><div><label>E-mail</label><input type="email" name="email" value="${esc(c.email)}"></div><div><label>Ville</label><input name="city" value="${esc(c.city)}"></div><div><label>Source</label><select name="source">${opt(SOURCES,c.source)}</select></div><div class="full"><label>Notes (besoin, budget, préférences)</label><textarea name="notes" rows="3">${esc(c.notes)}</textarea></div></div><div class="acts"><button type="button" class="btn ghost" data-action="close">Annuler</button><button class="btn">Enregistrer</button></div></form>`);
+}
+function dossierForm(cid){
+ modal(`<h2>Nouveau dossier d’importation</h2><form data-form="dossier"><div class="f"><div class="full"><label>Client *</label><select name="clientId" required><option value="">— Choisir —</option>${S.clients.map(c=>`<option value="${c.id}" ${c.id===cid?'selected':''}>${esc(c.name)}</option>`).join('')}<option value="__new">+ Nouveau client…</option></select></div>
+ <div><label>Marque</label><input name="brand" placeholder="BMW"></div><div><label>Modèle</label><input name="model" placeholder="Série 3"></div><div><label>Année</label><input name="year" placeholder="2021"></div><div><label>Kilométrage</label><input name="km"></div>
+ <div><label>Pays d’origine</label><select name="country">${opt(COUNTRIES,'Allemagne')}</select></div><div><label>Prix d’achat estimé (€)</label><input type="number" name="prix" min="0"></div><div><label>Honoraires (€)</label><input type="number" name="hono" min="0" value="${S.settings.honoraires}"></div>
+ <div class="full"><label>Notes</label><textarea name="notes" rows="2"></textarea></div></div><div class="acts"><button type="button" class="btn ghost" data-action="close">Annuler</button><button class="btn">Créer le dossier</button></div></form>`);
+}
+function taskForm(did){
+ modal(`<h2>Nouvelle tâche</h2><form data-form="task"><div class="f"><div class="full"><label>Description *</label><input name="label" required placeholder="Relancer le client pour le devis"></div><div><label>Échéance</label><input type="date" name="due" value="${addDays(today(),2)}"></div><div><label>Dossier</label><select name="dossierId"><option value="">— Aucun —</option>${S.dossiers.map(d=>`<option value="${d.id}" ${d.id===did?'selected':''}>${esc(d.ref)} · ${esc(title(d))}</option>`).join('')}</select></div></div><div class="acts"><button type="button" class="btn ghost" data-action="close">Annuler</button><button class="btn">Ajouter</button></div></form>`);
+}
+function payForm(did,type){
+ modal(`<h2>${type==='in'?'Encaissement client':'Règlement vendeur / frais'}</h2><form data-form="pay"><input type="hidden" name="did" value="${did}"><input type="hidden" name="type" value="${type}"><div class="f"><div class="full"><label>Libellé</label><input name="label" required value="${type==='in'?'Acompte':'Paiement du véhicule'}"></div><div><label>Montant (€)</label><input type="number" name="amount" min="0" step="any" required></div><div><label>Date</label><input type="date" name="date" value="${today()}"></div></div><div class="acts"><button type="button" class="btn ghost" data-action="close">Annuler</button><button class="btn">Enregistrer</button></div></form>`);
+}
+function printDoc(d){
+ const c=C(d.clientId)||{},f=d.fin,t=tot(d),s=S.settings;
+ const rows=[['Prix d’achat du véhicule',f.prixAchat],['Transport / convoyage',f.transport],['Taxes & douane / TVA',f.taxes],['Carte grise',f.carteGrise],['Malus / taxe au poids',f.malus],['Contrôle technique',f.ct],['Autres frais',f.autres]].filter(r=>+r[1]);
+ modal(`<div class="paper"><h1>Devis d’importation — ${esc(d.ref)}</h1><p>${esc(s.company)}${s.siret?' · SIRET '+esc(s.siret):''}<br>${esc(s.phone)} ${esc(s.email)}</p><p><b>Client :</b> ${esc(c.name)} ${esc(c.phone)} ${esc(c.email)}<br><b>Date :</b> ${fdate(today())}</p>
+ <p><b>Véhicule :</b> ${esc(title(d))} ${esc(d.vehicle.version)} — ${esc(d.vehicle.year)} — ${esc(d.vehicle.km)} km<br>VIN : ${esc(d.vehicle.vin)||'à renseigner'} — Origine : ${esc(d.country)}</p>
+ <table><tr><th align="left">Désignation</th><th align="right">Montant TTC</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td align="right">${euro(r[1])}</td></tr>`).join('')}<tr><td>Honoraires de mandataire</td><td align="right">${euro(f.honoraires)}</td></tr><tr><td><b>Total</b></td><td align="right"><b>${euro(t.total)}</b></td></tr><tr><td>Acomptes reçus</td><td align="right">${euro(t.paid)}</td></tr><tr><td><b>Reste à payer</b></td><td align="right"><b>${euro(t.reste)}</b></td></tr></table>
+ <p style="font-size:12px">Montants estimatifs, susceptibles d’évoluer selon les frais réels (taxes, transport). Document non contractuel hors signature du mandat.</p></div>
+ <div class="acts noprint"><button class="btn ghost" data-action="close">Fermer</button><button class="btn" onclick="window.print()">Imprimer / PDF</button></div>`);
+}
+
+/* ============ Actions ============ */
+function setStage(d,s){
+ if(d.stage===s)return;const old=stage(d.stage).label;d.stage=s;d.stageSince=today();
+ if(s==='termine')d.closedAt=today();
+ d.journal.push({id:uid(),date:today(),text:`Étape : ${old} → ${stage(s).label}`});
+ save();
+}
+function getPath(o,p){return p.split('.').reduce((a,k)=>a?.[k],o)}
+function setPath(o,p,v){const k=p.split('.');const l=k.pop();const t=k.reduce((a,x)=>a[x],o);t[l]=v}
+const csvCell=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+function download(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click()}
+
+const A={
+ close:closeModal,
+ ovclose:(e)=>{if(e.target.classList.contains('ov'))closeModal()},
+ newClient:()=>clientForm(),
+ editClient:el=>clientForm(C(el.dataset.id)),
+ newDossier:el=>dossierForm(el.dataset.client),
+ newTask:el=>taskForm(el.dataset.id),
+ open:el=>go('#/dossier/'+el.dataset.id),
+ openClient:el=>go('#/client/'+el.dataset.id),
+ tab:el=>{ui.tab=el.dataset.tab;render()},
+ toggleLost:el=>{ui.showLost=el.checked;render()},
+ setStage:(el,e)=>{e.preventDefault();setStage(D(el.dataset.id),el.dataset.stage);render()},
+ toggleTask:el=>{const t=S.tasks.find(x=>x.id===el.dataset.id);t.done=el.checked;save();render()},
+ delTask:el=>{S.tasks=S.tasks.filter(x=>x.id!==el.dataset.id);save();render()},
+ docStatus:el=>{D(el.dataset.id).docs.find(x=>x.id===el.dataset.doc).status=el.value;save();render()},
+ delDoc:el=>{const d=D(el.dataset.id);d.docs=d.docs.filter(x=>x.id!==el.dataset.doc);save();render()},
+ addDoc:el=>{const l=prompt('Nom du document ?');if(l){D(el.dataset.id).docs.push({id:uid(),cat:'Autre',label:l,status:'todo'});save();render()}},
+ addPay:el=>payForm(el.dataset.id,el.dataset.type),
+ delPay:el=>{const d=D(el.dataset.id);d.payments=d.payments.filter(x=>x.id!==el.dataset.pay);save();render()},
+ journal:el=>{const i=document.getElementById('jin');if(!i.value.trim())return;D(el.dataset.id).journal.push({id:uid(),date:today(),text:i.value.trim()});save();render()},
+ print:el=>printDoc(D(el.dataset.id)),
+ delDossier:el=>{if(confirm('Supprimer définitivement ce dossier ?')){S.dossiers=S.dossiers.filter(d=>d.id!==el.dataset.id);S.tasks=S.tasks.filter(t=>t.dossierId!==el.dataset.id);save();go('#/dossiers')}},
+ delClient:el=>{const id=el.dataset.id;if(S.dossiers.some(d=>d.clientId===id))return alert('Ce client a des dossiers : supprimez-les d’abord.');if(confirm('Supprimer ce client ?')){S.clients=S.clients.filter(c=>c.id!==id);save();go('#/clients')}},
+ export:()=>download(`importauto-sauvegarde-${today()}.json`,JSON.stringify(S,null,2),'application/json'),
+ import:()=>document.getElementById('file').click(),
+ reset:()=>{if(confirm('Effacer TOUTES les données ? Action irréversible.')){localStorage.removeItem(KEY);S=load();save();go('#/dashboard');render()}},
+ demo:()=>{if((S.clients.length||S.dossiers.length)&&!confirm('Ajouter les données de démo à vos données existantes ?'))return;seedDemo();save();go('#/dashboard');render()},
+ csv:()=>{const h=['Réf','Client','Marque','Modèle','Année','Pays','Étape','Total TTC','Encaissé','Reste','Marge'];const rows=S.dossiers.map(d=>{const t=tot(d);return[d.ref,cname(d.clientId),d.vehicle.brand,d.vehicle.model,d.vehicle.year,d.country,stage(d.stage).label,t.total,t.paid,t.reste,t.marge]});download('dossiers.csv','﻿'+[h,...rows].map(r=>r.map(csvCell).join(';')).join('\n'),'text/csv')}
+};
+function seedDemo(){
+ const mk=(name,phone,email,city,source,notes)=>{const c={id:uid(),name,phone,email,city,source,notes};S.clients.push(c);return c};
+ const a=mk('Karim Benali','06 12 34 56 78','karim@example.com','Lyon','Leboncoin','Cherche SUV hybride, budget 35 k€.');
+ const b=mk('Sophie Martin','06 98 76 54 32','sophie@example.com','Bordeaux','Bouche-à-oreille','Veut une citadine électrique, livraison avant février.');
+ const c=mk('Julien Morel','07 11 22 33 44','julien@example.com','Lille','Site web','Premier import, a besoin d’être guidé.');
+ const add=(cl,o,st,pay,age)=>{const d=mkDossier({clientId:cl.id,...o});d.stage=st;d.stageSince=addDays(today(),-age);d.createdAt=addDays(today(),-age-10);
+  const idx=ACTIVE.indexOf(st);d.docs.forEach((x,i)=>{x.status=i<idx*1.3?'ok':i<idx*1.3+1?'asked':'todo'});
+  if(pay)d.payments.push({id:uid(),date:addDays(today(),-age-3),label:'Acompte',amount:pay,type:'in'});S.dossiers.push(d);return d};
+ const d1=add(a,{brand:'Toyota',model:'RAV4 Hybrid',year:'2022',km:'38000',country:'Allemagne',prix:29800,hono:1100},'transport',3000,9);
+ d1.fin.transport=650;d1.fin.carteGrise=250;d1.fin.ct=90;
+ const d2=add(b,{brand:'Renault',model:'Zoe',year:'2021',km:'24000',country:'Belgique',prix:12900,hono:800},'mandat',1500,2);d2.fin.carteGrise=0;
+ const d3=add(c,{brand:'Volkswagen',model:'Golf 8 GTI',year:'2020',km:'51000',country:'Suisse',prix:27500,hono:1300},'devis',0,4);d3.fin.taxes=2800;d3.fin.transport=900;
+ const d4=add(a,{brand:'Mazda',model:'MX-5',year:'2019',km:'42000',country:'Italie',prix:17900,hono:900},'livraison',2000,1);d4.fin.carteGrise=230;d4.fin.transport=400;
+ d4.payments.push({id:uid(),date:addDays(today(),-20),label:'Paiement du véhicule',amount:17900,type:'out'});
+ [[d1,'Confirmer la date de livraison du plateau',1],[d1,'Obtenir le COC auprès du constructeur',-2],[d2,'Rechercher 3 annonces à présenter',3],[d3,'Relancer pour la signature du mandat',-1],[d4,'Encaisser le solde avant remise des clés',0]].forEach(([d,l,n])=>S.tasks.push({id:uid(),label:l,due:addDays(today(),n),done:false,dossierId:d.id}));
+}
+
+/* ============ Événements ============ */
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-action]');if(!el)return;
+ if(el.tagName==='SELECT'||el.type==='checkbox'&&e.type==='click'&&false)return;
+ if(el.dataset.action==='ovclose'){if(e.target===el)closeModal();return}
+ if(['docStatus'].includes(el.dataset.action))return;
+ if(el.dataset.action==='toggleTask'||el.dataset.action==='toggleLost')return;
+ if(e.target.closest('a')&&el.dataset.action==='open'||e.target.closest('button[data-action]')&&el!==e.target.closest('button[data-action]'))return;
+ A[el.dataset.action]?.(el,e);
+});
+document.addEventListener('change',e=>{
+ const el=e.target;
+ if(el.dataset.action&&['docStatus','toggleTask','toggleLost'].includes(el.dataset.action)){A[el.dataset.action](el,e);return}
+ if(el.dataset.bind){
+  const root=el.dataset.id?D(el.dataset.id):S;let v=el.value;
+  if(el.hasAttribute('data-num'))v=+v||0;if(el.hasAttribute('data-bool'))v=v==='1';
+  setPath(root,el.dataset.bind,v);
+  if(el.dataset.bind==='country'){const d=root;d.origin=isEU(v)?'UE':'Hors UE'}
+  save();if(el.dataset.bind.startsWith('fin.')||el.dataset.bind==='country')render();return}
+ if(el.id==='file'){const f=el.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);if(!o.clients||!o.dossiers)throw 0;S=o;S.tasks=S.tasks||[];save();toast('Sauvegarde restaurée');render()}catch(_){alert('Fichier invalide.')}})}
+});
+document.addEventListener('input',e=>{
+ const el=e.target;if(el.dataset.bindui){ui[el.dataset.bindui]=el.value;const pos=el.selectionStart;render();const n=document.querySelector(`[data-bindui="${el.dataset.bindui}"]`);if(n&&n.tagName==='INPUT'){n.focus();n.setSelectionRange(pos,pos)}}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.enter==='journal'){A.journal(e.target)}});
+document.addEventListener('submit',e=>{
+ const f=e.target.closest('form[data-form]');if(!f)return;e.preventDefault();
+ const o=Object.fromEntries(new FormData(f));const k=f.dataset.form;
+ if(k==='client'){
+  if(o.id){Object.assign(C(o.id),o)}else{o.id=uid();S.clients.push(o)}
+  save();ui.modal=null;render();toast('Client enregistré')}
+ if(k==='dossier'){
+  if(o.clientId==='__new'){ui.modal=null;clientForm();return}
+  const d=mkDossier(o);S.dossiers.push(d);
+  S.tasks.push({id:uid(),label:'Envoyer le devis et relancer',due:addDays(today(),2),done:false,dossierId:d.id});
+  save();ui.modal=null;go('#/dossier/'+d.id);render();toast('Dossier créé')}
+ if(k==='task'){S.tasks.push({id:uid(),label:o.label,due:o.due,done:false,dossierId:o.dossierId||null});save();ui.modal=null;render()}
+ if(k==='pay'){D(o.did).payments.push({id:uid(),label:o.label,amount:+o.amount,date:o.date,type:o.type});save();ui.modal=null;render()}
+});
+/* glisser-déposer du pipeline */
+let dragId=null;
+document.addEventListener('dragstart',e=>{const c=e.target.closest('[data-drag]');if(c){dragId=c.dataset.drag;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragId)}});
+document.addEventListener('dragover',e=>{const c=e.target.closest('[data-drop]');if(c&&dragId){e.preventDefault();document.querySelectorAll('.col.over').forEach(x=>x.classList.remove('over'));c.classList.add('over')}});
+document.addEventListener('drop',e=>{const c=e.target.closest('[data-drop]');if(c&&dragId){e.preventDefault();setStage(D(dragId),c.dataset.drop);dragId=null;render()}});
+document.addEventListener('dragend',()=>{dragId=null;document.querySelectorAll('.col.over').forEach(x=>x.classList.remove('over'))});
+if(!location.hash)location.hash='#/dashboard';
+render();
+</script>
+</body>
+</html>
