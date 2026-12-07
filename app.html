@@ -1771,7 +1771,7 @@ function welcomeSheet(email,name,news,done){
 }
 /* ---------- serveur en ligne (Supabase) : vide = l'app reste 100 % locale ---------- */
 const SERVER_URL='',SERVER_KEY='';   // à remplir avec l'adresse et la clé publique du serveur (voir serveur/INSTALLATION-SERVEUR.md)
-const SITE_URL='https://cambalira.github.io/budg-co/';
+const SITE_URL='https://cambalira.github.io/Budg-Co/';
 const ONLINE=!!(SERVER_URL&&SERVER_KEY),TOK_KEY='budgco.tok';
 let TOK=(()=>{try{return JSON.parse(localStorage.getItem(TOK_KEY))}catch(e){return null}})();
 const setTok=t=>{TOK=t;try{t?localStorage.setItem(TOK_KEY,JSON.stringify(t)):localStorage.removeItem(TOK_KEY)}catch(_){}if(PREF){try{t?PREF.set({key:TOK_KEY,value:JSON.stringify(t)}):PREF.remove({key:TOK_KEY})}catch(_){}}};

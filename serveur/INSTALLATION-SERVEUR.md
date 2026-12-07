@@ -16,7 +16,7 @@ Durée : environ 15 minutes. Vous n'avez rien à programmer.
 
 ## Étape 3 : régler les e-mails
 1. Menu de gauche : **Authentication** → **URL Configuration**.
-2. **Site URL** : `https://cambalira.github.io/budg-co/`
+2. **Site URL** : `https://cambalira.github.io/Budg-Co/`
 3. **Redirect URLs** : ajoutez la même adresse, puis **Save**.
 4. **Authentication** → **Providers** → **Email** :
    - Pour tester, désactivez **Confirm email** (les comptes sont créés sans validation).
