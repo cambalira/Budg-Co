@@ -13,7 +13,7 @@ from reportlab.lib.styles import ParagraphStyle
 F='/usr/share/fonts/truetype/liberation/'
 pdfmetrics.registerFont(TTFont('S',F+'LiberationSans-Regular.ttf'));pdfmetrics.registerFont(TTFont('SB',F+'LiberationSans-Bold.ttf'))
 ORANGE=colors.HexColor('#ff8a00');INK=colors.HexColor('#16161a');GREY=colors.HexColor('#5c5c66');SOFT=colors.HexColor('#fff4e3')
-VERSION='MAJ 13 · décembre 2026'
+VERSION='MAJ 14 · décembre 2026'
 
 FEATURES=[
 ('1. Démarrer avec Budg&Co',[
@@ -114,6 +114,7 @@ FEATURES=[
 ]),
 ]
 
+NEW14=['Logos de Bouygues Telecom et Sosh ; Sosh à 24,99 €']
 NEW13=['Logos et prix mis à jour pour Free (19,99 €), Orange (29,99 €), SFR (27,99 €) et Bouygues Telecom (24,99 €)']
 NEW12=['Vrais logos pour 27 abonnements (Disney+, Canal+, Max, Paramount+, Crunchyroll, DAZN, Ligue 1, HBO Max, Twitch, Apple Music, Deezer, YouTube Music, Amazon Music, Audible, Xbox, PlayStation, Switch Online, ChatGPT, iCloud, Google One, Microsoft 365, Adobe, Dropbox, Canva, NordVPN…)','Prix des abonnements mis à jour (Netflix 14,99 €, Disney+ 10,99 €, Canal+ 24,99 €, Spotify 12,14 €…)','Ajout de HBO Max ; suppression d’Arte']
 NEW11=['Mot de passe à saisir deux fois à l’inscription (et pour en choisir un nouveau) pour éviter les fautes de frappe','Initiales parfaitement centrées dans le cercle (en haut et dans le profil)','Cercles du Budget plus jolis : couleurs transparentes, effet verre','Explications des cercles encore plus simples : « C’est ce que vous avez prévu pour… », déjà dépensé, il vous reste','Exemple d’objectif : « Voyage en Chine »','Thème clair adouci (beige doux) pour fatiguer moins les yeux ; « Blanc » devient « Clair »']
@@ -169,8 +170,8 @@ def build(out):
     n=sum(len(x[1]) for x in FEATURES)
     box=Table([[Paragraph('<b>%d fonctionnalités</b> réparties en %d thèmes. Budg&amp;Co est un budget mensuel simple : vous notez votre salaire, répartissez-le en catégories, photographiez vos tickets, et l’application vous prévient avant de dépasser.'%(n,len(FEATURES)),sD)]],colWidths=[W-36*mm])
     box.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,-1),SOFT),('BOX',(0,0),(-1,-1),.6,ORANGE),('LEFTPADDING',(0,0),(-1,-1),12),('RIGHTPADDING',(0,0),(-1,-1),12),('TOPPADDING',(0,0),(-1,-1),10),('BOTTOMPADDING',(0,0),(-1,-1),10)]))
-    st+=[box,Paragraph('Nouveautés de la MAJ 13',sH)]
-    for x in NEW13: st.append(Paragraph('•&nbsp;&nbsp;'+x.replace('&','&amp;'),sD))
+    st+=[box,Paragraph('Nouveautés de la MAJ 14',sH)]
+    for x in NEW14: st.append(Paragraph('•&nbsp;&nbsp;'+x.replace('&','&amp;'),sD))
     for title,items in FEATURES:
         rows=[[Paragraph(a,sN),Paragraph(b.replace('&','&amp;').replace('&amp;amp;','&amp;'),sD)] for a,b in items]
         t=Table(rows,colWidths=[46*mm,W-36*mm-46*mm])
