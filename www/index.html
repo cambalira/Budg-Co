@@ -582,7 +582,7 @@ async function accessGate(){
   });
 }
 await accessGate();
-if(PREF){try{const r=await PREF.get({key:KEY});if(r&&r.value)localStorage.setItem(KEY,r.value)}catch(e){}try{const r2=await PREF.get({key:'budgco.accounts'});if(r2&&r2.value)localStorage.setItem('budgco.accounts',r2.value)}catch(e){}try{const r3=await PREF.get({key:'budgco.session'});if(r3&&r3.value)localStorage.setItem('budgco.session',r3.value)}catch(e){}}
+if(PREF){try{const r=await PREF.get({key:KEY});if(r&&r.value)localStorage.setItem(KEY,r.value)}catch(e){}try{const r2=await PREF.get({key:'budgco.accounts'});if(r2&&r2.value)localStorage.setItem('budgco.accounts',r2.value)}catch(e){}try{const r4=await PREF.get({key:'budgco.bdd'});if(r4&&r4.value)localStorage.setItem('budgco.bdd',r4.value)}catch(e){}try{const r3=await PREF.get({key:'budgco.session'});if(r3&&r3.value)localStorage.setItem('budgco.session',r3.value)}catch(e){}}
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.months){S=makeDemo()}
 function save(){const j=JSON.stringify(S);try{localStorage.setItem(KEY,j)}catch(e){}if(PREF){try{PREF.set({key:KEY,value:j})}catch(e){}}}
@@ -690,7 +690,7 @@ function viewBudget(c){
    <div class="glass seg" role="group" aria-label="Affichage"><button data-act="mode" data-id="prevu" aria-pressed="${mode==='prevu'}">${ico('pie')} Mon budget prévisionnel</button><button data-act="mode" data-id="reel" aria-pressed="${mode==='reel'}">${ico('swap')} Déjà dépensé</button></div>
    ${body}
    ${S.commit&&S.commit[shift(cur,-1)]?`<div class="glass mtotal"><small style="color:var(--muted)">Mon engagement pour ce mois-ci</small><p style="margin:4px 0 0">${esc(S.commit[shift(cur,-1)].text)}</p></div>`:''}<button class="glass monthsrow" data-act="months"><span class="bub" style="--c:#5b72c9;--c2:#a9b9ff;--s:42px">${ico('cal')}</span><span class="t"><b>Toutes mes dépenses par mois</b><small class="num">Dépenses ${perTxt()} : ${eur(c.spent)}</small></span><span class="a" style="color:var(--muted)">›</span></button>
-   <button class="glass monthsrow" data-act="trend"><span class="bub" style="--c:#2f9b62;--c2:#7be3a8;--s:42px">${ico('pie')}</span><span class="t"><b>Mon évolution sur 6 mois${isPaid()?'':' 🔒'}</b><small>À ouvrir quand vous voulez voir si vous progressez</small></span><span class="a" style="color:var(--muted)">›</span></button>
+   <button class="glass monthsrow" data-act="trend"><span class="bub" style="--c:#2f9b62;--c2:#7be3a8;--s:42px">${ico('pie')}</span><span class="t"><b>Mon évolution sur 6 mois${isPaid()?'':' 🔒'}</b><small>À ouvrir pour voir votre progression</small></span><span class="a" style="color:var(--muted)">›</span></button>
    ${paceCard(c)}
    ${S.bot?'<button class="linkb askw" data-act="bot-open">Une question ? Demandez à William</button>':''}
    <h2>Mes catégories</h2><p class="hint">Touchez pour changer le montant. Maintenez appuyé pour supprimer.</p><div class="glass rows">${rows}<button class="row add" data-act="cat-add">+ Ajouter une catégorie</button></div>
@@ -1319,7 +1319,7 @@ function trendSheet(){
 function trendCard(){
   const list=[];for(let i=5;i>=0;i--){const ym=shift(cur,-i),m=S.months[ym];list.push({ym,spent:m?sum(m.exp.map(e=>e.amount)):0,plan:m?sum(CATS.map(k=>m.plan[k.id]?.amount||0)):0})}
   const mx=Math.max(1,...list.map(x=>Math.max(x.spent,x.plan))),used=list.filter(x=>x.spent>0),best=used.length>1?[...used].filter(x=>x.plan>0).sort((a,b)=>(a.spent/a.plan)-(b.spent/b.plan))[0]:null;
-  return lockWrap(`<div class="glass trend"><small>Mon évolution sur 6 mois</small><div class="bars">${list.map(x=>`<div class="bcol"><div class="bb"><i class="bp" style="height:${x.plan/mx*100}%"></i><i class="bs${x.spent>x.plan&&x.plan>0?' ov':''}" style="height:${x.spent/mx*100}%"></i></div><span>${MOIS[+x.ym.slice(5)-1].slice(0,3)}</span></div>`).join('')}</div><p class="note" style="margin:6px 0 0">${best?`Votre mois le plus économe : ${MOIS[+best.ym.slice(5)-1]}.`:'Barre claire : budget prévu. Barre colorée : dépensé.'}</p></div>`,'Évolution sur 6 mois');
+  return lockWrap(`<div class="glass trend"><small>Mon évolution sur 6 mois</small><div class="bars">${list.map(x=>`<div class="bcol"><div class="bb"><i class="bp" style="height:${x.plan/mx*100}%"></i><i class="bs${x.spent>x.plan&&x.plan>0?' ov':''}" style="height:${x.spent/mx*100}%"></i></div><span>${ABR[+x.ym.slice(5)-1]}</span></div>`).join('')}</div><p class="note" style="margin:6px 0 0">${best?`Votre mois le plus économe : ${MOIS[+best.ym.slice(5)-1]}.`:'Barre claire : budget prévu. Barre colorée : dépensé.'}</p></div>`,'Évolution sur 6 mois');
 }
 const tot_=m=>m.exp.reduce((t,e)=>t+e.amount,0);
 const viewC=()=>RANGE?calcRange(RANGE):calc(cur);
@@ -1599,10 +1599,19 @@ function overBanner(c){
 /* ---------- compte et connexion (démonstration locale) ---------- */
 const FRESH_START=true;   // true : à chaque connexion, l'app repart de zéro, comme pour un nouvel utilisateur
 const ACC_KEY='budgco.accounts';
+/* « Base de données inscription Budg&Co » : chaque inscription, chaque connexion et les données de chaque compte (enregistrées sur l'appareil) */
+const DB_KEY='budgco.bdd',DB_NAME='Base de données inscription Budg&Co';
+function dbRead(){try{const d=JSON.parse(localStorage.getItem(DB_KEY));if(d&&d.inscriptions)return d}catch(e){}
+  let ins={};try{ins=JSON.parse(localStorage.getItem(ACC_KEY))||{}}catch(e){}
+  return{nom:DB_NAME,version:1,inscriptions:ins,connexions:[],donnees:{}}}
+function dbWrite(d){const j=JSON.stringify(d);try{localStorage.setItem(DB_KEY,j)}catch(e){}if(PREF){try{PREF.set({key:DB_KEY,value:j})}catch(e){}}}
+const dbLog=(email,type)=>{const d=dbRead();d.connexions.push({email,type,at:new Date().toISOString()});if(d.connexions.length>200)d.connexions=d.connexions.slice(-200);dbWrite(d)};
+const dbKeep=email=>{if(!email||!S||!S.months)return;const d=dbRead();d.donnees[email]=JSON.parse(JSON.stringify(S));dbWrite(d)};
+const dbData=email=>dbRead().donnees[email]||null;
 let SESSION=(()=>{try{return localStorage.getItem('budgco.session')}catch(e){return null}})();
 const setSession=e=>{try{e?localStorage.setItem('budgco.session',e):localStorage.removeItem('budgco.session')}catch(_){}if(PREF){try{e?PREF.set({key:'budgco.session',value:e}):PREF.remove({key:'budgco.session'})}catch(_){}}};
-const accs=()=>{try{return JSON.parse(localStorage.getItem(ACC_KEY))||{}}catch(e){return {}}};
-const saveAccs=a=>{const j=JSON.stringify(a);try{localStorage.setItem(ACC_KEY,j)}catch(e){}if(PREF){try{PREF.set({key:ACC_KEY,value:j})}catch(e){}}};
+const accs=()=>dbRead().inscriptions;
+const saveAccs=a=>{const d=dbRead();d.inscriptions=a;dbWrite(d)};
 const validEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 async function pwHash(salt,pw){try{return await sha(salt+':'+pw)}catch(e){let h=5381;const s=salt+pw;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return 'f'+h}}
 const isSafari=/safari/i.test(navigator.userAgent)&&!/crios|fxios|edgios|chrome|android/i.test(navigator.userAgent);
@@ -1646,7 +1655,7 @@ function authLogin(email0){
     const acc=accs()[v];
     if(!acc){er.textContent='Aucun compte avec cette adresse sur cet appareil. Touchez « S’inscrire à Budg&Co » pour en créer un.';return}
     if((await pwHash(acc.salt,w.value))!==acc.hash){er.textContent='Mot de passe incorrect.';return}
-    startSession(v)};
+    startSession(v,'connexion')};
   el.querySelector('#go').onclick=go;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();w.focus()}};w.onkeydown=e=>{if(e.key==='Enter')go()};
   setTimeout(()=>{try{(email0?w:i).focus()}catch(_){}},300);
 }
@@ -1692,7 +1701,7 @@ function authProfile(email,pw,news){
     if(!chk.age){er.textContent='Acceptez les conditions pour continuer.';return}
     const salt=uid()+uid(),hash=await pwHash(salt,pw),A=accs(),now=new Date().toISOString();
     A[email]={salt,hash,name,last,newsletter:!!news,consentAt:now,createdAt:now};saveAccs(A);pingSignup();try{localStorage.setItem('budgco.trialNote','1')}catch(e){}
-    welcomeSheet(email,name,!!news,()=>startSession(email));
+    welcomeSheet(email,name,!!news,()=>startSession(email,'inscription'));
   };
   el.querySelector('#ok').onclick=ok;el.querySelectorAll('input').forEach(x=>x.onkeydown=e=>{if(e.key==='Enter')ok()});
   setTimeout(()=>{try{el.querySelector('#pn2').focus()}catch(_){}},300);
@@ -1758,17 +1767,18 @@ function welcomeSheet(email,name,news,done){
   openSheet('Compte créé',`<p class="note" style="margin-top:0"><span class="demotag">Mode démonstration</span><br>Voici l’e-mail de bienvenue qui sera envoyé à <b style="color:var(--fg)">${esc(email)}</b>. Il n’est pas encore réellement envoyé.</p>
    <div class="mailprev">${welcomeBody(name,email,news)}</div><button class="btn" id="wk">Continuer</button>`,l=>{l.querySelector('#wk').onclick=()=>{closeSheet();done()}});
 }
-function startSession(email){
-  const a=accs()[email];SESSION=email;setSession(email);
-  const keep={theme:(S&&S.theme)||'auto'};
-  if(FRESH_START||!S||!S.account||S.account.email!==email){
+function startSession(email,kind){
+  const a=accs()[email];SESSION=email;setSession(email);dbLog(email,kind||'connexion');
+  const keep={theme:(S&&S.theme)||'auto'},saved=dbData(email);
+  if(saved&&saved.months){S=saved;cur=ymOf(new Date());tab='budget';mode='prevu';filter='all';RANGE=null;save()}   /* le compte retrouve ses données */
+  else if(kind==='inscription'||!S||!S.account||S.account.email!==email){
     S={months:{},goals:[],demo:false,onboarded:false,theme:keep.theme,consent:{v:1,at:a.consentAt},profile:{name:a.name,last:a.last||'',at:a.createdAt},account:{email,newsletter:!!a.newsletter}};
-    cur=ymOf(new Date());tab='budget';mode='prevu';filter='all';save();
+    cur=ymOf(new Date());tab='budget';mode='prevu';filter='all';RANGE=null;save();
   }
   syncCats();const el=$('#consent');el.hidden=true;el.innerHTML='';el.onclick=null;document.body.style.overflow='';
   applyTheme();render();scrollTo(0,0);nextStart();
 }
-function logout(){SESSION=null;setSession(null);closeSheet();$('#layer').innerHTML='';showAuth();}
+function logout(){dbKeep(SESSION);SESSION=null;setSession(null);closeSheet();$('#layer').innerHTML='';showAuth();}
 
 /* ---------- installation sur l'écran d'accueil (version web) ---------- */
 let dip=null;
@@ -2121,13 +2131,15 @@ measureSab();document.documentElement.classList.add('boot','calm');setTimeout(()
  const show=()=>{if(shown)return;shown=true;let last=-1,n=0;const t0=Date.now();const tick=()=>{const h=innerHeight;n=h===last?n+1:0;last=h;if(n>=3||Date.now()-t0>900)reveal();else setTimeout(tick,60)};tick()};
  setTimeout(hideSplash,3200);try{Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1100))]).then(show,show)}catch(e){}setTimeout(show,1500)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)measureSab()});
+/* champs de montant : le curseur clignote toujours après le dernier chiffre (ex. 790|) */
+{const toEnd=e=>{const t=e.target;if(!(t&&t.matches&&t.matches('.amtbox input')))return;setTimeout(()=>{try{const n=t.value.length;t.setSelectionRange(n,n)}catch(_){}},0)};document.addEventListener('focusin',toEnd);document.addEventListener('click',toEnd)}
 {let st=null;addEventListener('scroll',()=>{const b=document.querySelector('.botfab');if(!b)return;b.classList.add('away');clearTimeout(st);st=setTimeout(()=>b.classList.remove('away'),1800)},{passive:true})}
 setLogos();applyTheme();render();aiInit();botInit();
 if(APP){try{APP.addListener('backButton',()=>{if(!goBack()){try{APP.minimizeApp()}catch(e){try{APP.exitApp()}catch(_){}}}})}catch(e){}}
 if(APP){try{APP.addListener('appStateChange',({isActive})=>{if(authing)return;if(!isActive)cover();else{if(locked)unlock();bankSync()}})}catch(e){}}
 if(S.remind&&S.remind.on)scheduleReminder();
 if(S.lock&&BIO){cover();unlock()}
-if(SESSION&&accs()[SESSION]&&S.account&&S.account.email===SESSION)nextStart();else{SESSION=null;setSession(null);showAuth()}
+if(SESSION&&accs()[SESSION]&&S.account&&S.account.email===SESSION){tab='budget';mode='prevu';RANGE=null;cur=ymOf(new Date());render();nextStart()}else{SESSION=null;setSession(null);showAuth()}
 bankSync();
 try{if(!NATIVE&&'serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(_){}
 })();
