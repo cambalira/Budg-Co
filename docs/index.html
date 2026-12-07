@@ -585,7 +585,7 @@ await accessGate();
 if(PREF){try{const r=await PREF.get({key:KEY});if(r&&r.value)localStorage.setItem(KEY,r.value)}catch(e){}try{const r2=await PREF.get({key:'budgco.accounts'});if(r2&&r2.value)localStorage.setItem('budgco.accounts',r2.value)}catch(e){}try{const r4=await PREF.get({key:'budgco.bdd'});if(r4&&r4.value)localStorage.setItem('budgco.bdd',r4.value)}catch(e){}try{const r3=await PREF.get({key:'budgco.session'});if(r3&&r3.value)localStorage.setItem('budgco.session',r3.value)}catch(e){}}
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.months){S=makeDemo()}
-function save(){const j=JSON.stringify(S);try{localStorage.setItem(KEY,j)}catch(e){}if(PREF){try{PREF.set({key:KEY,value:j})}catch(e){}}}
+function save(){const j=JSON.stringify(S);try{localStorage.setItem(KEY,j)}catch(e){}if(PREF){try{PREF.set({key:KEY,value:j})}catch(e){}}try{sbQueue()}catch(e){}}
 function applyTheme(){const r=document.documentElement;if(S.theme&&S.theme!=='auto')r.setAttribute('data-theme',S.theme);else r.removeAttribute('data-theme')}
 
 function makeDemo(){
@@ -1652,6 +1652,7 @@ function authLogin(email0){
   el.querySelector('#forgot').onclick=()=>showForgot(i.value.trim().toLowerCase());
   const go=async()=>{er.textContent='';const v=i.value.trim().toLowerCase();if(!validEmail(v)){er.textContent='Saisissez une adresse mail valide.';return}
     if(!w.value){er.textContent='Saisissez votre mot de passe.';return}
+    if(ONLINE){er.textContent='Connexion…';const r=await sbLogin(v,w.value);if(!r.ok){er.textContent=r.msg;return}er.textContent='';startSession(v,'connexion');return}
     const acc=accs()[v];
     if(!acc){er.textContent='Aucun compte avec cette adresse sur cet appareil. Touchez « S’inscrire à Budg&Co » pour en créer un.';return}
     if((await pwHash(acc.salt,w.value))!==acc.hash){er.textContent='Mot de passe incorrect.';return}
@@ -1675,7 +1676,7 @@ function authSignup(email0,st){
   el.querySelector('[data-k=news]').onclick=e=>{chk.news=!chk.news;e.currentTarget.setAttribute('aria-checked',chk.news)};
   const go=()=>{er.textContent='';const v=i.value.trim().toLowerCase();
     if(!validEmail(v)){er.textContent='Saisissez une adresse mail valide.';return}
-    if(accs()[v]){er.textContent='Un compte existe déjà avec cette adresse. Touchez « S’identifier ».';return}
+    if(!ONLINE&&accs()[v]){er.textContent='Un compte existe déjà avec cette adresse. Touchez « S’identifier ».';return}
     if(!pwOk(pw.value)){er.textContent='Votre mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial.';return}
     if(pw2.value!==pw.value){er.textContent='Les deux mots de passe ne sont pas identiques.';return}
     authProfile(v,pw.value,chk.news)};
@@ -1699,6 +1700,12 @@ function authProfile(email,pw,news){
     const name=el.querySelector('#pn2').value.trim();if(!name){er.textContent='Indiquez votre prénom.';return}
     const last=el.querySelector('#ln2').value.trim();if(!last){er.textContent='Indiquez votre nom.';return}
     if(!chk.age){er.textContent='Acceptez les conditions pour continuer.';return}
+    if(ONLINE){er.textContent='Création du compte…';const r=await sbAuth('/auth/v1/signup',{email,password:pw,data:{prenom:name,nom:last,newsletter:!!news}});if(!r.ok){er.textContent=r.msg;return}
+      er.textContent='';const now0=new Date().toISOString();
+      if(!r.j.access_token){openSheet('Confirmez votre e-mail',`<p class="lead" style="text-align:center;font-size:15px">Un message vient d’être envoyé à <b style="color:var(--fg)">${esc(email)}</b>. Touchez le lien qu’il contient, puis identifiez-vous.</p><div class="stack"><button class="btn" id="cs">S’identifier</button></div>`,l=>{l.querySelector('#cs').onclick=()=>{closeSheet();showAuth(email,'in')}});return}
+      setTok({access_token:r.j.access_token,refresh_token:r.j.refresh_token,uid:r.j.user&&r.j.user.id});
+      {const A0=accs();A0[email]={name,last,newsletter:!!news,consentAt:now0,createdAt:now0};saveAccs(A0);const d=dbRead();delete d.donnees[email];dbWrite(d)}
+      pingSignup();try{localStorage.setItem('budgco.trialNote','1')}catch(e){}welcomeSheet(email,name,!!news,()=>startSession(email,'inscription'));return}
     const salt=uid()+uid(),hash=await pwHash(salt,pw),A=accs(),now=new Date().toISOString();
     A[email]={salt,hash,name,last,newsletter:!!news,consentAt:now,createdAt:now};saveAccs(A);pingSignup();try{localStorage.setItem('budgco.trialNote','1')}catch(e){}
     welcomeSheet(email,name,!!news,()=>startSession(email,'inscription'));
@@ -1718,6 +1725,8 @@ function showForgot(email){
   el.querySelector('#lost').onclick=()=>showFindAccount(el.querySelector('#fe').value.trim().toLowerCase());
   el.querySelector('#fc').onclick=()=>{
     const v=el.querySelector('#fe').value.trim().toLowerCase();if(!validEmail(v)){el.querySelector('#er').textContent='Saisissez une adresse mail valide.';return}
+    if(ONLINE){const er0=el.querySelector('#er');er0.textContent='Envoi…';sbAuth('/auth/v1/recover?redirect_to='+encodeURIComponent(SITE_URL),{email:v}).then(r=>{if(!r.ok){er0.textContent=r.msg;return}er0.textContent='';
+      openSheet('Vérifiez votre boîte mail',`<p class="lead" style="text-align:center;font-size:15px">Si un compte existe avec l’adresse <b style="color:var(--fg)">${esc(v)}</b>, les instructions de réinitialisation vous ont été envoyées.</p><div class="stack"><button class="btn soft" id="bk">Retour à la connexion</button></div>`,l=>{l.querySelector('#bk').onclick=()=>{closeSheet();showAuth(v,'in')}})});return}
     const exists=!!accs()[v];
     openSheet('Vérifiez votre boîte mail',`<p class="lead" style="text-align:center;font-size:15px">Si un compte existe avec l’adresse <b style="color:var(--fg)">${esc(v)}</b>, les instructions de réinitialisation vous seront envoyées.</p>
      <p class="note"><span class="demotag">Mode démonstration</span><br>Aucun e-mail n’est réellement envoyé.${exists?' Vous pouvez choisir un nouveau mot de passe ci-dessous.':''}</p>
@@ -1746,6 +1755,9 @@ function showFindAccount(email){
     const fn=el.querySelector('#fn').value.trim(),fl=el.querySelector('#fl').value.trim(),fe=el.querySelector('#fe').value.trim().toLowerCase();
     if(!fn||!fl||!fe){er.textContent='Tous les champs sont obligatoires.';return}
     if(!validEmail(fe)){er.textContent='Saisissez une adresse mail valide.';return}
+    if(ONLINE){er.textContent='Recherche…';sbAuth('/rest/v1/rpc/trouver_compte',{p_prenom:fn,p_nom:fl}).then(r=>{er.textContent='';if(!r.ok){er.textContent=r.msg;return}
+      if(!r.j){er.textContent='Aucun compte trouvé avec ces informations.';return}
+      openSheet('Compte trouvé',`<p class="lead" style="text-align:center;font-size:15px">L’adresse e-mail de ce compte est :</p><p class="roamt num" style="font-size:22px;text-align:center">${esc(String(r.j))}</p><div class="stack"><button class="btn" id="us">Me connecter</button><button class="btn soft" data-act="close">Fermer</button></div>`,l=>{l.querySelector('#us').onclick=()=>{closeSheet();showAuth('','in')}})});return}
     const list=Object.entries(accs()).filter(([e,a])=>norm(a.name||'')===norm(fn)&&norm(a.last||'')===norm(fl));
     const hit=list.find(([e])=>e===fe)||list[0];
     if(!hit){er.textContent='Aucun compte trouvé avec ces informations sur cet appareil.';return}
@@ -1767,8 +1779,40 @@ function welcomeSheet(email,name,news,done){
   openSheet('Compte créé',`<p class="note" style="margin-top:0"><span class="demotag">Mode démonstration</span><br>Voici l’e-mail de bienvenue qui sera envoyé à <b style="color:var(--fg)">${esc(email)}</b>. Il n’est pas encore réellement envoyé.</p>
    <div class="mailprev">${welcomeBody(name,email,news)}</div><button class="btn" id="wk">Continuer</button>`,l=>{l.querySelector('#wk').onclick=()=>{closeSheet();done()}});
 }
+/* ---------- serveur en ligne (Supabase) : vide = l'app reste 100 % locale ---------- */
+const SERVER_URL='',SERVER_KEY='';   // à remplir avec l'adresse et la clé publique du serveur (voir serveur/INSTALLATION-SERVEUR.md)
+const SITE_URL='https://cambalira.github.io/budg-co/';
+const ONLINE=!!(SERVER_URL&&SERVER_KEY),TOK_KEY='budgco.tok';
+let TOK=(()=>{try{return JSON.parse(localStorage.getItem(TOK_KEY))}catch(e){return null}})();
+const setTok=t=>{TOK=t;try{t?localStorage.setItem(TOK_KEY,JSON.stringify(t)):localStorage.removeItem(TOK_KEY)}catch(_){}if(PREF){try{t?PREF.set({key:TOK_KEY,value:JSON.stringify(t)}):PREF.remove({key:TOK_KEY})}catch(_){}}};
+const NETERR='Connexion impossible : vérifiez votre accès à internet.';
+function sbErr(j){const m=String((j&&(j.msg||j.error_description||j.message||j.error))||'');
+  if(/invalid login|invalid credentials/i.test(m))return 'Adresse e-mail ou mot de passe incorrect.';
+  if(/not confirmed/i.test(m))return 'Confirmez d’abord votre adresse e-mail (message reçu dans votre boîte mail).';
+  if(/already registered|already been registered/i.test(m))return 'Un compte existe déjà avec cette adresse. Touchez « S’identifier ».';
+  if(/rate limit|too many|seconds/i.test(m))return 'Trop de tentatives. Réessayez dans quelques minutes.';
+  if(/password/i.test(m)&&/weak|short|least/i.test(m))return 'Ce mot de passe est trop simple.';
+  return 'Une erreur est survenue. Réessayez.'}
+async function sbRefresh(){if(!TOK||!TOK.refresh_token)return false;try{const r=await fetch(SERVER_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SERVER_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:TOK.refresh_token})});if(!r.ok)return false;const j=await r.json();setTok({access_token:j.access_token,refresh_token:j.refresh_token,uid:TOK.uid});return true}catch(e){return false}}
+async function sb(path,o){o=o||{};const mk=()=>({method:o.method||'GET',keepalive:!!o.keepalive,headers:Object.assign({apikey:SERVER_KEY,'Content-Type':'application/json',Authorization:'Bearer '+(TOK?TOK.access_token:SERVER_KEY)},o.headers||{}),body:o.body?JSON.stringify(o.body):undefined});
+  let r=await fetch(SERVER_URL+path,mk());if(r.status===401&&TOK&&await sbRefresh())r=await fetch(SERVER_URL+path,mk());return r}
+async function sbAuth(path,body,token){let r;try{r=await fetch(SERVER_URL+path,{method:'POST',headers:{apikey:SERVER_KEY,'Content-Type':'application/json',Authorization:'Bearer '+(token||SERVER_KEY)},body:JSON.stringify(body)})}catch(e){return{ok:false,msg:NETERR}}
+  const j=await r.json().catch(()=>({}));return r.ok?{ok:true,j}:{ok:false,msg:sbErr(j)}}
+async function sbPull(email){
+  try{const pr=await(await sb('/rest/v1/profils?select=*&limit=1')).json(),p=pr&&pr[0],A=accs(),o=A[email]||{};
+    A[email]=Object.assign({},o,{name:p?p.prenom:(o.name||''),last:p?p.nom:(o.last||''),newsletter:p?!!p.newsletter:!!o.newsletter,consentAt:p?p.consent_at:(o.consentAt||new Date().toISOString()),createdAt:p?p.created_at:(o.createdAt||new Date().toISOString()),plan:(p&&p.plan)||o.plan});saveAccs(A);
+    const br=await(await sb('/rest/v1/budgets?select=data&limit=1')).json();
+    if(br&&br[0]&&br[0].data&&br[0].data.months){const d=dbRead();d.donnees[email]=br[0].data;dbWrite(d)}
+  }catch(e){}}
+async function sbLogin(email,pw){const r=await sbAuth('/auth/v1/token?grant_type=password',{email,password:pw});if(!r.ok)return r;setTok({access_token:r.j.access_token,refresh_token:r.j.refresh_token,uid:r.j.user&&r.j.user.id});await sbPull(email);return{ok:true}}
+let sbT=null;
+function sbQueue(){if(!ONLINE||!TOK||!SESSION||!S||S.demo||!S.account||S.account.email!==SESSION)return;clearTimeout(sbT);sbT=setTimeout(()=>sbFlush(),2500)}
+async function sbFlush(keep){clearTimeout(sbT);if(!ONLINE||!TOK||!SESSION||!S||!S.account||S.account.email!==SESSION)return;
+  try{await sb('/rest/v1/budgets?on_conflict=user_id',{method:'POST',keepalive:!!keep,headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:{user_id:TOK.uid,data:S,updated_at:new Date().toISOString()}})}catch(e){}}
+const sbLog=type=>{if(!ONLINE||!TOK)return;try{sb('/rest/v1/connexions',{method:'POST',headers:{Prefer:'return=minimal'},body:{type}})}catch(e){}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)sbFlush(true)});
 function startSession(email,kind){
-  const a=accs()[email];SESSION=email;setSession(email);dbLog(email,kind||'connexion');
+  const a=accs()[email];SESSION=email;setSession(email);dbLog(email,kind||'connexion');sbLog(kind||'connexion');
   const keep={theme:(S&&S.theme)||'auto'},saved=dbData(email);
   if(saved&&saved.months){S=saved;cur=ymOf(new Date());tab='budget';mode='prevu';filter='all';RANGE=null;save()}   /* le compte retrouve ses données */
   else if(kind==='inscription'||!S||!S.account||S.account.email!==email){
@@ -1778,7 +1822,7 @@ function startSession(email,kind){
   syncCats();const el=$('#consent');el.hidden=true;el.innerHTML='';el.onclick=null;document.body.style.overflow='';
   applyTheme();render();scrollTo(0,0);nextStart();
 }
-function logout(){dbKeep(SESSION);SESSION=null;setSession(null);closeSheet();$('#layer').innerHTML='';showAuth();}
+function logout(){dbKeep(SESSION);sbFlush(true);setTok(null);SESSION=null;setSession(null);closeSheet();$('#layer').innerHTML='';showAuth();}
 
 /* ---------- installation sur l'écran d'accueil (version web) ---------- */
 let dip=null;
@@ -2139,7 +2183,19 @@ if(APP){try{APP.addListener('backButton',()=>{if(!goBack()){try{APP.minimizeApp(
 if(APP){try{APP.addListener('appStateChange',({isActive})=>{if(authing)return;if(!isActive)cover();else{if(locked)unlock();bankSync()}})}catch(e){}}
 if(S.remind&&S.remind.on)scheduleReminder();
 if(S.lock&&BIO){cover();unlock()}
-if(SESSION&&accs()[SESSION]&&S.account&&S.account.email===SESSION){tab='budget';mode='prevu';RANGE=null;cur=ymOf(new Date());render();nextStart()}else{SESSION=null;setSession(null);showAuth()}
+const RECOV=(()=>{const h=location.hash||'';if(!/type=recovery/.test(h))return null;const t=new URLSearchParams(h.replace(/^#/,'')).get('access_token');try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}return t})();
+function authReset(token){
+  const el=authShell(`<h1 style="font-size:25px">Choisissez un nouveau mot de passe</h1>
+   <label class="field"><span>Nouveau mot de passe</span><div class="pw"><input id="n1" type="password" autocomplete="new-password" placeholder="Nouveau mot de passe">${eyeBtn()}</div></label>
+   <label class="field"><span>Mot de passe (2e fois)</span><div class="pw"><input id="n2" type="password" autocomplete="new-password" placeholder="Écrivez-le une 2e fois"></div></label>${pwList()}
+   <div class="err" id="er" role="alert"></div><button class="btn" id="nk">Enregistrer</button>`);
+  bindEyes(el);pwLive(el,el.querySelector('#n1'));const er=el.querySelector('#er');
+  el.querySelector('#nk').onclick=async()=>{const a=el.querySelector('#n1').value;if(a!==el.querySelector('#n2').value){er.textContent='Les deux mots de passe ne sont pas identiques.';return}if(!pwOk(a)){er.textContent='Mot de passe trop simple : respectez les 5 conditions.';return}
+    try{const r=await fetch(SERVER_URL+'/auth/v1/user',{method:'PUT',headers:{apikey:SERVER_KEY,'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({password:a})});if(!r.ok){er.textContent=sbErr(await r.json().catch(()=>({})));return}}catch(e){er.textContent=NETERR;return}
+    toast('Mot de passe modifié');showAuth('','in')};
+}
+if(ONLINE&&RECOV){authReset(RECOV)}
+else if(SESSION&&(!ONLINE||TOK)&&accs()[SESSION]&&S.account&&S.account.email===SESSION){tab='budget';mode='prevu';RANGE=null;cur=ymOf(new Date());render();nextStart()}else{SESSION=null;setSession(null);showAuth()}
 bankSync();
 try{if(!NATIVE&&'serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(_){}
 })();
