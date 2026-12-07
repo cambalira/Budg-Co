@@ -301,6 +301,14 @@ input[readonly]{opacity:.75}
 .auth .err{color:var(--red);min-height:22px;font-size:14px;margin:0 4px 6px}
 .pw{position:relative}.pw input{padding-right:52px}
 .pw button{position:absolute;right:6px;top:50%;translate:0 -50%;width:42px;height:42px;display:grid;place-items:center;color:var(--muted);font-size:21px}
+.atabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 16px}
+.atab{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border-radius:18px;background:var(--glass);border:1.5px solid var(--line);color:var(--muted);font-size:13px;line-height:1.2;text-align:center}
+.atab svg.i{width:26px;height:26px}.atab b{font-weight:700}
+.atab.on{color:var(--fg);border-color:#ffb300;box-shadow:0 0 18px rgba(255,170,0,.2)}.atab.on svg.i{color:#ffb300}
+.frow{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 7px}.frow span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.frow .linkb{margin:0;font-size:13px}
+.help{margin:26px 4px 0;display:flex;flex-direction:column;gap:2px}.help b{font-size:14px}.help .linkb{margin:2px 0 0;font-size:14px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:14px;margin:6px 0 14px}.opt p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.ah{font-size:18px;margin:12px 0 8px}
 .linkb{background:none;color:var(--fg);text-decoration:underline;font-weight:600;font-size:15px;margin:2px 4px 14px;text-align:left}
 .afoot{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;padding:20px 0 6px;font-size:12px}
 .afoot button{color:var(--muted);text-decoration:underline}
@@ -1604,69 +1612,91 @@ function authShell(inner){
   el.innerHTML=`<div class="onb cons"><div class="onb-in auth"><div class="auth-top"><img class="lhead" data-logo="pill" alt="Budg&amp;Co"><p class="tag">Gérer votre budget en toute simplicité</p></div>${inner}<div class="push"></div>${authFooter()}</div></div>`;
   setLogos();return el;
 }
-function showAuth(email0){
-  const el=authShell(`<h1>Connexion/Inscription</h1><p class="lead">Entrez votre adresse mail et votre mot de passe.</p>
-   <label class="field"><span>Votre adresse mail</span><input id="em" type="email" inputmode="email" autocomplete="email" autocapitalize="none" placeholder="ex : john.doe@gmail.com" value="${esc(email0||'')}"></label>
-   <label class="field"><span>Votre mot de passe</span><div class="pw"><input id="pw1" type="password" autocomplete="current-password"><button type="button" id="eye" aria-label="Afficher le mot de passe">${ico('eye')}</button></div></label>
-   <div class="err" id="er" role="alert"></div><button class="btn" id="go">Continuer</button>
-   <button type="button" class="linkb" id="forgot" style="margin-top:12px">Mot de passe oublié ?</button>${iosCoach()}`);
+const authTabs=m=>`<div class="atabs" role="tablist"><button type="button" class="atab${m==='up'?' on':''}" data-m="up" role="tab" aria-selected="${m==='up'}">${ico('sparkles')}<b>S’inscrire à Budg&amp;Co</b></button><button type="button" class="atab${m==='in'?' on':''}" data-m="in" role="tab" aria-selected="${m==='in'}">${ico('lock')}<b>S’identifier</b></button></div>`;
+const eyeBtn=()=>`<button type="button" class="eyeb" aria-label="Afficher le mot de passe">${ico('eye')}</button>`;
+function bindEyes(el){el.querySelectorAll('.eyeb').forEach(b=>b.onclick=()=>{const show=el.querySelector('.pw input').type==='password';el.querySelectorAll('.pw input').forEach(x=>x.type=show?'text':'password');el.querySelectorAll('.eyeb').forEach(x=>{x.innerHTML=ico(show?'eyeoff':'eye');x.setAttribute('aria-label',show?'Masquer le mot de passe':'Afficher le mot de passe')})})}
+function wireTabs(el,getEmail){el.querySelectorAll('.atab').forEach(b=>b.onclick=()=>{if(b.classList.contains('on'))return;showAuth(getEmail(),b.dataset.m)})}
+function showAuth(email0,mode){
+  const m=mode||(Object.keys(accs()).length?'in':'up');
+  if(m==='up')authSignup(email0);else authLogin(email0);
+}
+function authLogin(email0){
+  const el=authShell(`<h1>Connexion/Inscription</h1>${authTabs('in')}
+   <p class="lead">Saisissez vos informations personnelles pour vous identifier.</p>
+   <div class="field"><div class="frow"><span>E-mail</span><button type="button" class="linkb" id="mod">Modifier</button></div><input id="em" type="email" inputmode="email" autocomplete="email" autocapitalize="none" placeholder="ex : john.doe@gmail.com" value="${esc(email0||'')}" aria-label="E-mail"></div>
+   <label class="field"><span>Mot de passe</span><div class="pw"><input id="pw1" type="password" autocomplete="current-password">${eyeBtn()}</div></label>
+   <div class="err" id="er" role="alert"></div><button class="btn" id="go">Suivant</button>
+   <div class="help"><b>Obtenir de l’aide</b><button type="button" class="linkb" id="forgot">Vous avez oublié l’adresse e-mail ?</button></div>${iosCoach()}`);
   const i=el.querySelector('#em'),w=el.querySelector('#pw1'),er=el.querySelector('#er');
-  el.querySelector('#eye').onclick=()=>{const show=w.type==='password';w.type=show?'text':'password';el.querySelector('#eye').innerHTML=ico(show?'eyeoff':'eye')};
+  bindEyes(el);wireTabs(el,()=>i.value.trim().toLowerCase());
+  el.querySelector('#mod').onclick=()=>{i.focus();try{i.select()}catch(_){}};
   el.querySelector('#forgot').onclick=()=>showForgot(i.value.trim().toLowerCase());
   const go=async()=>{er.textContent='';const v=i.value.trim().toLowerCase();if(!validEmail(v)){er.textContent='Saisissez une adresse mail valide.';return}
     if(!w.value){er.textContent='Saisissez votre mot de passe.';return}
     const acc=accs()[v];
-    if(!acc){authPassword(v,w.value,true);return}
+    if(!acc){er.textContent='Aucun compte avec cette adresse sur cet appareil. Touchez « S’inscrire à Budg&Co » pour en créer un.';return}
     if((await pwHash(acc.salt,w.value))!==acc.hash){er.textContent='Mot de passe incorrect.';return}
     startSession(v)};
-  el.querySelector('#go').onclick=go;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();w.focus()}};w.onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>{try{(email0?w:i).focus()}catch(_){}},300);
+  el.querySelector('#go').onclick=go;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();w.focus()}};w.onkeydown=e=>{if(e.key==='Enter')go()};
+  setTimeout(()=>{try{(email0?w:i).focus()}catch(_){}},300);
 }
-function authPassword(email,pw0,notFound){
-  const acc=accs()[email],isNew=!acc,chk={age:false,news:false};
-  const el=authShell(`<h1>Connexion/Inscription</h1>
-   ${notFound?'<p class="note" style="margin:0 0 10px;text-align:center">Aucun compte avec cette adresse sur cet appareil : créons-le en quelques secondes.</p>':''}<label class="field"><span>Votre email</span><input type="email" value="${esc(email)}" readonly aria-label="Votre email"></label>
-   ${isNew?'<label class="field"><span>Votre prénom</span><input id="pn2" type="text" autocomplete="given-name" maxlength="30" placeholder="Votre prénom"></label><label class="field"><span>Votre nom</span><input id="ln2" type="text" autocomplete="family-name" maxlength="40" placeholder="Votre nom"></label>':''}
-   <label class="field"><span>Votre mot de passe</span><div class="pw"><input id="pw" type="password" autocomplete="${isNew?'new-password':'current-password'}" value="${esc(pw0||'')}" ${isNew?'placeholder="Choisissez un mot de passe solide"':''}><button type="button" id="eye" aria-label="Afficher le mot de passe">${ico('eye')}</button></div></label>
-   ${isNew?'<label class="field"><span>Confirmez votre mot de passe</span><div class="pw"><input id="pw2" type="password" autocomplete="new-password" placeholder="Écrivez-le une 2e fois"></div></label>':''}
-   ${isNew?pwList():''}
-   ${isNew?`<div class="glass rows" style="margin:4px 0 12px"><button type="button" class="row" role="checkbox" aria-checked="false" data-k="age"><span class="chk">${ico('check')}</span><span class="t" style="white-space:normal"><b style="white-space:normal;font-size:14px">J’ai au moins 15 ans et j’accepte les conditions d’utilisation et la politique de confidentialité</b></span></button><button type="button" class="row" role="checkbox" aria-checked="false" data-k="news"><span class="chk">${ico('check')}</span><span class="t" style="white-space:normal"><b style="white-space:normal;font-size:14px">Je souhaite recevoir les nouveautés de Budg&amp;Co par e-mail (facultatif)</b></span></button></div>`:'<button type="button" class="linkb" id="forgot">Mot de passe oublié ?</button>'}
+function authSignup(email0,st){
+  st=st||{};const chk={news:!!st.news};
+  const el=authShell(`<h1>Connexion/Inscription</h1>${authTabs('up')}
+   <p class="lead" style="margin-bottom:4px"><b style="color:var(--fg)">Créez votre compte en toute simplicité.</b></p>
+   <p class="lead">Créez un mot de passe pour activer votre compte Budg&amp;Co.</p>
+   <label class="field"><span>E-mail</span><input id="em" type="email" inputmode="email" autocomplete="email" autocapitalize="none" placeholder="ex : john.doe@gmail.com" value="${esc(email0||'')}"></label>
+   <label class="field"><span>Mot de passe</span><div class="pw"><input id="pw" type="password" autocomplete="new-password" placeholder="Choisissez un mot de passe solide" value="${esc(st.pw||'')}">${eyeBtn()}</div></label>
+   ${pwList()}
+   <label class="field"><span>Mot de passe (2e fois)</span><div class="pw"><input id="pw2" type="password" autocomplete="new-password" placeholder="Écrivez-le une 2e fois pour vérifier" value="${esc(st.pw||'')}"></div></label>
+   <div class="glass rows" style="margin:4px 0 12px"><button type="button" class="row" role="checkbox" aria-checked="${chk.news}" data-k="news"><span class="chk">${ico('check')}</span><span class="t" style="white-space:normal"><b style="white-space:normal;font-size:14px">Oui, envoyez-moi les informations concernant les offres Budg&amp;Co par e-mail.</b></span></button></div>
+   <div class="err" id="er" role="alert"></div><button class="btn" id="go">Suivant</button>`);
+  const i=el.querySelector('#em'),pw=el.querySelector('#pw'),pw2=el.querySelector('#pw2'),er=el.querySelector('#er');
+  bindEyes(el);pwLive(el,pw);wireTabs(el,()=>i.value.trim().toLowerCase());
+  el.querySelector('[data-k=news]').onclick=e=>{chk.news=!chk.news;e.currentTarget.setAttribute('aria-checked',chk.news)};
+  const go=()=>{er.textContent='';const v=i.value.trim().toLowerCase();
+    if(!validEmail(v)){er.textContent='Saisissez une adresse mail valide.';return}
+    if(accs()[v]){er.textContent='Un compte existe déjà avec cette adresse. Touchez « S’identifier ».';return}
+    if(!pwOk(pw.value)){er.textContent='Votre mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial.';return}
+    if(pw2.value!==pw.value){er.textContent='Les deux mots de passe ne sont pas identiques.';return}
+    authProfile(v,pw.value,chk.news)};
+  el.querySelector('#go').onclick=go;[i,pw,pw2].forEach(x=>x.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}});
+  setTimeout(()=>{try{i.focus()}catch(_){}},300);
+}
+function authProfile(email,pw,news){
+  const chk={age:false};
+  const el=authShell(`<h1>Connexion/Inscription</h1><p class="lead"><b style="color:var(--fg)">Dernière étape</b> : dites-nous qui vous êtes.</p>
+   <label class="field"><span>Votre prénom</span><input id="pn2" type="text" autocomplete="given-name" maxlength="30" placeholder="Votre prénom"></label>
+   <label class="field"><span>Votre nom</span><input id="ln2" type="text" autocomplete="family-name" maxlength="40" placeholder="Votre nom"></label>
+   <div class="glass rows" style="margin:4px 0 12px"><button type="button" class="row" role="checkbox" aria-checked="false" data-k="age"><span class="chk">${ico('check')}</span><span class="t" style="white-space:normal"><b style="white-space:normal;font-size:14px">J’ai au moins 15 ans et j’accepte les conditions d’utilisation et la politique de confidentialité</b></span></button></div>
    <div class="err" id="er" role="alert"></div>
-   ${isNew&&FREE_VERSION&&!seenTrialNote()?'<p class="note" style="margin:0 0 12px;text-align:center">Vous utilisez actuellement la version gratuite de Budg&amp;Co. Dans 7 jours, un mail vous sera envoyé pour vous rappeler que votre plan gratuit expire bientôt.</p>':''}
-   <button class="btn" id="ok">${isNew?'Créer mon compte':'Se connecter'}</button>
-   <button type="button" class="linkb" id="back" style="margin-top:12px">← Changer d’adresse</button>`);
-  const pw=el.querySelector('#pw'),er=el.querySelector('#er');pwLive(el,pw);
-  el.querySelector('#eye').onclick=()=>{const show=pw.type==='password';pw.type=show?'text':'password';{const q2=el.querySelector('#pw2');if(q2)q2.type=pw.type}el.querySelector('#eye').innerHTML=ico(show?'eyeoff':'eye');el.querySelector('#eye').setAttribute('aria-label',show?'Masquer le mot de passe':'Afficher le mot de passe')};
-  el.querySelector('#back').onclick=()=>showAuth(email);
-  const fg=el.querySelector('#forgot');if(fg)fg.onclick=()=>showForgot(email);
-  el.onclick=e=>{const r=e.target.closest('[data-k]');if(!r)return;chk[r.dataset.k]=!chk[r.dataset.k];r.setAttribute('aria-checked',chk[r.dataset.k])};
-  const ok=async()=>{
-    er.textContent='';
-    if(isNew){
-      const name=el.querySelector('#pn2').value.trim();
-      if(!name){er.textContent='Indiquez votre prénom.';return}
-      const last=el.querySelector('#ln2').value.trim();if(!last){er.textContent='Indiquez votre nom.';return}
-      if(!pwOk(pw.value)){er.textContent='Votre mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial.';return}
-      if(el.querySelector('#pw2').value!==pw.value){er.textContent='Les deux mots de passe ne sont pas identiques.';return}
-      if(!chk.age){er.textContent='Acceptez les conditions pour continuer.';return}
-      const salt=uid()+uid(),hash=await pwHash(salt,pw.value),A=accs(),now=new Date().toISOString();
-      A[email]={salt,hash,name,last,newsletter:!!chk.news,consentAt:now,createdAt:now};saveAccs(A);pingSignup();try{localStorage.setItem('budgco.trialNote','1')}catch(e){}
-      welcomeSheet(email,name,!!chk.news,()=>startSession(email));
-    }else{
-      if(!pw.value){er.textContent='Saisissez votre mot de passe.';return}
-      if((await pwHash(acc.salt,pw.value))!==acc.hash){er.textContent='Mot de passe incorrect.';return}
-      startSession(email);
-    }
+   ${FREE_VERSION&&!seenTrialNote()?'<p class="note" style="margin:0 0 12px;text-align:center">Vous utilisez actuellement la version gratuite de Budg&amp;Co. Dans 7 jours, un mail vous sera envoyé pour vous rappeler que votre plan gratuit expire bientôt.</p>':''}
+   <button class="btn" id="ok">Créer mon compte</button>
+   <button type="button" class="linkb" id="back" style="margin-top:12px">← Retour</button>`);
+  const er=el.querySelector('#er');
+  el.querySelector('#back').onclick=()=>authSignup(email,{pw,news});
+  el.querySelector('[data-k=age]').onclick=e=>{chk.age=!chk.age;e.currentTarget.setAttribute('aria-checked',chk.age)};
+  const ok=async()=>{er.textContent='';
+    const name=el.querySelector('#pn2').value.trim();if(!name){er.textContent='Indiquez votre prénom.';return}
+    const last=el.querySelector('#ln2').value.trim();if(!last){er.textContent='Indiquez votre nom.';return}
+    if(!chk.age){er.textContent='Acceptez les conditions pour continuer.';return}
+    const salt=uid()+uid(),hash=await pwHash(salt,pw),A=accs(),now=new Date().toISOString();
+    A[email]={salt,hash,name,last,newsletter:!!news,consentAt:now,createdAt:now};saveAccs(A);pingSignup();try{localStorage.setItem('budgco.trialNote','1')}catch(e){}
+    welcomeSheet(email,name,!!news,()=>startSession(email));
   };
-  el.querySelector('#ok').onclick=ok;pw.onkeydown=e=>{if(e.key==='Enter')ok()};{const q2=el.querySelector('#pw2');if(q2)q2.onkeydown=e=>{if(e.key==='Enter')ok()}}setTimeout(()=>{try{(isNew?el.querySelector('#pn2'):pw).focus()}catch(_){}},300);
+  el.querySelector('#ok').onclick=ok;el.querySelectorAll('input').forEach(x=>x.onkeydown=e=>{if(e.key==='Enter')ok()});
+  setTimeout(()=>{try{el.querySelector('#pn2').focus()}catch(_){}},300);
 }
 function showForgot(email){
-  const el=authShell(`<h1>(Ré)activer mon compte</h1><p class="lead">Veuillez renseigner votre adresse mail afin d’accéder à votre compte</p>
-   <div class="mailic"><span class="bub" style="--c:#ff9f0a;--c2:#ffd479;--s:64px">${ico('mail')}</span></div>
-   <label class="field"><input id="fe" type="email" inputmode="email" autocapitalize="none" placeholder="ex : john.doe@gmail.com" value="${esc(email||'')}" aria-label="Votre adresse mail"></label>
-   <p class="note">Les instructions de réinitialisation du mot de passe seront envoyées à votre adresse courriel enregistrée.</p>
-   <div class="err" id="er" role="alert"></div><button class="btn" id="fc">Continuer</button>
-   <button type="button" class="linkb" id="fb" style="margin-top:12px">← Retour</button>`);
-  el.querySelector('#fb').onclick=()=>showAuth(email);
+  const el=authShell(`<h1 style="font-size:25px">Mise à jour du mot de passe ou de l’adresse e-mail</h1>
+   <h2 class="ah">Comment souhaitez-vous réinitialiser votre mot de passe ?</h2>
+   <div class="glass opt"><span class="bub" style="--c:#ff9f0a;--c2:#ffd479;--s:46px">${ico('mail')}</span><div><b>E-mail</b><p>Nous vous enverrons les instructions de réinitialisation de votre mot de passe par e-mail.</p></div></div>
+   <label class="field"><span>E-mail</span><input id="fe" type="email" inputmode="email" autocapitalize="none" placeholder="ex : john.doe@gmail.com" value="${esc(email||'')}" aria-label="Votre adresse mail"></label>
+   <div class="err" id="er" role="alert"></div><button class="btn" id="fc">M’envoyer un e-mail</button>
+   <button type="button" class="linkb" id="lost" style="margin-top:14px">J’ai oublié mon e-mail.</button>
+   <button type="button" class="linkb" id="fb">← Retour</button>`);
+  el.querySelector('#fb').onclick=()=>showAuth(el.querySelector('#fe').value.trim().toLowerCase(),'in');
+  el.querySelector('#lost').onclick=()=>showFindAccount(el.querySelector('#fe').value.trim().toLowerCase());
   el.querySelector('#fc').onclick=()=>{
     const v=el.querySelector('#fe').value.trim().toLowerCase();if(!validEmail(v)){el.querySelector('#er').textContent='Saisissez une adresse mail valide.';return}
     const exists=!!accs()[v];
@@ -1681,6 +1711,28 @@ function showForgot(email){
       };
     });
   };
+}
+const maskMail=e=>{const [u,d]=e.split('@');return u.slice(0,1)+'•'.repeat(Math.max(2,u.length-1))+'@'+d};
+function showFindAccount(email){
+  const el=authShell(`<h1 style="font-size:25px">Vous avez oublié votre adresse mail ?</h1>
+   <p class="lead">Veuillez saisir ces informations nous permettant d’identifier votre compte (tous les champs sont obligatoires).</p>
+   <label class="field"><span>Prénom du compte</span><input id="fn" type="text" autocomplete="given-name" maxlength="30" placeholder="Prénom"></label>
+   <label class="field"><span>Nom du compte</span><input id="fl" type="text" autocomplete="family-name" maxlength="40" placeholder="Nom"></label>
+   <label class="field"><span>E-mail de création du compte</span><input id="fe" type="email" inputmode="email" autocapitalize="none" placeholder="ex : john.doe@gmail.com" value="${esc(email||'')}"></label>
+   <div class="err" id="er" role="alert"></div>
+   <button class="btn" id="fs">Recherche du compte</button><button class="btn soft" id="fx" style="margin-top:10px">Annuler</button>`);
+  const er=el.querySelector('#er');
+  el.querySelector('#fx').onclick=()=>showForgot(el.querySelector('#fe').value.trim().toLowerCase());
+  el.querySelector('#fs').onclick=()=>{er.textContent='';
+    const fn=el.querySelector('#fn').value.trim(),fl=el.querySelector('#fl').value.trim(),fe=el.querySelector('#fe').value.trim().toLowerCase();
+    if(!fn||!fl||!fe){er.textContent='Tous les champs sont obligatoires.';return}
+    if(!validEmail(fe)){er.textContent='Saisissez une adresse mail valide.';return}
+    const list=Object.entries(accs()).filter(([e,a])=>norm(a.name||'')===norm(fn)&&norm(a.last||'')===norm(fl));
+    const hit=list.find(([e])=>e===fe)||list[0];
+    if(!hit){er.textContent='Aucun compte trouvé avec ces informations sur cet appareil.';return}
+    openSheet('Compte trouvé',`<p class="lead" style="text-align:center;font-size:15px">L’adresse e-mail de ce compte est :</p><p class="roamt num" style="font-size:22px;text-align:center">${esc(maskMail(hit[0]))}</p><div class="stack"><button class="btn" id="us">Me connecter avec cette adresse</button><button class="btn soft" data-act="close">Fermer</button></div>`,l=>{l.querySelector('#us').onclick=()=>{closeSheet();showAuth(hit[0],'in')}});
+  };
+  setTimeout(()=>{try{el.querySelector('#fn').focus()}catch(_){}},300);
 }
 function welcomeBody(name,email,news){
   return `<h5>Bonjour ${esc(name)},</h5>
