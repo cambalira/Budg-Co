@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cambalira — Book</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0e0e0d;color:#f1ede4;font-family:'Inter',system-ui,sans-serif}
+img{display:block;max-width:100%}
+.label{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#b9b3a6}
+.hero{display:flex;flex-wrap:wrap;min-height:100vh}
+.hero-text{flex:1 1 420px;min-width:0;padding:40px clamp(24px,5vw,64px);display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.top{display:flex;justify-content:space-between}
+.name{text-align:center}
+h1{margin:0 0 20px;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(40px,7vw,96px);line-height:1;letter-spacing:.02em}
+.hero-img{flex:1 1 420px;min-width:0;min-height:60vh;position:relative}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.scroll{align-self:center;color:#f1ede4;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.scroll:hover{text-decoration:underline}
+.gallery{padding:clamp(56px,9vw,112px) clamp(20px,5vw,64px) 96px}
+.wrap{max-width:1152px;margin:0 auto}
+.head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:48px}
+h2{margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(40px,6vw,64px);line-height:1}
+.grid{columns:3 300px;column-gap:24px}
+figure{margin:0 0 24px;break-inside:avoid}
+figure button{all:unset;display:block;width:100%;cursor:zoom-in}
+figure button:focus-visible{outline:2px solid #f1ede4;outline-offset:4px}
+figure img{width:100%;height:auto}
+figcaption{display:flex;justify-content:space-between;margin-top:10px}
+footer{padding:48px 24px 64px;text-align:center;border-top:1px solid #2a2926}
+footer p{margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:28px}
+dialog{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh}
+dialog::backdrop{background:rgba(0,0,0,.92)}
+dialog .box{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:24px}
+dialog img{max-height:92vh;max-width:92vw;object-fit:contain}
+dialog button{position:fixed;top:16px;right:16px;min-width:44px;min-height:44px;background:#f1ede4;color:#0e0e0d;border:0;font:500 14px Inter,sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-text">
+    <div class="top label"><span>Book</span><span>2026</span></div>
+    <div class="name">
+      <h1>CAMBALIRA</h1>
+      <p class="label" style="margin:0">Mannequin &nbsp;·&nbsp; Portfolio</p>
+    </div>
+    <a class="scroll label" href="#photos">Voir les photos ↓</a>
+  </div>
+  <div class="hero-img"><img src="img/c2.jpg" alt="Portrait de Cambalira en veste zippée verte"></div>
+</header>
+
+<main id="photos" class="gallery">
+  <div class="wrap">
+    <div class="head"><h2>Sélection</h2><span class="label">Six images</span></div>
+    <div class="grid">
+      <figure><button type="button" data-src="img/c3.jpg" data-alt="Hoodie crème, capuche relevée"><img src="img/c3.jpg" alt="Hoodie crème, capuche relevée" loading="lazy"></button><figcaption class="label"><span>01</span><span>Capuche</span></figcaption></figure>
+      <figure><button type="button" data-src="img/c5.jpg" data-alt="Veste brune sur fond taupe"><img src="img/c5.jpg" alt="Veste brune sur fond taupe" loading="lazy"></button><figcaption class="label"><span>02</span><span>Veste brune</span></figcaption></figure>
+      <figure><button type="button" data-src="img/c1.jpg" data-alt="Profil, veste zippée verte"><img src="img/c1.jpg" alt="Profil, veste zippée verte" loading="lazy"></button><figcaption class="label"><span>03</span><span>Profil</span></figcaption></figure>
+      <figure><button type="button" data-src="img/c4.jpg" data-alt="Hoodie crème zippé"><img src="img/c4.jpg" alt="Hoodie crème zippé" loading="lazy"></button><figcaption class="label"><span>04</span><span>Hoodie crème</span></figcaption></figure>
+      <figure><button type="button" data-src="img/c2.jpg" data-alt="Face, veste zippée verte"><img src="img/c2.jpg" alt="Face, veste zippée verte" loading="lazy"></button><figcaption class="label"><span>05</span><span>Face</span></figcaption></figure>
+      <figure><button type="button" data-src="img/c6.jpg" data-alt="Backstage d'un shooting"><img src="img/c6.jpg" alt="Backstage d'un shooting" loading="lazy"></button><figcaption class="label"><span>06</span><span>Backstage</span></figcaption></figure>
+    </div>
+  </div>
+</main>
+
+<footer><p>Cambalira</p></footer>
+
+<dialog id="lb" aria-label="Photo agrandie"><div class="box"><img id="lbimg" alt=""></div><button type="button" id="lbclose" aria-label="Fermer">Fermer</button></dialog>
+<script>
+const lb=document.getElementById('lb'),im=document.getElementById('lbimg');
+document.querySelectorAll('figure button').forEach(b=>b.addEventListener('click',()=>{im.src=b.dataset.src;im.alt=b.dataset.alt;lb.showModal();}));
+document.getElementById('lbclose').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('box'))lb.close();});
+</script>
+</body>
+</html>

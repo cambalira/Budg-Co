@@ -1,0 +1,11 @@
+{
+  "name": "book-cambalira",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Book de mannequin de Cambalira",
+  "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/cli": "^9.0.0",
+    "@capacitor/core": "^9.0.0"
+  }
+}

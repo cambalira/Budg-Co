@@ -1,0 +1,7 @@
+{
+  "appId": "fr.cambalira.book",
+  "appName": "Book",
+  "webDir": "www",
+  "backgroundColor": "#0e0e0d",
+  "android": { "backgroundColor": "#0e0e0d", "allowMixedContent": false }
+}
