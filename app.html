@@ -467,11 +467,19 @@ button.row .logo2,.logo2{width:42px;height:42px;border-radius:13px;display:grid;
 /* barre du bas : sans fond, icônes de couleur */
 .tabbar button .ti{background:none!important;box-shadow:none!important;border-radius:0!important;transform:none!important;width:34px!important;height:30px!important;margin:0!important;filter:none;opacity:.62;color:var(--c)}
 .tabbar button .ti svg{transform:none!important;width:25px;height:25px}
-.tabbar .t1{--c:#ffc400}.tabbar .t2{--c:#ff6f8f}.tabbar .t3{--c:#38d9a9}.tabbar .t4{--c:#a99bff}
+.tabbar button .t1{--c:#ffc400}.tabbar button .t2{--c:#ff6f8f}.tabbar button .t3{--c:#38d9a9}.tabbar button .t4{--c:#a99bff}
 .tabbar button[aria-current="page"] .ti{opacity:1;box-shadow:none!important;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--c) 70%,transparent))}
 .tabbar button[aria-current="page"] .tl{color:var(--fg);font-weight:750}
 .tabbar button[aria-current="page"]{position:relative}
 .tabbar button[aria-current="page"]::after{content:"";position:absolute;top:-1px;width:18px;height:3px;border-radius:3px;background:var(--neon)}
+.calh{display:flex;align-items:center;justify-content:space-between;margin:2px 0 12px;font-family:var(--f-display);font-size:19px}
+.calh .cn{width:40px;height:40px;border-radius:50%;background:var(--glass);border:1px solid var(--line);font-size:22px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal .ch{font-style:normal;text-align:center;color:var(--muted);font-size:12px;font-weight:700;padding:4px 0}
+.cd{aspect-ratio:1;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:linear-gradient(rgba(255,190,0,var(--a)),rgba(255,140,0,var(--a))),var(--track);border:1px solid var(--line);min-width:0}
+.cd b{font-size:14px;font-weight:650}.cd span{font-size:9.5px;color:var(--fg);opacity:.85;height:11px;line-height:11px}
+.cd.now{border-color:var(--neon-1);box-shadow:0 0 0 1px var(--neon-1)}.cd.sel{outline:2px solid var(--fg);outline-offset:1px}
+.bmsg{white-space:pre-line}
 </style>
 
 <script>setTimeout(function(){try{window.Capacitor.Plugins.SplashScreen.hide()}catch(e){}},4500)</script>
@@ -736,6 +744,20 @@ function weekCard(){
   const tot=days.reduce((a,d)=>a+d.v,0),mx=Math.max(1,...days.map(d=>d.v)),best=days.reduce((a,d)=>d.v>a.v?d:a,days[0]);
   return `<div class="glass weekc"><small>Ma semaine (7 derniers jours)</small><b class="num">${eur(tot)}<em> dépensés</em></b><div class="wbars">${days.map(d=>`<div class="wb"><span class="wv">${d.v>0?Math.round(d.v):''}</span><i class="${d.today?'td':''}" style="height:${Math.max(6,d.v/mx*66)}px"></i><span class="wl">${d.l}</span></div>`).join('')}</div>${tot>0?`<p>Votre plus grosse dépense : <b>${eur(best.v)}</b>${best.today?' aujourd’hui':''}.</p>`:'<p>Aucune dépense ces 7 derniers jours.</p>'}</div>`;
 }
+function calSheet(ym,sel){
+  const exp=(S.months[ym]&&S.months[ym].exp)||[],n=dim(ym),lead=(new Date(+ym.slice(0,4),+ym.slice(5)-1,1).getDay()+6)%7,by={};
+  exp.forEach(e=>{const d=+e.date.slice(8,10);by[d]=(by[d]||0)+(+e.amount||0)});
+  const mx=Math.max(1,...Object.values(by)),tot=Object.values(by).reduce((a,b)=>a+b,0),td=ymOf(new Date())===ym?new Date().getDate():0;
+  let g=['L','M','M','J','V','S','D'].map(x=>`<i class="ch">${x}</i>`).join('')+'<i></i>'.repeat(lead);
+  for(let d=1;d<=n;d++){const v=by[d]||0;g+=`<button class="cd${d===td?' now':''}${d===sel?' sel':''}" data-d="${d}" style="--a:${v?(.18+.62*v/mx).toFixed(2):0}"><b>${d}</b><span>${v?Math.round(v):''}</span></button>`}
+  let det='';
+  if(sel){const L=exp.filter(e=>+e.date.slice(8,10)===sel);det=`<div class="glass rows" style="margin-top:12px">${L.length?L.map(e=>{const k=catOf(e.cat);return `<div class="row"><span class="bub" style="--c:${k.c};--c2:${k.c2};--s:34px">${ico(k.ic)}</span><span class="t"><b>${esc(e.label||k.name)}</b><small>${sel} ${MOIS[+ym.slice(5)-1]}</small></span><span class="a">${eur2(+e.amount)}</span></div>`}).join(''):`<div class="row"><span class="t"><small>Aucune dépense le ${sel} ${MOIS[+ym.slice(5)-1]}</small></span></div>`}</div>`}
+  openSheet('',`<div class="calh"><button type="button" class="cn" data-n="-1" aria-label="Mois précédent">‹</button><b>${MOIS[+ym.slice(5)-1]} ${ym.slice(0,4)}</b><button type="button" class="cn" data-n="1" aria-label="Mois suivant">›</button></div>
+   <div class="cal">${g}</div><p class="note" style="text-align:center">Total du mois : <b>${eur2(tot)}</b>. Plus un jour est doré, plus vous avez dépensé. Touchez un jour pour le détail.</p>${det}`,l=>{
+    l.querySelectorAll('.cn').forEach(b=>b.onclick=()=>calSheet(shift(ym,+b.dataset.n),null));
+    l.querySelectorAll('.cd').forEach(b=>b.onclick=()=>calSheet(ym,+b.dataset.d));
+  });
+}
 function calcCard(a,b,la,lb,ia,ib,over){
   return `<div class="glass calc"><button class="cl" data-act="explain" data-id="${ia}"><span class="bub" style="--c:#ff3d6e;--c2:#ff8fa3;--s:42px">${ico('spent')}</span><span class="t"><small>${la}</small><b class="num red" data-count="${a}">${eur(a)}</b></span><i class="op">−</i></button><button class="cl big" data-act="explain" data-id="${ib}"><span class="bub" style="--c:${over?'#ff3d6e':'#10b981'};--c2:${over?'#ff8fa3':'#6ee7c8'};--s:50px">${ico('coin')}</span><span class="t"><small>${lb}</small><b class="num ${over?'red':'neon'}" data-count="${b}">${eur(b)}</b></span><i class="op">=</i></button></div>`;
 }
@@ -795,11 +817,10 @@ function viewBudget(c){
   const revRow=`<button class="glass revrow" ${RANGE?'':'data-act="income"'} aria-label="Mes revenus"><small>Mes revenus</small><b class="num" data-count="${m.income}">${eur(m.income)}</b></button>`;
   return `<div class="rise">${demoBar()}${installBanner()}${rangeBar()}${revRow}${planBanner(c)}${overBanner(c)}
    <div class="glass seg" role="group" aria-label="Affichage"><button data-act="mode" data-id="prevu" aria-pressed="${mode==='prevu'}">${ico('plan')} Mon budget prévisionnel</button><button data-act="mode" data-id="reel" aria-pressed="${mode==='reel'}">${ico('spent')} Déjà dépensé</button></div>
-   ${body}${spendCard}
-   <h2>Mes enveloppes</h2><p class="hint">${mode==='prevu'?'Chaque enveloppe = une catégorie et son budget prévu.':'Chaque enveloppe montre ce qu’il reste à dépenser.'} Touchez pour changer le montant, maintenez appuyé pour supprimer.</p><div class="envs">${envs}</div><button class="glass envadd" data-act="cat-add">+ Ajouter une catégorie</button>
+   ${body}${spendCard}${(!RANGE&&cur===ymOf(new Date()))?weekCard():''}${RANGE?'':`<button class="glass monthsrow" data-act="cal"><span class="bub" style="--c:#5b72c9;--c2:#a9b9ff;--s:42px">${ico('cal')}</span><span class="t"><b>Calendrier du mois</b><small>Voir jour par jour ce que j’ai dépensé</small></span><span class="a" style="color:var(--muted)">›</span></button>`}
+   <h2>Mes catégories</h2><p class="hint">${mode==='prevu'?'Chaque carte est une catégorie avec son budget prévu.':'Chaque carte montre ce qu’il reste à dépenser dans la catégorie.'} Touchez une carte pour changer le montant, maintenez appuyé pour la supprimer.</p><div class="envs">${envs}</div><button class="glass envadd" data-act="cat-add">+ Ajouter une catégorie</button>
    ${S.commit&&S.commit[shift(cur,-1)]?`<div class="glass mtotal"><small style="color:var(--muted)">Mon engagement pour ce mois-ci</small><p style="margin:4px 0 0">${esc(S.commit[shift(cur,-1)].text)}</p></div>`:''}<button class="glass monthsrow" data-act="months"><span class="bub" style="--c:#5b72c9;--c2:#a9b9ff;--s:42px">${ico('cal')}</span><span class="t"><b>Toutes mes dépenses par mois</b><small class="num">Dépenses ${perTxt()} : ${eur(c.spent)}</small></span><span class="a" style="color:var(--muted)">›</span></button>
    <button class="glass monthsrow" data-act="trend"><span class="bub" style="--c:#2f9b62;--c2:#7be3a8;--s:42px">${ico('pie')}</span><span class="t"><b>Mon évolution sur 6 mois${isPaid()?'':' 🔒'}</b><small>Mes 6 derniers mois en un coup d’œil</small></span><span class="a" style="color:var(--muted)">›</span></button>
-   ${(!RANGE&&cur===ymOf(new Date()))?weekCard():''}
    ${S.bot?'<button class="linkb askw" data-act="bot-open">Une question ? Demandez à William</button>':''}
    <h2>Où part ton argent ?</h2><div class="glass" style="padding:18px 10px 14px">${orbit(c)}</div>${whereExplain(c)}</div>`;
 }
@@ -843,7 +864,6 @@ function viewReglages(c){
   <h2>Mes données</h2><div class="stack"><button class="btn soft" data-act="backup">Copier une sauvegarde</button><button class="btn soft" data-act="restore">Restaurer une sauvegarde</button><button class="btn ghost" data-act="reset">Tout effacer</button></div>
   <h2>Informations légales</h2><div class="glass rows">${[['cgu','doc','Conditions d’utilisation'],['privacy','lock','Politique de confidentialité'],['cgv','coin','Conditions de vente et d’abonnement'],['mentions','info','Mentions légales'],['marques','tv','Marques de tiers']].map(r=>`<button class="row" data-act="legal" data-id="${r[0]}"><span class="bub" style="--c:#5b72c9;--c2:#a9b9ff;--s:34px">${ico(r[1])}</span><span class="t"><b>${r[2]}</b></span><span class="a" style="color:var(--muted)">›</span></button>`).join('')}</div>
   <h2>Nous contacter</h2><div class="glass rows"><button class="row" data-act="copy-mail"><span class="bub" style="--c:#ff9f0a;--c2:#ffd479;--s:36px">${ico('mail')}</span><span class="t"><b>${CONTACT}</b><small>Touchez pour copier l’adresse</small></span></button><button class="row" data-act="newsletter"><span class="bub" style="--c:#34c759;--c2:#8ff0a6;--s:36px">${ico('mail')}</span><span class="t"><b>Newsletter</b><small>${S.account&&S.account.newsletter?'Vous recevez nos informations':'Recevoir les informations de l’application'}</small></span><span class="a" style="color:var(--muted)">›</span></button></div>
-  <div class="glass rows" style="margin-top:18px"><button class="row" data-act="logout"><span class="bub" style="--c:#ff5a4d;--c2:#ffa299;--s:36px">${ico('logout')}</span><span class="t"><b style="color:var(--red)">Déconnexion</b></span></button></div>
   <p class="lead" style="font-size:13px;margin-top:16px">Vos données restent sur cet appareil. Budg&amp;Co fournit des repères et ne constitue pas un conseil financier.<br>Version 1.0.0</p>`;
 }
 
@@ -858,7 +878,7 @@ function viewProfil(){
   <h2>Assistant</h2><div class="glass rows"><button class="row" role="switch" aria-checked="${!!S.bot}" data-act="bot-toggle"><span class="bub" style="--c:#5b72c9;--c2:#a9b9ff;--s:38px">${ico('chat')}</span><span class="t"><b>Chatbot William</b><small>${S.bot?'Activé. Il ne vous dérange jamais : il attend que vous veniez.':'Répond à vos questions sur l’application'}</small></span><span class="sw"></span></button>
    ${S.bot?`<button class="row" data-act="bot-open"><span class="bub" style="--c:#5b72c9;--c2:#a9b9ff;--s:38px">${ico('chat')}</span><span class="t"><b>Parler à William</b><small>Posez votre question</small></span><span class="a" style="color:var(--muted)">›</span></button><button class="row" role="switch" aria-checked="${!!S.botFab}" data-act="bot-fab"><span class="bub" style="--c:#8e8e99;--c2:#d0d0d8;--s:38px">${ico('chat')}</span><span class="t"><b>Petit bouton « W » à l’écran</b><small>Désactivé par défaut. Il se cache quand vous faites défiler.</small></span><span class="sw"></span></button>`:''}</div>
   <h2>Mes informations personnelles</h2><div class="glass rows">${row('myinfo','user','#5b72c9','#a9b9ff','Mes informations','Nom, prénom, adresse mail et choix')}</div>
-  <h2>Paramètres</h2><div class="glass rows">${row('goreglages','gear','#8e8e99','#d0d0d8','Paramètres','Notifications, sécurité, apparence, données, informations légales, contact')}</div>`;
+  <h2>Paramètres</h2><div class="glass rows">${row('goreglages','gear','#8e8e99','#d0d0d8','Paramètres','Notifications, sécurité, apparence, données, informations légales, contact')}<button class="row" data-act="logout"><span class="bub" style="--c:#ff5a4d;--c2:#ffa299;--s:38px">${ico('logout')}</span><span class="t"><b style="color:var(--red)">Déconnexion</b><small>Se déconnecter de ce téléphone</small></span></button></div>`;
 }
 function infoSheet(edit){
   const A=S.account||{},acc=accs()[A.email]||{},pr=S.profile||{};
@@ -1572,10 +1592,16 @@ const KB=[
  [['toutes mes depenses','par mois','depenses du mois','mois'],'Dans l’onglet Budget, la ligne « Toutes mes dépenses par mois » liste toutes les dépenses d’un mois. En bas, vous voyez le total du mois et, si besoin, de combien vous avez dépassé votre budget.'],
  [['iphone','ios','installer','installation','ecran d accueil'],'Sur iPhone, ouvrez le lien dans Safari, touchez Partager puis « Sur l’écran d’accueil ». Sur Android, installez l’application depuis le fichier ou le store.'],
  [['contact','humain','bug','probleme','erreur'],'Je n’ai pas pu vous aider ? Écrivez à {MAIL} en décrivant le problème, nous vous répondrons.'],
+ [['comment ca marche','comment ca fonctionne','fonctionnement','mode d emploi','comment utiliser','par ou commencer','debuter','expliquer l application','explique moi'],'Budg&Co, c’est très simple :\n1. Vous indiquez votre salaire du mois.\n2. Vous répartissez cet argent dans des catégories (logement, courses, sorties…) : c’est votre budget prévu.\n3. Chaque fois que vous dépensez, touchez le bouton + (ou photographiez le ticket). La dépense va dans la bonne catégorie.\n4. L’écran Budget vous montre en un coup d’œil ce qu’il vous reste, et combien vous pouvez encore dépenser avant la fin du mois.\nC’est tout !'],
+ [['parametre','reglage','options','configurer','personnaliser'],'Voici tous les paramètres (Profil › Paramètres) :\n• Installer sur l’écran d’accueil : ajoute Budg&Co comme une vraie application.\n• Notifications : un rappel chaque jour pour noter vos dépenses, avec l’heure de votre choix.\n• Alertes de budget : vous prévient à 80 % d’une catégorie, puis en cas de dépassement.\n• Lecture par IA : lit mieux vos tickets (la photo est alors envoyée à Claude).\n• Ajout automatique des photos : ajoute la dépense sans confirmation si le ticket est reconnu.\n• Verrouillage Face ID : demande votre visage, empreinte ou code à l’ouverture.\n• Apparence : Auto, Noir ou Clair.\n• Mes données : copier une sauvegarde, la restaurer, ou tout effacer.\n• Informations légales : conditions, confidentialité, mentions.\n• Nous contacter et Newsletter : écrire à l’équipe, recevoir ou arrêter les e-mails.\nEn dehors des paramètres : Connexion bancaire, Chatbot William et Mes informations (dans Profil), puis Déconnexion juste en dessous des Paramètres.'],
+ [['epargner','comment epargner','comment economiser','epargner de l argent','economiser','epargne de precaution','fonds d urgence','livret','mettre de l argent de cote','combien epargner'],'Un repère courant : mettre de côté 10 à 20 % de son salaire quand c’est possible, et viser une réserve de 3 mois de dépenses pour les imprévus. Dans Budg&Co, la case « Il me reste » vous montre ce que vous pouvez épargner, et l’onglet Objectifs vous aide à y aller étape par étape. Pour une situation personnelle ou une question précise, voyez ou prenez rendez-vous avec un conseiller financier : lui seul peut tenir compte de toute votre situation.'],
+ [['reduire mes depenses','depenser moins','faire des economies','budget trop serre','fin de mois difficile','je depense trop'],'Quelques pistes simples : regardez d’abord vos 2 ou 3 plus grosses catégories, baissez de quelques euros celle qui vous pèse le moins, et utilisez « À dépenser avant la fin du mois » pour garder un rythme tranquille. Si votre situation est tendue, un conseiller financier ou un Point Conseil Budget (gratuit) peut vous accompagner personnellement.'],
+ [['credit','pret','emprunt','dette','surendettement','rembourser','immobilier'],'Pour un crédit ou une dette, l’idée de base est de ne pas dépasser environ un tiers de ses revenus en remboursements. Ajoutez vos remboursements dans une catégorie pour les voir au quotidien. Pour une décision précise (emprunter, regrouper, renégocier), voyez ou prenez rendez-vous avec un conseiller financier ou votre banque : je ne peux pas évaluer votre situation personnelle.'],
+ [['investir','investissement','placement','bourse','action','crypto','assurance vie','retraite','impot','fiscalite'],'Budg&Co sert à suivre votre budget, pas à placer votre argent. Le principe général : avoir d’abord une réserve de sécurité, puis seulement investir ce que l’on peut laisser de côté longtemps. Pour toute question poussée (placements, impôts, retraite), voyez ou prenez rendez-vous avec un spécialiste : conseiller en gestion de patrimoine, banquier ou conseiller fiscal.'],
  [['bonjour','salut','coucou','hello'],'Bonjour ! Posez-moi votre question sur Budg&Co.'],
  [['merci'],'Avec plaisir ! N’hésitez pas si vous avez une autre question.']
 ];
-const BOT_CHIPS=['Comment scanner un ticket ?','Que veut dire « marge » ?','Comment connecter ma banque ?','Quel est le prix ?'];
+const BOT_CHIPS=['Comment scanner un ticket ?','Que veut dire « marge » ?','Comment connecter ma banque ?','Quel est le prix de l’abonnement payant ?','Comment ça marche ?','À quoi servent les paramètres ?'];
 let botLog=[];
 function botAnswer(q){
   const n=nrm(q);let best=null,bs=0;
@@ -1588,7 +1614,7 @@ function botInit(){
   const b=document.createElement('button');b.className='botfab';b.setAttribute('data-act','bot-open');b.setAttribute('aria-label','Parler à William, l’assistant');b.innerHTML='<span>W</span>';document.body.appendChild(b);
 }
 function botSheet(){
-  if(!botLog.length)botLog.push({me:0,t:'Bonjour, je suis William, le chatbot de Budg&Co.'},{me:0,t:'Je suis là pour répondre à vos questions sur l’application : comment ajouter une dépense en photo, comprendre votre budget, régler les notifications, connecter votre banque… Pas besoin d’attendre un e-mail : posez votre question ici, je vous réponds tout de suite. Pour une demande que je ne sais pas traiter, je vous indique comment écrire à l’équipe.'});
+  if(!botLog.length)botLog.push({me:0,t:'Bonjour, je suis William, le chatbot de Budg&Co.'},{me:0,t:'Je suis là pour répondre à vos questions sur l’application : comment ajouter une dépense en photo, comprendre votre budget, régler les notifications, connecter votre banque… Je peux aussi vous donner des repères simples sur le budget et l’épargne ; pour une situation personnelle, voyez un spécialiste. Posez votre question ici, je vous réponds tout de suite. Pour une demande que je ne sais pas traiter, je vous indique comment écrire à l’équipe.'});
   const draw=l=>{const box=l.querySelector('#bl');box.innerHTML=botLog.map(m=>`<div class="bmsg ${m.me?'me':''}">${esc(m.t)}</div>`).join('');box.scrollTop=box.scrollHeight};
   openSheet('William · assistant Budg&Co',`<div class="blog" id="bl" aria-live="polite"></div><div class="bchips">${BOT_CHIPS.map(c=>`<button type="button" class="bchip">${esc(c)}</button>`).join('')}</div><form id="bf" class="bform"><input id="bq" type="text" autocomplete="off" placeholder="Votre question" aria-label="Votre question"><button class="btn" type="submit">Envoyer</button></form>`,l=>{
     draw(l);const ask=q=>{q=q.trim();if(!q)return;botLog.push({me:1,t:q});botLog.push({me:0,t:botAnswer(q).replace('{MAIL}',CONTACT)});draw(l);l.querySelector('#bq').value=''};
@@ -2247,7 +2273,7 @@ document.addEventListener('click',e=>{
   else if(a==='plans')plusSheet();else if(a==='plan-pay')planPaySheet();
   else if(a==='plan-demo'){S.plan='paid';const A=accs();if(S.account&&A[S.account.email]){A[S.account.email].plan='paid';saveAccs(A)}save();closeSheet();render();thanksSheet()}
   else if(a==='trend'){if(isPaid())trendSheet();else plusSheet()}
-  else if(a==='months')monthsSheet();else if(a==='month-file')saveReport(cur);else if(a==='goprofil'){if(tab!=='profil'){tabHist.push(tab);tab='profil';render();scrollTo(0,0)}}else if(a==='goreglages'){tabHist.push(tab);tab='reglages';render();scrollTo(0,0)}
+  else if(a==='cal')calSheet(cur,null);else if(a==='months')monthsSheet();else if(a==='month-file')saveReport(cur);else if(a==='goprofil'){if(tab!=='profil'){tabHist.push(tab);tab='profil';render();scrollTo(0,0)}}else if(a==='goreglages'){tabHist.push(tab);tab='reglages';render();scrollTo(0,0)}
   else if(a==='myinfo')infoSheet();else if(a==='resume')resumeSheet(shift(ymOf(new Date()),-1));else if(a==='months-go')monthsSheet(t.dataset.ym);
   else if(a==='newsletter')newsletterSheet();
   else if(a==='news-off'){const A=accs();if(S.account){S.account.newsletter=false;if(A[S.account.email]){A[S.account.email].newsletter=false;saveAccs(A)}}save();closeSheet();render();toast('Vous êtes désinscrit')}
