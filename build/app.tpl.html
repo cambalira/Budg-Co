@@ -467,7 +467,7 @@ button.row .logo2,.logo2{width:42px;height:42px;border-radius:13px;display:grid;
 /* barre du bas : sans fond, icônes de couleur */
 .tabbar button .ti{background:none!important;box-shadow:none!important;border-radius:0!important;transform:none!important;width:34px!important;height:30px!important;margin:0!important;filter:none;opacity:.62;color:var(--c)}
 .tabbar button .ti svg{transform:none!important;width:25px;height:25px}
-.tabbar button .t1{--c:#ffc400}.tabbar button .t2{--c:#ff6f8f}.tabbar button .t3{--c:#38d9a9}.tabbar button .t4{--c:#a99bff}
+.tabbar button .t1{--c:#ffc400}.tabbar button .t2{--c:#4a90ff}.tabbar button .t3{--c:#38d9a9}.tabbar button .t4{--c:#a99bff}
 .tabbar button[aria-current="page"] .ti{opacity:1;box-shadow:none!important;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--c) 70%,transparent))}
 .tabbar button[aria-current="page"] .tl{color:var(--fg);font-weight:750}
 .tabbar button[aria-current="page"]{position:relative}
@@ -480,11 +480,13 @@ button.row .logo2,.logo2{width:42px;height:42px;border-radius:13px;display:grid;
 .cd b{font-size:14px;font-weight:650}.cd span{font-size:9.5px;color:var(--fg);opacity:.85;height:11px;line-height:11px}
 .cd.now{border-color:var(--neon-1);box-shadow:0 0 0 1px var(--neon-1)}.cd.sel{outline:2px solid var(--fg);outline-offset:1px}
 .bmsg{white-space:pre-line}
-.weekc{background:linear-gradient(135deg,rgba(70,130,255,.34),rgba(40,80,210,.12) 55%,rgba(100,160,255,.22));border-color:rgba(130,175,255,.5)}
-.weekc .wb i.td{background:linear-gradient(180deg,#8fc1ff,#3b6cf0);box-shadow:0 0 10px rgba(80,140,255,.55)}
-.weekc>b{color:#dbe9ff}
-:root[data-theme="light"] .weekc>b{color:#1a3a8a}
 .vt{margin:0 0 12px}.vt button{font-size:14px}
+.dayt::first-letter{text-transform:uppercase}
+.strip{display:flex;gap:6px}
+.sd{flex:1;min-width:0;border-radius:16px;padding:8px 0;display:flex;flex-direction:column;align-items:center;gap:1px;background:var(--track);border:1px solid var(--line)}
+.sd .l{font-size:11px;color:var(--muted);font-weight:700}.sd b{font-size:17px}.sd em{font-style:normal;font-size:9.5px;height:12px;line-height:12px;opacity:.85}
+.sd.now:not(.sel){border-color:var(--neon-1)}
+.sd.sel{background:var(--neon);color:#1b1100;border-color:transparent;box-shadow:0 6px 16px var(--glow)}.sd.sel .l{color:#1b1100}
 </style>
 
 <script>setTimeout(function(){try{window.Capacitor.Plugins.SplashScreen.hide()}catch(e){}},4500)</script>
@@ -750,19 +752,23 @@ function weekCard(){
   return `<div class="glass weekc"><small>Ma semaine (7 derniers jours)</small><b class="num">${eur(tot)}<em> dépensés</em></b><div class="wbars">${days.map(d=>`<div class="wb"><span class="wv">${d.v>0?Math.round(d.v):''}</span><i class="${d.today?'td':''}" style="height:${Math.max(6,d.v/mx*66)}px"></i><span class="wl">${d.l}</span></div>`).join('')}</div>${tot>0?`<p>Votre plus grosse dépense : <b>${eur(best.v)}</b>${best.today?' aujourd’hui':''}.</p>`:'<p>Aucune dépense ces 7 derniers jours.</p>'}</div>`;
 }
 const viewTog=(on,ym)=>`<div class="glass seg vt" role="group" aria-label="Affichage"><button data-act="months-go" data-ym="${ym}" aria-pressed="${on==='l'}">${ico('receipt')} Liste</button><button data-act="cal-go" data-ym="${ym}" aria-pressed="${on==='c'}">${ico('cal')} Calendrier</button></div>`;
-function calSheet(ym,sel){
-  if(!canMonths()){monthsSheet(ym);return}
-  const exp=(S.months[ym]&&S.months[ym].exp)||[],n=dim(ym),lead=(new Date(+ym.slice(0,4),+ym.slice(5)-1,1).getDay()+6)%7,by={};
-  exp.forEach(e=>{const d=+e.date.slice(8,10);by[d]=(by[d]||0)+(+e.amount||0)});
-  const mx=Math.max(1,...Object.values(by)),tot=Object.values(by).reduce((a,b)=>a+b,0),td=ymOf(new Date())===ym?new Date().getDate():0;
-  let g=['L','M','M','J','V','S','D'].map(x=>`<i class="ch">${x}</i>`).join('')+'<i></i>'.repeat(lead);
-  for(let d=1;d<=n;d++){const v=by[d]||0;g+=`<button class="cd${d===td?' now':''}${d===sel?' sel':''}" data-d="${d}" style="--a:${v?(.18+.62*v/mx).toFixed(2):0}"><b>${d}</b><span>${v?Math.round(v):''}</span></button>`}
-  let det='';
-  if(sel){const L=exp.filter(e=>+e.date.slice(8,10)===sel);det=`<div class="glass rows" style="margin-top:12px">${L.length?L.map(e=>{const k=catOf(e.cat);return `<div class="row"><span class="bub" style="--c:${k.c};--c2:${k.c2};--s:34px">${ico(k.ic)}</span><span class="t"><b>${esc(e.label||k.name)}</b><small>${sel} ${MOIS[+ym.slice(5)-1]}</small></span><span class="a">${eur2(+e.amount)}</span></div>`}).join(''):`<div class="row"><span class="t"><small>Aucune dépense le ${sel} ${MOIS[+ym.slice(5)-1]}</small></span></div>`}</div>`}
-  openSheet('Toutes mes dépenses par mois',`${viewTog('c',ym)}<div class="calh"><button type="button" class="cn" data-n="-1" aria-label="Mois précédent">‹</button><b>${MOIS[+ym.slice(5)-1]} ${ym.slice(0,4)}</b><button type="button" class="cn" data-n="1" aria-label="Mois suivant">›</button></div>
-   <div class="cal">${g}</div><p class="note" style="text-align:center">Total du mois : <b>${eur2(tot)}</b>. Plus un jour est doré, plus vous avez dépensé. Touchez un jour pour le détail.</p>${det}`,l=>{
-    l.querySelectorAll('.cn').forEach(b=>b.onclick=()=>calSheet(shift(ym,+b.dataset.n),null));
-    l.querySelectorAll('.cd').forEach(b=>b.onclick=()=>calSheet(ym,+b.dataset.d));
+function calSheet(d){
+  const isoD=x=>x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate());
+  if(!d||d.length===7)d=(!d||d===ymOf(new Date()))?isoD(new Date()):d+'-01';
+  if(!canMonths()){monthsSheet(d.slice(0,7));return}
+  const all=Object.values(S.months||{}).flatMap(x=>x.exp||[]),dt=new Date(d+'T12:00:00'),dow=(dt.getDay()+6)%7,mon=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()-dow),today=isoD(new Date());
+  const days=Array.from({length:7},(_,i)=>{const x=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i),k=isoD(x);return{k,n:x.getDate(),l:'LMMJVSD'[i],v:all.filter(e=>e.date===k).reduce((a,e)=>a+(+e.amount||0),0),x}});
+  const wt=days.reduce((a,x)=>a+x.v,0),sun=days[6].x,fmt=x=>x.toLocaleDateString('fr-FR',{day:'numeric',month:'short'}),go=n=>isoD(new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+n));
+  const L=all.filter(e=>e.date===d),dayT=L.reduce((a,e)=>a+(+e.amount||0),0);
+  const lab=dt.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+  openSheet('Toutes mes dépenses par mois',`${viewTog('c',d.slice(0,7))}<div class="calh"><button type="button" class="cn" data-go="${go(-7)}" aria-label="Semaine précédente">‹</button><b style="font-size:16px;text-align:center">${fmt(mon)} – ${fmt(sun)}</b><button type="button" class="cn" data-go="${go(7)}" aria-label="Semaine suivante">›</button></div>
+   <div class="strip">${days.map(x=>`<button type="button" class="sd${x.k===d?' sel':''}${x.k===today?' now':''}" data-k="${x.k}"><span class="l">${x.l}</span><b>${x.n}</b><em>${x.v?Math.round(x.v):''}</em></button>`).join('')}</div>
+   <p class="note" style="text-align:center;margin:10px 0 0">Total de la semaine : <b>${eur2(wt)}</b>${d!==today?' · <button type="button" class="linkb" id="tdy" style="display:inline">Aujourd’hui</button>':''}</p>
+   <h3 class="dayt" style="margin:14px 2px 8px;font-size:16px">${lab} · ${eur2(dayT)}</h3>
+   <div class="glass rows">${L.length?L.map(e=>{const k=catOf(e.cat);return `<div class="row"><span class="bub" style="--c:${k.c};--c2:${k.c2};--s:34px">${ico(k.ic)}</span><span class="t"><b>${esc(e.label||k.name)}</b><small>${k.name}</small></span><span class="a">−${eur2(+e.amount)}</span></div>`}).join(''):`<div class="row"><span class="t"><small>Aucune dépense ce jour-là</small></span></div>`}</div>`,l=>{
+    l.querySelectorAll('.cn').forEach(b=>b.onclick=()=>calSheet(b.dataset.go));
+    l.querySelectorAll('.sd').forEach(b=>b.onclick=()=>calSheet(b.dataset.k));
+    const t=l.querySelector('#tdy');if(t)t.onclick=()=>calSheet(today);
   });
 }
 function calcCard(a,b,la,lb,ia,ib,over){
@@ -2280,8 +2286,8 @@ document.addEventListener('click',e=>{
   else if(a==='plans')plusSheet();else if(a==='plan-pay')planPaySheet();
   else if(a==='plan-demo'){S.plan='paid';const A=accs();if(S.account&&A[S.account.email]){A[S.account.email].plan='paid';saveAccs(A)}save();closeSheet();render();thanksSheet()}
   else if(a==='trend'){if(isPaid())trendSheet();else plusSheet()}
-  else if(a==='cal')calSheet(cur,null);else if(a==='months')monthsSheet();else if(a==='month-file')saveReport(cur);else if(a==='goprofil'){if(tab!=='profil'){tabHist.push(tab);tab='profil';render();scrollTo(0,0)}}else if(a==='goreglages'){tabHist.push(tab);tab='reglages';render();scrollTo(0,0)}
-  else if(a==='myinfo')infoSheet();else if(a==='resume')resumeSheet(shift(ymOf(new Date()),-1));else if(a==='months-go')monthsSheet(t.dataset.ym);else if(a==='cal-go')calSheet(t.dataset.ym||cur,null);
+  else if(a==='cal')calSheet(cur);else if(a==='months')monthsSheet();else if(a==='month-file')saveReport(cur);else if(a==='goprofil'){if(tab!=='profil'){tabHist.push(tab);tab='profil';render();scrollTo(0,0)}}else if(a==='goreglages'){tabHist.push(tab);tab='reglages';render();scrollTo(0,0)}
+  else if(a==='myinfo')infoSheet();else if(a==='resume')resumeSheet(shift(ymOf(new Date()),-1));else if(a==='months-go')monthsSheet(t.dataset.ym);else if(a==='cal-go')calSheet(t.dataset.ym||cur);
   else if(a==='newsletter')newsletterSheet();
   else if(a==='news-off'){const A=accs();if(S.account){S.account.newsletter=false;if(A[S.account.email]){A[S.account.email].newsletter=false;saveAccs(A)}}save();closeSheet();render();toast('Vous êtes désinscrit')}
   else if(a==='copy-mail'){(async()=>{try{await navigator.clipboard.writeText(CONTACT);toast('Adresse copiée')}catch(_){toast(CONTACT,{ms:4000})}})()}
