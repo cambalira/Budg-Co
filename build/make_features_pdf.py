@@ -13,7 +13,7 @@ from reportlab.lib.styles import ParagraphStyle
 F='/usr/share/fonts/truetype/liberation/'
 pdfmetrics.registerFont(TTFont('S',F+'LiberationSans-Regular.ttf'));pdfmetrics.registerFont(TTFont('SB',F+'LiberationSans-Bold.ttf'))
 ORANGE=colors.HexColor('#ff8a00');INK=colors.HexColor('#16161a');GREY=colors.HexColor('#5c5c66');SOFT=colors.HexColor('#fff4e3')
-VERSION='MAJ 19 · décembre 2026'
+VERSION='MAJ 20 · décembre 2026'
 
 FEATURES=[
 ('1. Démarrer avec Budg&Co',[
@@ -114,6 +114,7 @@ FEATURES=[
 ]),
 ]
 
+NEW20=['Nouveau design verre (glassmorphism) : fond aurore, icônes de couleur aux formes différentes (rond, carré, losange, goutte)','Barre du bas : € pour Budget, carte bancaire pour Mes dépenses, cible avec flèche pour Objectifs','Le cercle de marge est remplacé par une mosaïque de 20 carrés (1 carré = 5 % du salaire) : plus simple à comprendre','La barre verte et rouge est remplacée par une jauge de capsules dorées','Où part ton argent : le prix est écrit dans chaque bulle et change dès que vous modifiez un montant','Liste des prix gardée et utile : % du salaire par ligne, un toucher pour modifier le montant','Exemple « Voyage en Chine » à 2000 €, texte « Ouvrir pour voir votre progression », barre du bas qui ne saute plus à l’ouverture']
 NEW19=['Prêt pour un serveur en ligne (Supabase) : comptes et budgets enregistrés en ligne, retrouvés après une désinstallation ou sur un autre téléphone','Vrais e-mails de réinitialisation du mot de passe, lien de nouveau mot de passe, « J’ai oublié mon e-mail »','Guide d’installation en 4 étapes et fichier de création des tables (dossier « serveur »)']
 NEW18=['« Base de données inscription Budg&Co » : chaque inscription et chaque connexion est enregistrée, et le budget d’un compte est retrouvé quand on se déconnecte puis se reconnecte','À l’ouverture : page « S’identifier » si on n’est pas connecté ; sinon on arrive directement sur le budget prévisionnel','Dans les montants, le curseur clignote après le dernier chiffre (790|)','Ligne « Mon évolution sur 6 mois » : « À ouvrir pour voir votre progression » ; noms de mois complets sous le graphique (juil., août…)']
 NEW17=['Page de connexion refaite avec deux icônes : « S’inscrire à Budg&Co » et « S’identifier »','Inscription : e-mail, mot de passe (règles affichées), 2e saisie du mot de passe, case pour recevoir les offres par e-mail, puis étape « prénom, nom et conditions »','Connexion : e-mail (bouton « Modifier »), mot de passe, « Suivant »','Obtenir de l’aide : réinitialiser le mot de passe par e-mail, ou retrouver son adresse e-mail avec le prénom, le nom et l’e-mail de création du compte']
@@ -175,8 +176,8 @@ def build(out):
     n=sum(len(x[1]) for x in FEATURES)
     box=Table([[Paragraph('<b>%d fonctionnalités</b> réparties en %d thèmes. Budg&amp;Co est un budget mensuel simple : vous notez votre salaire, répartissez-le en catégories, photographiez vos tickets, et l’application vous prévient avant de dépasser.'%(n,len(FEATURES)),sD)]],colWidths=[W-36*mm])
     box.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,-1),SOFT),('BOX',(0,0),(-1,-1),.6,ORANGE),('LEFTPADDING',(0,0),(-1,-1),12),('RIGHTPADDING',(0,0),(-1,-1),12),('TOPPADDING',(0,0),(-1,-1),10),('BOTTOMPADDING',(0,0),(-1,-1),10)]))
-    st+=[box,Paragraph('Nouveautés de la MAJ 19',sH)]
-    for x in NEW19: st.append(Paragraph('•&nbsp;&nbsp;'+x.replace('&','&amp;'),sD))
+    st+=[box,Paragraph('Nouveautés de la MAJ 20',sH)]
+    for x in NEW20: st.append(Paragraph('•&nbsp;&nbsp;'+x.replace('&','&amp;'),sD))
     for title,items in FEATURES:
         rows=[[Paragraph(a,sN),Paragraph(b.replace('&','&amp;').replace('&amp;amp;','&amp;'),sD)] for a,b in items]
         t=Table(rows,colWidths=[46*mm,W-36*mm-46*mm])
