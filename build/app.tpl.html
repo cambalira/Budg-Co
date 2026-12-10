@@ -480,6 +480,11 @@ button.row .logo2,.logo2{width:42px;height:42px;border-radius:13px;display:grid;
 .cd b{font-size:14px;font-weight:650}.cd span{font-size:9.5px;color:var(--fg);opacity:.85;height:11px;line-height:11px}
 .cd.now{border-color:var(--neon-1);box-shadow:0 0 0 1px var(--neon-1)}.cd.sel{outline:2px solid var(--fg);outline-offset:1px}
 .bmsg{white-space:pre-line}
+.weekc{background:linear-gradient(135deg,rgba(70,130,255,.34),rgba(40,80,210,.12) 55%,rgba(100,160,255,.22));border-color:rgba(130,175,255,.5)}
+.weekc .wb i.td{background:linear-gradient(180deg,#8fc1ff,#3b6cf0);box-shadow:0 0 10px rgba(80,140,255,.55)}
+.weekc>b{color:#dbe9ff}
+:root[data-theme="light"] .weekc>b{color:#1a3a8a}
+.vt{margin:0 0 12px}.vt button{font-size:14px}
 </style>
 
 <script>setTimeout(function(){try{window.Capacitor.Plugins.SplashScreen.hide()}catch(e){}},4500)</script>
@@ -744,7 +749,9 @@ function weekCard(){
   const tot=days.reduce((a,d)=>a+d.v,0),mx=Math.max(1,...days.map(d=>d.v)),best=days.reduce((a,d)=>d.v>a.v?d:a,days[0]);
   return `<div class="glass weekc"><small>Ma semaine (7 derniers jours)</small><b class="num">${eur(tot)}<em> dépensés</em></b><div class="wbars">${days.map(d=>`<div class="wb"><span class="wv">${d.v>0?Math.round(d.v):''}</span><i class="${d.today?'td':''}" style="height:${Math.max(6,d.v/mx*66)}px"></i><span class="wl">${d.l}</span></div>`).join('')}</div>${tot>0?`<p>Votre plus grosse dépense : <b>${eur(best.v)}</b>${best.today?' aujourd’hui':''}.</p>`:'<p>Aucune dépense ces 7 derniers jours.</p>'}</div>`;
 }
+const viewTog=(on,ym)=>`<div class="glass seg vt" role="group" aria-label="Affichage"><button data-act="months-go" data-ym="${ym}" aria-pressed="${on==='l'}">${ico('receipt')} Liste</button><button data-act="cal-go" data-ym="${ym}" aria-pressed="${on==='c'}">${ico('cal')} Calendrier</button></div>`;
 function calSheet(ym,sel){
+  if(!canMonths()){monthsSheet(ym);return}
   const exp=(S.months[ym]&&S.months[ym].exp)||[],n=dim(ym),lead=(new Date(+ym.slice(0,4),+ym.slice(5)-1,1).getDay()+6)%7,by={};
   exp.forEach(e=>{const d=+e.date.slice(8,10);by[d]=(by[d]||0)+(+e.amount||0)});
   const mx=Math.max(1,...Object.values(by)),tot=Object.values(by).reduce((a,b)=>a+b,0),td=ymOf(new Date())===ym?new Date().getDate():0;
@@ -752,7 +759,7 @@ function calSheet(ym,sel){
   for(let d=1;d<=n;d++){const v=by[d]||0;g+=`<button class="cd${d===td?' now':''}${d===sel?' sel':''}" data-d="${d}" style="--a:${v?(.18+.62*v/mx).toFixed(2):0}"><b>${d}</b><span>${v?Math.round(v):''}</span></button>`}
   let det='';
   if(sel){const L=exp.filter(e=>+e.date.slice(8,10)===sel);det=`<div class="glass rows" style="margin-top:12px">${L.length?L.map(e=>{const k=catOf(e.cat);return `<div class="row"><span class="bub" style="--c:${k.c};--c2:${k.c2};--s:34px">${ico(k.ic)}</span><span class="t"><b>${esc(e.label||k.name)}</b><small>${sel} ${MOIS[+ym.slice(5)-1]}</small></span><span class="a">${eur2(+e.amount)}</span></div>`}).join(''):`<div class="row"><span class="t"><small>Aucune dépense le ${sel} ${MOIS[+ym.slice(5)-1]}</small></span></div>`}</div>`}
-  openSheet('',`<div class="calh"><button type="button" class="cn" data-n="-1" aria-label="Mois précédent">‹</button><b>${MOIS[+ym.slice(5)-1]} ${ym.slice(0,4)}</b><button type="button" class="cn" data-n="1" aria-label="Mois suivant">›</button></div>
+  openSheet('Toutes mes dépenses par mois',`${viewTog('c',ym)}<div class="calh"><button type="button" class="cn" data-n="-1" aria-label="Mois précédent">‹</button><b>${MOIS[+ym.slice(5)-1]} ${ym.slice(0,4)}</b><button type="button" class="cn" data-n="1" aria-label="Mois suivant">›</button></div>
    <div class="cal">${g}</div><p class="note" style="text-align:center">Total du mois : <b>${eur2(tot)}</b>. Plus un jour est doré, plus vous avez dépensé. Touchez un jour pour le détail.</p>${det}`,l=>{
     l.querySelectorAll('.cn').forEach(b=>b.onclick=()=>calSheet(shift(ym,+b.dataset.n),null));
     l.querySelectorAll('.cd').forEach(b=>b.onclick=()=>calSheet(ym,+b.dataset.d));
@@ -817,8 +824,8 @@ function viewBudget(c){
   const revRow=`<button class="glass revrow" ${RANGE?'':'data-act="income"'} aria-label="Mes revenus"><small>Mes revenus</small><b class="num" data-count="${m.income}">${eur(m.income)}</b></button>`;
   return `<div class="rise">${demoBar()}${installBanner()}${rangeBar()}${revRow}${planBanner(c)}${overBanner(c)}
    <div class="glass seg" role="group" aria-label="Affichage"><button data-act="mode" data-id="prevu" aria-pressed="${mode==='prevu'}">${ico('plan')} Mon budget prévisionnel</button><button data-act="mode" data-id="reel" aria-pressed="${mode==='reel'}">${ico('spent')} Déjà dépensé</button></div>
-   ${body}${spendCard}${(!RANGE&&cur===ymOf(new Date()))?weekCard():''}${RANGE?'':`<button class="glass monthsrow" data-act="cal"><span class="bub" style="--c:#5b72c9;--c2:#a9b9ff;--s:42px">${ico('cal')}</span><span class="t"><b>Calendrier du mois</b><small>Voir jour par jour ce que j’ai dépensé</small></span><span class="a" style="color:var(--muted)">›</span></button>`}
-   <h2>Mes catégories</h2><p class="hint">${mode==='prevu'?'Chaque carte est une catégorie avec son budget prévu.':'Chaque carte montre ce qu’il reste à dépenser dans la catégorie.'} Touchez une carte pour changer le montant, maintenez appuyé pour la supprimer.</p><div class="envs">${envs}</div><button class="glass envadd" data-act="cat-add">+ Ajouter une catégorie</button>
+   ${body}${spendCard}${(!RANGE&&cur===ymOf(new Date()))?weekCard():''}
+   <h2>Mes catégories</h2><p class="hint">${mode==='prevu'?'Chaque catégorie affiche son budget prévu.':'Chaque catégorie montre ce qu’il reste à dépenser.'} Touchez pour changer le montant, maintenez appuyé pour supprimer.</p><div class="envs">${envs}</div><button class="glass envadd" data-act="cat-add">+ Ajouter une catégorie</button>
    ${S.commit&&S.commit[shift(cur,-1)]?`<div class="glass mtotal"><small style="color:var(--muted)">Mon engagement pour ce mois-ci</small><p style="margin:4px 0 0">${esc(S.commit[shift(cur,-1)].text)}</p></div>`:''}<button class="glass monthsrow" data-act="months"><span class="bub" style="--c:#5b72c9;--c2:#a9b9ff;--s:42px">${ico('cal')}</span><span class="t"><b>Toutes mes dépenses par mois</b><small class="num">Dépenses ${perTxt()} : ${eur(c.spent)}</small></span><span class="a" style="color:var(--muted)">›</span></button>
    <button class="glass monthsrow" data-act="trend"><span class="bub" style="--c:#2f9b62;--c2:#7be3a8;--s:42px">${ico('pie')}</span><span class="t"><b>Mon évolution sur 6 mois${isPaid()?'':' 🔒'}</b><small>Mes 6 derniers mois en un coup d’œil</small></span><span class="a" style="color:var(--muted)">›</span></button>
    ${S.bot?'<button class="linkb askw" data-act="bot-open">Une question ? Demandez à William</button>':''}
@@ -1550,7 +1557,7 @@ function monthsSheet(ym){
   ym=ym||cur;const m=M(ym),cc=calc(ym),over=cc.planned>0?tot_(m)-cc.planned:0,list=[...m.exp].sort((a,b)=>b.date.localeCompare(a.date)),tot=list.reduce((t,e)=>t+e.amount,0),mn=MOIS[+ym.slice(5)-1],y=ym.slice(0,4);
   const rows=list.map(e=>{const k=catOf(e.cat),d=e.date.slice(8,10)+'/'+e.date.slice(5,7);return `<div class="row"><span class="bub" style="--c:${k.c};--c2:${k.c2};--s:34px">${ico(k.ic)}</span><span class="t"><b>${esc(e.label||k.name)}</b><small>${d} · ${k.name}</small></span><span class="a">−${eur2(e.amount)}</span></div>`}).join('');
   const sh=(d)=>{const dt=new Date(+y,+ym.slice(5)-1+d,1);return dt.getFullYear()+'-'+pad(dt.getMonth()+1)};
-  openSheet('Toutes mes dépenses par mois',`<div class="mnav"><button class="btn soft" data-act="months-go" data-ym="${sh(-1)}" aria-label="Mois précédent">‹</button><b>Dépenses du mois de ${mn} ${y}</b><button class="btn soft" data-act="months-go" data-ym="${sh(1)}" aria-label="Mois suivant">›</button></div>
+  openSheet('Toutes mes dépenses par mois',`${viewTog('l',ym)}<div class="mnav"><button class="btn soft" data-act="months-go" data-ym="${sh(-1)}" aria-label="Mois précédent">‹</button><b>Dépenses du mois de ${mn} ${y}</b><button class="btn soft" data-act="months-go" data-ym="${sh(1)}" aria-label="Mois suivant">›</button></div>
    <p class="lead num" style="margin:4px 0 10px">${list.length} dépense${list.length>1?'s':''} · ${eur2(tot)} au total</p>
    ${list.length?`<div class="glass rows" style="max-height:42vh;overflow:auto">${rows}</div>`:'<div class="glass" style="padding:24px;text-align:center;color:var(--muted)">Aucune dépense ce mois-ci.</div>'}
    <div class="glass mtotal"><div class="num"><span>Dépenses du mois de ${mn}</span><b>${eur2(tot)}</b></div>${over>0?`<p class="mover">Vous avez dépassé votre budget de <b>${eur2(over)}</b> ce mois-ci. Essayez de réduire l’écart le mois prochain, vous y êtes presque.</p>`:(cc.planned>0&&list.length?`<p class="mok">Bravo, vous êtes dans votre budget : il vous restait ${eur2(cc.planned-tot)}.</p>`:'')}</div><div class="stack" style="margin-top:12px"><button class="btn soft" id="mf">Télécharger le fichier du mois</button>${over>0?'<button class="btn soft" id="mc">Réfléchir à mon budget avec William</button>':''}<button class="btn ghost" data-act="close">Fermer</button></div>`,l=>{const f=l.querySelector('#mf');if(f)f.onclick=()=>saveReport(ym);const c=l.querySelector('#mc');if(c)c.onclick=()=>coachSheet(ym)});
@@ -2274,7 +2281,7 @@ document.addEventListener('click',e=>{
   else if(a==='plan-demo'){S.plan='paid';const A=accs();if(S.account&&A[S.account.email]){A[S.account.email].plan='paid';saveAccs(A)}save();closeSheet();render();thanksSheet()}
   else if(a==='trend'){if(isPaid())trendSheet();else plusSheet()}
   else if(a==='cal')calSheet(cur,null);else if(a==='months')monthsSheet();else if(a==='month-file')saveReport(cur);else if(a==='goprofil'){if(tab!=='profil'){tabHist.push(tab);tab='profil';render();scrollTo(0,0)}}else if(a==='goreglages'){tabHist.push(tab);tab='reglages';render();scrollTo(0,0)}
-  else if(a==='myinfo')infoSheet();else if(a==='resume')resumeSheet(shift(ymOf(new Date()),-1));else if(a==='months-go')monthsSheet(t.dataset.ym);
+  else if(a==='myinfo')infoSheet();else if(a==='resume')resumeSheet(shift(ymOf(new Date()),-1));else if(a==='months-go')monthsSheet(t.dataset.ym);else if(a==='cal-go')calSheet(t.dataset.ym||cur,null);
   else if(a==='newsletter')newsletterSheet();
   else if(a==='news-off'){const A=accs();if(S.account){S.account.newsletter=false;if(A[S.account.email]){A[S.account.email].newsletter=false;saveAccs(A)}}save();closeSheet();render();toast('Vous êtes désinscrit')}
   else if(a==='copy-mail'){(async()=>{try{await navigator.clipboard.writeText(CONTACT);toast('Adresse copiée')}catch(_){toast(CONTACT,{ms:4000})}})()}
