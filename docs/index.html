@@ -446,6 +446,18 @@ button.row .logo2,.logo2{width:42px;height:42px;border-radius:13px;display:grid;
 .seg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden}
 .seg button{min-width:0;padding:10px 6px;font-size:13px;gap:6px}
 .tabbar .t4{border-radius:50%}
+.envhead{display:flex;justify-content:space-between;align-items:center;width:100%;padding:18px 20px;margin:14px 0 6px;text-align:left}
+.envhead .t{display:grid}.envhead small{color:var(--muted);font-size:14px;font-weight:600}
+.envhead b{font-family:var(--f-display);font-size:44px;font-weight:700;letter-spacing:-.045em;line-height:1.1}
+.envhead b.neon{background:var(--neon);-webkit-background-clip:text;background-clip:text;color:transparent}
+.envhead .r{color:var(--muted);font-size:13px;text-align:right}
+.envs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.env{display:block;padding:14px;border-radius:22px;text-align:left;min-width:0}
+.env .eh{display:flex;align-items:center;gap:8px;min-width:0}.env .eh em{font-style:normal;font-size:13.5px;font-weight:600;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.env b{display:block;font-family:var(--f-display);font-size:25px;font-weight:700;letter-spacing:-.04em;margin-top:10px}
+.env small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+.env .mini{display:block}
+.envadd{display:block;width:100%;margin-top:10px;padding:15px;text-align:center;color:var(--neon-1);font-weight:650}
 </style>
 
 <script>setTimeout(function(){try{window.Capacitor.Plugins.SplashScreen.hide()}catch(e){}},4500)</script>
@@ -747,27 +759,26 @@ function demoBar(){return S.demo?`<div class="demo"><span>Données d’exemple</
 function viewBudget(c){
   const m=c.m;
   if(!m.income)return `<h1>Bienvenue</h1><p class="lead">Ajoutez votre salaire pour construire le budget de ce mois.</p><button class="btn" data-act="start">Commencer</button>`;
-  let body;
-  if(mode==='prevu'){
-    body=calcCard(c.planned,Math.max(0,c.epargne),'Je dépense (prévu)','Il me reste, à mettre de côté','budgets','marge',false)+
-     gauge(c.planned/m.income*100,'de votre salaire est prévu en dépenses');
-  }else{
-    body=calcCard(c.spent,c.left,'Déjà dépensé',c.left<0?'Dépassement':'Il me reste','depense','reste',c.left<0)+
-     gauge(c.spent/m.income*100,'de votre salaire est déjà dépensé');
-  }
+  const prevu=mode==='prevu',big=prevu?Math.max(0,c.epargne):c.left,over=!prevu&&c.left<0;
+  const body=`<button class="glass envhead tbtn" data-act="explain" data-id="${prevu?'marge':'reste'}"><span class="t"><small>${prevu?'Il me reste à mettre de côté':over?'Dépassement':'Il me reste'}</small><b class="${over?'red':'neon'}" data-count="${big}">${eur(big)}</b></span><span class="r">sur ${eur(m.income)}<br>de salaire</span></button>`;
   const rows=CATS.map(k=>{const pl=m.plan[k.id]?.amount||0,re=c.real[k.id],p=pl>0?Math.min(100,re/pl*100):(re>0?100:0);
     return `<button class="row catrow" data-act="plan-edit" data-id="${k.id}"><span class="bub" style="--c:${k.c};--c2:${k.c2}">${ico(k.ic)}</span>
      <span class="t"><b>${k.name}</b><small class="num">${eur(re)} sur ${eur(pl)}</small><div class="mini" style="--c:${re>pl?'var(--red)':k.c}"><i style="width:${p}%"></i></div></span>
      <span class="a">${eur(pl-re)}<small>${re>pl?'dépassé':'restant'}</small></span></button>`}).join('');
+  const envs=CATS.map(k=>{const pl=m.plan[k.id]?.amount||0,re=c.real[k.id],left=pl-re;
+    let v,sub,w,bad=false;
+    if(mode==='prevu'){v=pl;sub='prévus ce mois-ci';w=Math.min(100,pl/(m.income||1)*100*2)}
+    else{v=Math.max(0,left);bad=pl>0&&left<=0||(pl===0&&re>0);sub=left>0?'restants sur '+eur(pl):left===0&&pl>0?'budget atteint':'dépassé de '+eur(-left);w=pl>0?Math.max(0,100-re/pl*100):0}
+    return `<button class="glass env catrow" data-act="plan-edit" data-id="${k.id}"><span class="eh"><span class="bub" style="--c:${k.c};--c2:${k.c2};--s:36px">${ico(k.ic)}</span><em>${esc(k.name)}</em></span><b class="num${bad?' red':''}">${eur(v)}</b><small>${sub}</small><span class="mini" style="--c:${bad?'var(--red)':k.c}"><i style="width:${w}%"></i></span></button>`}).join('');
   const revRow=`<button class="glass revrow" ${RANGE?'':'data-act="income"'} aria-label="Mes revenus"><small>Mes revenus</small><b class="num" data-count="${m.income}">${eur(m.income)}</b></button>`;
   return `<div class="rise">${demoBar()}${installBanner()}${rangeBar()}${revRow}${planBanner(c)}${overBanner(c)}
    <div class="glass seg" role="group" aria-label="Affichage"><button data-act="mode" data-id="prevu" aria-pressed="${mode==='prevu'}">${ico('plan')} Mon budget prévisionnel</button><button data-act="mode" data-id="reel" aria-pressed="${mode==='reel'}">${ico('spent')} Déjà dépensé</button></div>
    ${body}
+   <h2>Mes enveloppes</h2><p class="hint">${mode==='prevu'?'Chaque enveloppe = une catégorie et son budget prévu.':'Chaque enveloppe montre ce qu’il reste à dépenser.'} Touchez pour changer le montant, maintenez appuyé pour supprimer.</p><div class="envs">${envs}</div><button class="glass envadd" data-act="cat-add">+ Ajouter une catégorie</button>
    ${S.commit&&S.commit[shift(cur,-1)]?`<div class="glass mtotal"><small style="color:var(--muted)">Mon engagement pour ce mois-ci</small><p style="margin:4px 0 0">${esc(S.commit[shift(cur,-1)].text)}</p></div>`:''}<button class="glass monthsrow" data-act="months"><span class="bub" style="--c:#5b72c9;--c2:#a9b9ff;--s:42px">${ico('cal')}</span><span class="t"><b>Toutes mes dépenses par mois</b><small class="num">Dépenses ${perTxt()} : ${eur(c.spent)}</small></span><span class="a" style="color:var(--muted)">›</span></button>
    <button class="glass monthsrow" data-act="trend"><span class="bub" style="--c:#2f9b62;--c2:#7be3a8;--s:42px">${ico('pie')}</span><span class="t"><b>Mon évolution sur 6 mois${isPaid()?'':' 🔒'}</b><small>Ouvrir pour voir votre progression</small></span><span class="a" style="color:var(--muted)">›</span></button>
    ${paceCard(c)}
    ${S.bot?'<button class="linkb askw" data-act="bot-open">Une question ? Demandez à William</button>':''}
-   <h2>Mes catégories</h2><p class="hint">Touchez pour changer le montant. Maintenez appuyé pour supprimer.</p><div class="glass rows">${rows}<button class="row add" data-act="cat-add">+ Ajouter une catégorie</button></div>
    <h2>Où part ton argent ?</h2><div class="glass" style="padding:18px 10px 14px">${orbit(c)}</div>${whereExplain(c)}</div>`;
 }
 function monthCard(c){
