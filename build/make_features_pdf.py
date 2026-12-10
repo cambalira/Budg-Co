@@ -13,7 +13,7 @@ from reportlab.lib.styles import ParagraphStyle
 F='/usr/share/fonts/truetype/liberation/'
 pdfmetrics.registerFont(TTFont('S',F+'LiberationSans-Regular.ttf'));pdfmetrics.registerFont(TTFont('SB',F+'LiberationSans-Bold.ttf'))
 ORANGE=colors.HexColor('#ff8a00');INK=colors.HexColor('#16161a');GREY=colors.HexColor('#5c5c66');SOFT=colors.HexColor('#fff4e3')
-VERSION='MAJ 22 · décembre 2026'
+VERSION='MAJ 23 · décembre 2026'
 
 FEATURES=[
 ('1. Démarrer avec Budg&Co',[
@@ -114,6 +114,7 @@ FEATURES=[
 ]),
 ]
 
+NEW23=['Sélecteur « Mon budget prévisionnel / Déjà dépensé » en forme oblongue (pilule) : le fond ne dépasse plus','« Mon évolution sur 6 mois » : nouveau texte « Mes 6 derniers mois en un coup d’œil »','Carte « Mon rythme du mois » retirée (doublon avec « À dépenser avant la fin du mois »), 5 idées de remplacement proposées','5 propositions de formes pour la barre du bas (dossier maquettes)']
 NEW22=['Design B « Les enveloppes » : une carte de verre par catégorie (budget prévu, ou ce qu’il reste à dépenser)','Gros chiffre « Il me reste » en haut de l’écran Budget','Enveloppe rouge quand le budget est atteint ou dépassé','Toucher une enveloppe pour changer le montant, maintenir pour la supprimer','Nouveau : « À dépenser avant la fin du mois » (ex. 377 €, soit environ 17 € par jour pendant 22 jours)']
 NEW21=['Écran Budget simplifié : « Je dépense » − « Il me reste » = clair dès la première visite (plus de carrés)','Nom des catégories écrit en petit sous chaque bulle de « Où part ton argent »','Sélecteur « Mon budget prévisionnel / Déjà dépensé » redimensionné : ne dépasse plus','Profil : icône en cercle','5 maquettes de design proposées (dossier maquettes)']
 NEW20=['Nouveau design verre (glassmorphism) : fond aurore, icônes de couleur aux formes différentes (rond, carré, losange, goutte)','Barre du bas : € pour Budget, carte bancaire pour Mes dépenses, cible avec flèche pour Objectifs','Le cercle de marge est remplacé par une mosaïque de 20 carrés (1 carré = 5 % du salaire) : plus simple à comprendre','La barre verte et rouge est remplacée par une jauge de capsules dorées','Où part ton argent : le prix est écrit dans chaque bulle et change dès que vous modifiez un montant','Liste des prix gardée et utile : % du salaire par ligne, un toucher pour modifier le montant','Exemple « Voyage en Chine » à 2000 €, texte « Ouvrir pour voir votre progression », barre du bas qui ne saute plus à l’ouverture']
@@ -178,8 +179,8 @@ def build(out):
     n=sum(len(x[1]) for x in FEATURES)
     box=Table([[Paragraph('<b>%d fonctionnalités</b> réparties en %d thèmes. Budg&amp;Co est un budget mensuel simple : vous notez votre salaire, répartissez-le en catégories, photographiez vos tickets, et l’application vous prévient avant de dépasser.'%(n,len(FEATURES)),sD)]],colWidths=[W-36*mm])
     box.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,-1),SOFT),('BOX',(0,0),(-1,-1),.6,ORANGE),('LEFTPADDING',(0,0),(-1,-1),12),('RIGHTPADDING',(0,0),(-1,-1),12),('TOPPADDING',(0,0),(-1,-1),10),('BOTTOMPADDING',(0,0),(-1,-1),10)]))
-    st+=[box,Paragraph('Nouveautés de la MAJ 22',sH)]
-    for x in NEW22: st.append(Paragraph('•&nbsp;&nbsp;'+x.replace('&','&amp;'),sD))
+    st+=[box,Paragraph('Nouveautés de la MAJ 23',sH)]
+    for x in NEW23: st.append(Paragraph('•&nbsp;&nbsp;'+x.replace('&','&amp;'),sD))
     for title,items in FEATURES:
         rows=[[Paragraph(a,sN),Paragraph(b.replace('&','&amp;').replace('&amp;amp;','&amp;'),sD)] for a,b in items]
         t=Table(rows,colWidths=[46*mm,W-36*mm-46*mm])

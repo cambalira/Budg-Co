@@ -462,6 +462,9 @@ button.row .logo2,.logo2{width:42px;height:42px;border-radius:13px;display:grid;
 .envleft small{display:block;color:var(--muted);font-size:14px;font-weight:600}
 .envleft>b{display:block;font-family:var(--f-display);font-size:34px;font-weight:700;letter-spacing:-.04em;line-height:1.15}
 .envleft p{margin:2px 0 0;color:var(--muted);font-size:13.5px}.envleft p b{color:var(--fg)}
+.seg{border-radius:99px;padding:5px;gap:4px;overflow:hidden;background-clip:padding-box}
+.seg button{border-radius:99px;padding:11px 8px}
+.seg button[aria-pressed="true"]{box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 8px rgba(0,0,0,.28)}
 </style>
 
 <script>setTimeout(function(){try{window.Capacitor.Plugins.SplashScreen.hide()}catch(e){}},4500)</script>
@@ -782,8 +785,7 @@ function viewBudget(c){
    ${body}${spendCard}
    <h2>Mes enveloppes</h2><p class="hint">${mode==='prevu'?'Chaque enveloppe = une catégorie et son budget prévu.':'Chaque enveloppe montre ce qu’il reste à dépenser.'} Touchez pour changer le montant, maintenez appuyé pour supprimer.</p><div class="envs">${envs}</div><button class="glass envadd" data-act="cat-add">+ Ajouter une catégorie</button>
    ${S.commit&&S.commit[shift(cur,-1)]?`<div class="glass mtotal"><small style="color:var(--muted)">Mon engagement pour ce mois-ci</small><p style="margin:4px 0 0">${esc(S.commit[shift(cur,-1)].text)}</p></div>`:''}<button class="glass monthsrow" data-act="months"><span class="bub" style="--c:#5b72c9;--c2:#a9b9ff;--s:42px">${ico('cal')}</span><span class="t"><b>Toutes mes dépenses par mois</b><small class="num">Dépenses ${perTxt()} : ${eur(c.spent)}</small></span><span class="a" style="color:var(--muted)">›</span></button>
-   <button class="glass monthsrow" data-act="trend"><span class="bub" style="--c:#2f9b62;--c2:#7be3a8;--s:42px">${ico('pie')}</span><span class="t"><b>Mon évolution sur 6 mois${isPaid()?'':' 🔒'}</b><small>Ouvrir pour voir votre progression</small></span><span class="a" style="color:var(--muted)">›</span></button>
-   ${paceCard(c)}
+   <button class="glass monthsrow" data-act="trend"><span class="bub" style="--c:#2f9b62;--c2:#7be3a8;--s:42px">${ico('pie')}</span><span class="t"><b>Mon évolution sur 6 mois${isPaid()?'':' 🔒'}</b><small>Mes 6 derniers mois en un coup d’œil</small></span><span class="a" style="color:var(--muted)">›</span></button>
    ${S.bot?'<button class="linkb askw" data-act="bot-open">Une question ? Demandez à William</button>':''}
    <h2>Où part ton argent ?</h2><div class="glass" style="padding:18px 10px 14px">${orbit(c)}</div>${whereExplain(c)}</div>`;
 }
