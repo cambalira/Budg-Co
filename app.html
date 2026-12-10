@@ -426,6 +426,16 @@ button.row .logo2,.logo2{width:42px;height:42px;border-radius:13px;display:grid;
 .wrow{text-align:left}.wrow u{text-decoration:none;color:var(--muted);margin-left:-4px}
 .seg button svg{width:18px;height:18px}.seg button{text-align:center;line-height:1.15}
 .tabbar button .ti{opacity:.95;filter:saturate(.8) brightness(.8)}.tabbar .t3{margin:3.5px 0!important}
+.calc{padding:4px 8px;margin:14px 0 6px}
+.cl{display:flex;align-items:center;gap:14px;width:100%;padding:13px 10px;text-align:left}
+.cl+.cl{border-top:1px dashed var(--line)}
+.cl .t{flex:1;min-width:0;display:grid}.cl small{color:var(--muted);font-size:13px;font-weight:600}
+.cl b{font-family:var(--f-display);font-size:26px;letter-spacing:-.04em;line-height:1.15}
+.cl.big b{font-size:40px}.cl b.neon{background:var(--neon);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cl .op{font-style:normal;font-family:var(--f-display);font-size:28px;color:var(--muted);width:28px;text-align:center}
+.seg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden}
+.seg button{min-width:0;padding:10px 6px;font-size:13px;gap:6px}
+.tabbar .t4{border-radius:50%}
 </style>
 
 <script>setTimeout(function(){try{window.Capacitor.Plugins.SplashScreen.hide()}catch(e){}},4500)</script>
@@ -684,6 +694,9 @@ function hero(segs,total,center){
   for(;c<N;c++)h+='<i class="mt empty"></i>';
   return `<div class="glass hero"><div class="hnum">${center}</div><div class="mosaic" role="group" aria-label="Répartition de votre salaire">${h}</div><p class="hnote">Chaque carré = 5 % de votre salaire</p></div>`;
 }
+function calcCard(a,b,la,lb,ia,ib,over){
+  return `<div class="glass calc"><button class="cl" data-act="explain" data-id="${ia}"><span class="bub" style="--c:#ff3d6e;--c2:#ff8fa3;--s:42px">${ico('spent')}</span><span class="t"><small>${la}</small><b class="num red" data-count="${a}">${eur(a)}</b></span><i class="op">−</i></button><button class="cl big" data-act="explain" data-id="${ib}"><span class="bub" style="--c:${over?'#ff3d6e':'#10b981'};--c2:${over?'#ff8fa3':'#6ee7c8'};--s:50px">${ico('coin')}</span><span class="t"><small>${lb}</small><b class="num ${over?'red':'neon'}" data-count="${b}">${eur(b)}</b></span><i class="op">=</i></button></div>`;
+}
 function gauge(p,txt){
   const N=20,on=Math.max(0,Math.min(N,Math.round(p/100*N)));
   return `<div class="gwrap"><div class="gauge${p>100?' over':''}" role="img" aria-label="${Math.round(p)} ${txt}">${Array.from({length:N},(_,i)=>`<i class="${i<on?'on':''}" style="--h:${34+66*i/(N-1)}%"></i>`).join('')}</div><p class="gnote"><b>${Math.round(p)} %</b> ${txt}</p></div>`;
@@ -706,6 +719,7 @@ function orbit(c){
      <circle cx="${f(px)}" cy="${f(py)}" r="${f(r)}" fill="url(#${id}${k.id})" stroke="${k.c2}" stroke-opacity=".7" stroke-width="1.3"/>
      <svg x="${f(px-isz/2)}" y="${f(py-isz/2-r*.24)}" width="${f(isz)}" height="${f(isz)}" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="stroke:color-mix(in srgb,${k.c2} var(--mixp),${k.c})">${IC[k.ic]}</svg>
      <text x="${f(px)}" y="${f(py+r*.6)}" text-anchor="middle" font-size="${r<27?8.5:9.5}" font-weight="700" font-family="Sora,system-ui" style="fill:var(--fg)">${amt}</text>
+     <text x="${f(px)}" y="${f(py+r+13)}" text-anchor="middle" font-size="9.5" font-weight="600" style="fill:var(--muted)">${esc(k.name.length>11?k.name.slice(0,10)+'…':k.name)}</text>
      </g>`;
   });
   const legend=[...items].sort((a,b)=>b.v-a.v).map(x=>{const q=Math.round(x.v/(m.income||1)*100);return `<button class="lg" data-act="${x.k.id==='epargne'?'where':'plan-edit'}" data-id="${x.k.id}"><i style="background:${x.k.c}"></i><span>${x.k.name}</span><em>${q} %</em><b class="num">${eur(x.v)}</b><u aria-hidden="true">›</u></button>`}).join('');
@@ -725,16 +739,10 @@ function viewBudget(c){
   if(!m.income)return `<h1>Bienvenue</h1><p class="lead">Ajoutez votre salaire pour construire le budget de ce mois.</p><button class="btn" data-act="start">Commencer</button>`;
   let body;
   if(mode==='prevu'){
-    const segs=[...CATS.map(k=>({id:k.id,v:m.plan[k.id]?.amount||0})),{id:'epargne',v:Math.max(0,c.epargne)}];
-    body=hero(segs,Math.max(m.income,c.planned),`<b class="neon" data-count="${Math.max(0,c.epargne)}">${eur(Math.max(0,c.epargne))}</b><small>de marge ce mois-ci</small>`)+
-    `<div class="two"><button class="tile glass tbtn" data-act="explain" data-id="budgets"><i class="tinfo" aria-hidden="true">i</i><small>Ce que je peux dépenser ce mois-ci</small><b class="red" data-count="${c.planned}">${eur(c.planned)}</b></button>
-      <button class="tile glass tbtn" data-act="explain" data-id="marge"><i class="tinfo" aria-hidden="true">i</i><small>Ce que j’économise ce mois-ci</small><b class="green" data-count="${Math.max(0,c.epargne)}">${eur(Math.max(0,c.epargne))}</b></button></div>`+
+    body=calcCard(c.planned,Math.max(0,c.epargne),'Je dépense (prévu)','Il me reste, à mettre de côté','budgets','marge',false)+
      gauge(c.planned/m.income*100,'de votre salaire est prévu en dépenses');
   }else{
-    const segs=[...CATS.map(k=>({id:k.id,v:c.real[k.id]})),{id:'epargne',v:Math.max(0,c.left)}];
-    body=hero(segs,Math.max(m.income,c.spent),`<b class="neon" data-count="${c.left}">${eur(c.left)}</b><small>${c.left<0?'de dépassement':'il me reste'}</small>`)+
-    `<div class="two"><button class="tile glass tbtn" data-act="explain" data-id="depense"><i class="tinfo" aria-hidden="true">i</i><small>Déjà dépensé</small><b class="red" data-count="${c.spent}">${eur(c.spent)}</b></button>
-      <button class="tile glass tbtn" data-act="explain" data-id="reste"><i class="tinfo" aria-hidden="true">i</i><small>Il me reste</small><b class="${c.left<0?'red':'green'}" data-count="${c.left}">${eur(c.left)}</b></button></div>`+
+    body=calcCard(c.spent,c.left,'Déjà dépensé',c.left<0?'Dépassement':'Il me reste','depense','reste',c.left<0)+
      gauge(c.spent/m.income*100,'de votre salaire est déjà dépensé');
   }
   const rows=CATS.map(k=>{const pl=m.plan[k.id]?.amount||0,re=c.real[k.id],p=pl>0?Math.min(100,re/pl*100):(re>0?100:0);
