@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Génère « Budg-Co-fonctionnalites.pdf » : toutes les fonctionnalités de l'application, par catégorie.
+"""Génère « Budg-Co-fonctionnalites-detail.pdf » : toutes les fonctionnalités de l'application, par catégorie.
 Pour mettre à jour le document : modifiez la liste FEATURES ci-dessous puis lancez  python3 build/make_features_pdf.py"""
 import os
 from reportlab.lib.pagesizes import A4
@@ -13,7 +13,7 @@ from reportlab.lib.styles import ParagraphStyle
 F='/usr/share/fonts/truetype/liberation/'
 pdfmetrics.registerFont(TTFont('S',F+'LiberationSans-Regular.ttf'));pdfmetrics.registerFont(TTFont('SB',F+'LiberationSans-Bold.ttf'))
 ORANGE=colors.HexColor('#ff8a00');INK=colors.HexColor('#16161a');GREY=colors.HexColor('#5c5c66');SOFT=colors.HexColor('#fff4e3')
-VERSION='MAJ 27 · décembre 2026'
+VERSION='MAJ 28 · décembre 2026'
 
 FEATURES=[
 ('1. Démarrer avec Budg&Co',[
@@ -114,6 +114,7 @@ FEATURES=[
 ]),
 ]
 
+NEW28=['Budget du mois : la phrase en vert devient « Il vous reste X € sur votre budget »','« À dépenser avant la fin du mois » et les cartes du mode « Déjà dépensé » passent le 0 € en rouge quand le budget est atteint','Mode « Mon budget prévisionnel » : la barre de chaque catégorie se remplit avec vos dépenses (« budget atteint », rouge si dépassé)','Budg&Co Plus : phrase « Vous avez déjà payé ? » réécrite en mots simples','Mes dépenses : maintenir appuyé sur une dépense pour la supprimer (avec confirmation)','Le fichier du mois et le résumé du mois dernier se téléchargent maintenant en PDF, à ranger dans les fichiers du téléphone','Nouveau dossier « Mes résumés » : tous les bilans et dépenses mois par mois, lisibles dans l’application, téléchargeables en un seul PDF','Plan gratuit : 4 options payantes (connexion bancaire, lecture par IA, « Ma semaine » en détail, résumés et PDF) ; le reste devient gratuit (évolution sur 6 mois, dépenses par mois)','Guide illustré très simple (Budg-Co-fonctionnalites.pdf) avec images de l’application']
 NEW27=['Calendrier en bande de la semaine : jours L à D avec le montant de chaque jour, flèches pour changer de semaine, liste des dépenses du jour choisi, bouton Aujourd’hui','Carte « Ma semaine » : retour à sa couleur d’origine','Icône « Mes dépenses » de la barre du bas en bleu']
 NEW26=['Carte « Ma semaine » en bleu','Calendrier et liste réunis : « Toutes mes dépenses par mois » propose un interrupteur Liste / Calendrier (plus de doublon)','Explication de « Mes catégories » simplifiée (sans le mot « carte »)','5 propositions de design pour le calendrier (dossier maquettes)']
 NEW25=['« Ma semaine » placée juste sous « À dépenser avant la fin du mois »','Nouveau calendrier du mois : chaque jour avec son montant (plus c’est doré, plus on a dépensé), détail au toucher, mois précédent et suivant','« Mes enveloppes » redevient « Mes catégories », avec une explication cohérente','« Déconnexion » placée juste sous « Paramètres » (dans Profil)','William : question prête « Quel est le prix de l’abonnement payant ? », réponses sur l’épargne, le crédit et les placements (avec rappel de voir un spécialiste en cas de question poussée), explication simple de l’application et de tous les paramètres']
@@ -183,7 +184,9 @@ def build(out):
     n=sum(len(x[1]) for x in FEATURES)
     box=Table([[Paragraph('<b>%d fonctionnalités</b> réparties en %d thèmes. Budg&amp;Co est un budget mensuel simple : vous notez votre salaire, répartissez-le en catégories, photographiez vos tickets, et l’application vous prévient avant de dépasser.'%(n,len(FEATURES)),sD)]],colWidths=[W-36*mm])
     box.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,-1),SOFT),('BOX',(0,0),(-1,-1),.6,ORANGE),('LEFTPADDING',(0,0),(-1,-1),12),('RIGHTPADDING',(0,0),(-1,-1),12),('TOPPADDING',(0,0),(-1,-1),10),('BOTTOMPADDING',(0,0),(-1,-1),10)]))
-    st+=[box,Paragraph('Nouveautés de la MAJ 27',sH)]
+    st+=[box,Paragraph('Nouveautés de la MAJ 28',sH)]
+    for x in NEW28: st.append(Paragraph('•&nbsp;&nbsp;'+x.replace('&','&amp;'),sD))
+    st.append(Spacer(1,6));st.append(Paragraph('Nouveautés de la MAJ 27',sH))
     for x in NEW27: st.append(Paragraph('•&nbsp;&nbsp;'+x.replace('&','&amp;'),sD))
     for title,items in FEATURES:
         rows=[[Paragraph(a,sN),Paragraph(b.replace('&','&amp;').replace('&amp;amp;','&amp;'),sD)] for a,b in items]
@@ -197,4 +200,4 @@ def build(out):
         for t in paras: st+=[Paragraph(t.replace('&','&amp;').replace('&amp;amp;','&amp;'),sD),Spacer(1,3*mm)]
     doc.build(st)
 if __name__=='__main__':
-    out=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','Budg-Co-fonctionnalites.pdf');build(out);print(os.path.abspath(out))
+    out=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','Budg-Co-fonctionnalites-detail.pdf');build(out);print(os.path.abspath(out))

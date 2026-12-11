@@ -9,3 +9,5 @@ ios/App/Pods/
 ios/App/build/
 ACCESS-CODE.txt
 budgco-web.zip
+build/guide/f_*
+build/__pycache__/
