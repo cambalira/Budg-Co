@@ -11,6 +11,12 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import BaseDocTemplate, PageTemplate, Frame, Paragraph, Spacer, KeepTogether, PageBreak, Table, TableStyle, Image as RImg
 from reportlab.lib.styles import ParagraphStyle
+from reportlab.graphics.barcode import qr
+from reportlab.graphics.shapes import Drawing
+from reportlab.graphics import renderPDF
+LINK='https://cambalira.github.io/Budg-Co/'
+def qrcode(url,size=34*mm):
+    w=qr.QrCodeWidget(url);b=w.getBounds();d=Drawing(size,size,transform=[size/(b[2]-b[0]),0,0,size/(b[3]-b[1]),0,0]);d.add(w);return d
 
 HERE=os.path.dirname(os.path.abspath(__file__));G=os.path.join(HERE,'guide');OUT=os.path.join(os.path.dirname(HERE),'Budg-Co-fonctionnalites.pdf')
 F='/usr/share/fonts/truetype/liberation/'
@@ -120,6 +126,25 @@ def build(out=OUT):
         ['Vous voyez le total dépensé et si le budget est respecté (vert) ou dépassé (rouge).','Vous pouvez télécharger <b>un mois</b> ou <b>tous les mois d’un coup</b> en PDF.','Le PDF se range dans les fichiers de votre téléphone, prêt à envoyer par mail.'],
         'g10-resumes.png'))
     st.append(PageBreak())
+    # ---- essayer l'application
+    st+=[Paragraph('Essayer l’application',H1),Paragraph('Deux façons simples, une pour chaque téléphone. Rien à payer.',P)]
+    st+=[Paragraph('Sur iPhone : avec un lien',H2),Paragraph('Apple ne permet pas d’installer un fichier comme sur Android. On utilise donc un <b>lien</b> : l’application s’ouvre comme une vraie application, avec son icône sur l’écran d’accueil.',P)]
+    t=Table([[[Paragraph('1.  Envoyez ce lien à la personne (SMS, WhatsApp, mail) :',CELL),Paragraph('<b>%s</b>'%LINK,CELLB),Spacer(1,4),
+        Paragraph('2.  Elle l’ouvre <b>dans Safari</b> (pas dans Chrome).',CELL),Paragraph('3.  Elle touche le carré avec la flèche (<b>Partager</b>), en bas de l’écran.',CELL),
+        Paragraph('4.  Elle touche <b>« Sur l’écran d’accueil »</b>, puis <b>« Ajouter »</b>.',CELL),Paragraph('5.  Elle ouvre Budg&amp;Co depuis son écran d’accueil : c’est prêt.',CELL)],qrcode(LINK)]],colWidths=[None,40*mm])
+    t.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'MIDDLE'),('BACKGROUND',(0,0),(-1,-1),SOFT),('LEFTPADDING',(0,0),(-1,-1),10),('TOPPADDING',(0,0),(-1,-1),10),('BOTTOMPADDING',(0,0),(-1,-1),10)]));st+=[t,Spacer(1,4)]
+    st+=[Paragraph('Le carré à droite est un QR code : la personne le scanne avec l’appareil photo de son iPhone et arrive sur le lien.',PS),
+         Paragraph('<b>À savoir :</b> sur iPhone, cette version n’a pas Face ID ni les rappels programmés. Le budget, le scan des tickets, les objectifs et les PDF fonctionnent. Le lien se met à jour tout seul : rien à réinstaller.',PS),Spacer(1,10)]
+    st+=[Paragraph('Sur Android : avec le fichier de l’application (APK)',H2),
+         Paragraph('<b>Pour vous (une fois) :</b> récupérer le fichier.',P)]
+    for b in ['Ouvrez <b>github.com/cambalira/Budg-Co</b> et connectez-vous.','Touchez l’onglet <b>Actions</b>, puis <b>« APK Android »</b>, puis la <b>dernière ligne verte</b>.','Tout en bas de la page, touchez <b>« budgco-apk »</b> : un fichier ZIP se télécharge. Dedans se trouve <b>app-debug.apk</b>.','Envoyez ce fichier à la personne (WhatsApp, mail, Google Drive…).']:
+        st.append(Paragraph(b,BUL,bulletText='•'))
+    st+=[Spacer(1,4),Paragraph('<b>Pour la personne qui teste :</b>',P)]
+    for b in ['Elle touche le fichier <b>app-debug.apk</b> reçu.','Android demande l’autorisation : elle touche <b>« Paramètres »</b> et active <b>« Autoriser depuis cette source »</b>.','Elle revient en arrière et touche <b>« Installer »</b>, puis <b>« Ouvrir »</b>.']:
+        st.append(Paragraph(b,BUL,bulletText='•'))
+    st+=[Spacer(1,2),Paragraph('<b>Aussi possible :</b> le lien de l’iPhone marche sur Android (Chrome, menu « trois points », « Installer l’application »). L’APK donne la version complète : Face ID, rappels et lecture des tickets sur le téléphone.',PS),Spacer(1,4),
+         Paragraph('Message prêt à copier',H2),
+         Paragraph('« Bonjour ! Je te fais essayer mon application de budget, Budg&amp;Co. <b>iPhone</b> : ouvre %s dans Safari, touche Partager puis « Sur l’écran d’accueil ». <b>Android</b> : je t’envoie un fichier à installer. Dis-moi ce que tu en penses ! »'%LINK,S('q',fontSize=11,leading=16,textColor=INK,leftIndent=10,borderPadding=6,backColor=SOFT)),PageBreak()]
     # ---- plans
     st+=[Paragraph('Gratuit ou payant ?',H1),Paragraph('Budg&amp;Co s’utilise <b>gratuitement</b> : budget, dépenses, objectifs, scan des tickets et William. Vous testez <b>7 jours avec tout ouvert et sans publicité</b>. Ensuite, vous choisissez.',P),Spacer(1,8)]
     st.append(box([[Paragraph('',CELLB),Paragraph('Gratuit',CELLB),Paragraph('Payant',CELLB)],
